@@ -5,20 +5,24 @@ export type Phase = "shop" | "combat" | "match_end";
 export type ShopOfferSnap = {
   def_id: string;
   cost: number;
-};
+} & Record<string, unknown>;
 
 export type OwnedUnitSnap = {
   instance_id: number;
   def_id: string;
   cost: number;
-};
+  /** Missing only in snapshots produced before unit upgrades existed. */
+  star?: number;
+} & Record<string, unknown>;
 
 export type BoardUnit = {
   instance_id: number;
   def_id: string;
   cost: number;
+  /** Missing only in snapshots produced before unit upgrades existed. */
+  star?: number;
   cell: [number, number];
-};
+} & Record<string, unknown>;
 
 export type PlayerSnapshot = {
   player_id: number;
@@ -30,14 +34,68 @@ export type PlayerSnapshot = {
   shop: Array<ShopOfferSnap | null>;
   bench: OwnedUnitSnap[];
   board: BoardUnit[];
-};
+} & Record<string, unknown>;
+
+export type CombatEffectType = "DAMAGE" | "HEAL" | "SHIELD" | "STUN" | "STAT_MOD";
+
+type CombatEventFields = {
+  sequence: number;
+  tick: number;
+  source: number;
+  target: number;
+  amount: number;
+  remaining_hp: number;
+  remaining_shield: number;
+} & Record<string, unknown>;
+
+export type CombatDamageEvent = CombatEventFields & { effect_type: "DAMAGE" };
+export type CombatHealEvent = CombatEventFields & { effect_type: "HEAL" };
+export type CombatShieldEvent = CombatEventFields & { effect_type: "SHIELD" };
+export type CombatStunEvent = CombatEventFields & { effect_type: "STUN" };
+export type CombatStatModEvent = CombatEventFields & { effect_type: "STAT_MOD" };
+
+/** The five event kinds currently emitted by the engine. */
+export type KnownCombatEvent =
+  | CombatDamageEvent
+  | CombatHealEvent
+  | CombatShieldEvent
+  | CombatStunEvent
+  | CombatStatModEvent;
+
+/** An event kind introduced by a newer engine; fields are intentionally retained. */
+export type FutureCombatEvent = CombatEventFields & { effect_type: string };
+
+/** Parsed stream: known events are discriminated; future events remain open. */
+export type ParsedCombatEvent = KnownCombatEvent | FutureCombatEvent;
+
+/** Backward-compatible name for a parsed event from the engine stream. */
+export type CombatEvent = ParsedCombatEvent;
 
 export type MatchSnapshot = {
   phase: Phase;
   round: number;
   players: PlayerSnapshot[];
-  state_hash: number;
+  scheduled_pairings?: Array<[number, number]>;
+  /** New snapshots use a decimal string; safe numbers remain readable for legacy JSON. */
+  state_hash: string | number;
   winner_player: number | null;
+  /** Optional in legacy serde snapshots; consumers must handle undefined. */
+  combat_events?: ParsedCombatEvent[];
+  /** Result of the most recent combat, retained after the next shop opens. */
+  last_combat_result?: { winner_player: number | null; pairings?: CombatPairingSnapshot[] } | null;
+  /** Present only when the match was created with an explicit rule profile. */
+  rule_profile_id?: string;
+  rule_profile_digest?: string;
+} & Record<string, unknown>;
+
+export type CombatPairingSnapshot = {
+  pairing_index: number;
+  player_a: number;
+  player_b: number;
+  winner_player: number | null;
+  living_a: number;
+  living_b: number;
+  ghost_opponent: boolean;
 };
 
 export type TraitBreakpoint = {
@@ -57,6 +115,25 @@ export type UnitDef = {
   cost: number;
   traits: string[];
   ability_id?: string | null;
+  art_url?: string | null;
+  art?: {
+    file: string;
+    sha256: string;
+    bytes: number;
+    mime: string;
+    width: number;
+    height: number;
+  } | null;
+  sprite?: {
+    file: string;
+    sha256: string;
+    bytes: number;
+    mime: "image/png";
+    width: number;
+    height: number;
+    scale: number;
+    ground_anchor: { x: number; y: number };
+  } | null;
   stats: Record<string, number>;
 };
 
@@ -72,6 +149,23 @@ export type PluginBundle = {
   traits: TraitDef[];
   abilities: unknown[];
   modHash?: string;
+};
+
+export type ReplayCommand = {
+  player_id: number;
+  command: Record<string, unknown>;
+};
+
+export type ReplayDocument = {
+  schema_version: number;
+  match_mode?: "local" | "two_human" | "eight_player_local" | "eight_player_public";
+  mod_hash: string;
+  engine_version: string;
+  api_version: string;
+  seed: string;
+  commands: ReplayCommand[];
+  final_state_hash?: string;
+  created_at?: string;
 };
 
 export const COST_COLORS: Record<number, { border: string; glow: string; label: string }> = {

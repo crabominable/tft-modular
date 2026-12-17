@@ -1,0 +1,695 @@
+.public-root #screen-outlet{scroll-margin-top:5.5rem}
+.public-root #screen-outlet:focus{outline:none}
+.public-root #screen-outlet:focus-visible{outline:2px solid var(--border-focus);outline-offset:6px}
+.public-root .landing-section{width:min(100%,72rem);margin-inline:auto;padding:4rem 2.5rem;border-top:1px solid var(--border-subtle)}
+.public-root .landing-section h2{margin:0;max-width:22ch;font:800 clamp(1.9rem,3.4vw,3rem)/1 var(--product-display);letter-spacing:-.03em;color:var(--product-ink)}
+.public-root .landing-section>p:not(.eyebrow){max-width:38rem;margin:1rem 0 0;color:var(--product-copy);line-height:1.65}
+.public-root .landing-section .text-link{margin-top:1.5rem;min-height:var(--target-min, 44px);color:var(--content-secondary);display:inline-flex;align-items:center}
+.public-root .landing-section .text-link:hover{color:var(--accent-primary)}
+.public-root .landing-section .eyebrow{margin-bottom:.9rem;color:var(--accent-primary)}
+.public-root .product-story .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.5rem;border-top:0}
+.public-root .product-story .steps>div{display:grid;gap:.55rem;align-content:start;padding:1.4rem 1.25rem;border:1px solid var(--border-subtle);border-radius:var(--radius-entity);background:var(--surface-panel);box-shadow:var(--shadow-edge)}
+.public-root .product-story .steps b{color:var(--accent-primary);font:700 .75rem/1 var(--product-mono);letter-spacing:.12em}
+.public-root .product-story .steps strong{color:var(--product-ink);font-size:1rem}
+.public-root .product-story .steps span{color:var(--product-copy);font-size:.82rem;line-height:1.6}
+.public-root .product-story>.text-link{margin-top:2rem}
+.public-root .hero-copy{animation:landing-rise .6s cubic-bezier(.16,1,.3,1) both}
+.public-root .landing-portal{animation:landing-rise .8s cubic-bezier(.16,1,.3,1) .08s both}
+.public-root .hero-actions .button,.public-root .landing-section .text-link{transition:transform .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease,box-shadow .18s ease}
+.public-root .hero-actions .button:hover,.public-root .product-story .steps>div:hover{transform:translateY(-2px)}
+.public-root .product-story .steps>div{transition:transform .18s ease,border-color .18s ease}
+.public-root .product-story .steps>div:hover{border-color:rgba(120,209,255,.45)}
+@keyframes landing-rise{from{opacity:0;transform:translateY(1rem)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:900px){
+.public-root .product-story .steps{grid-template-columns:1fr}
+.public-root .landing-section{padding:3rem 1rem}
+}
+@media (max-width:640px){.collection-grid{grid-template-columns:1fr}}
+.pack-spine{border-left:2px solid var(--accent-primary)}
+.public-root .landing-proof{position:relative;overflow:hidden;background:radial-gradient(ellipse 65% 55% at 90% 90%,rgba(120,209,255,.07),transparent 60%),linear-gradient(135deg,var(--surface-panel),var(--surface-page));border-top:1px solid var(--border-subtle)}
+.public-root .landing-proof::after{content:"";position:absolute;right:2%;bottom:2%;width:min(24rem,85vw);height:min(16rem,70vw);border:1px solid rgba(120,209,255,.16);box-shadow:inset 0 0 20px rgba(166,155,255,.06);border-radius:50%;transform:rotate(-18deg);pointer-events:none}
+.public-root .landing-proof-lede{max-width:42rem}
+.public-root .landing-proof-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:2.5rem;border:1px solid var(--border-subtle);background:var(--border-subtle);counter-reset:proof}
+.public-root .landing-proof-card{position:relative;display:grid;gap:.65rem;min-height:12rem;padding:1.35rem;border:0;color:inherit;text-align:left;font:inherit;background:var(--surface-panel);overflow:hidden;cursor:pointer}
+.public-root .landing-proof-card::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--product-line-strong)}
+.public-root .landing-proof-card.is-collection::before{background:var(--accent-info)}
+.public-root .landing-proof-card.is-shop::before{background:var(--accent-primary)}
+.public-root .landing-proof-card.is-replay::before{background:var(--accent-success)}
+.public-root .landing-proof-index{color:var(--product-muted);font:700 .7rem/1 var(--product-mono);letter-spacing:.12em}
+.public-root .landing-proof-label{color:var(--product-muted);font:700 .58rem/1 var(--product-display);letter-spacing:.15em}
+.public-root .landing-proof-title{align-self:end;color:var(--product-ink);font:700 clamp(1.15rem,2vw,1.65rem)/1 var(--product-display);letter-spacing:-.02em}
+.public-root .landing-proof-detail{max-width:24ch;color:var(--product-copy);font-size:.76rem;line-height:1.55}
+.public-root .landing-proof-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;margin-top:1.8rem}
+.public-root .landing-proof-actions .button,.public-root .landing-proof-actions .text-link{min-height:var(--target-min, 44px)}
+.public-root .landing-proof-card:focus-visible{z-index:2;outline:2px solid var(--border-focus);outline-offset:-2px}
+.public-root .landing-proof-card[aria-selected="true"]{background:var(--surface-elevated);box-shadow:inset 0 0 0 1px var(--product-line-strong)}
+.public-root .landing-proof-panel{max-width:58ch;margin:1rem 0 0;padding:.85rem 1rem;border-left:2px solid var(--accent-primary);color:var(--product-copy);font-size:.8rem;line-height:1.55;background:rgba(20,38,74,.25);border-radius:0 8px 8px 0}
+.public-root .landing-proof-card{transition:transform .22s var(--ease-standard),border-color .22s ease,background-color .22s ease}
+.public-root .landing-proof-card:hover{transform:translateY(-4px);z-index:1}
+.public-root .landing-proof-card.is-collection:hover{border-color:rgba(107,200,255,.55)}
+.public-root .landing-proof-card.is-shop:hover{border-color:rgba(120,209,255,.55)}
+.public-root .landing-proof-card.is-replay:hover{border-color:rgba(93,216,164,.55)}
+@media (max-width:900px){.public-root .landing-proof-stages{grid-template-columns:1fr}.public-root .landing-proof-card{min-height:9rem}}
+
+/* Landing ABU Observatório Sereno */
+.public-root {
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 70% 50% at 75% 15%, rgba(120, 209, 255, .08), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(166, 155, 255, .05), transparent 50%),
+    linear-gradient(175deg, var(--abu-void) 0%, var(--abu-night) 45%, var(--abu-void) 100%);
+  color: var(--content-primary);
+  --landing-grid-line: var(--border-subtle);
+  --landing-panel: var(--surface-panel);
+}
+.public-root .public-header {
+  position: relative;
+  z-index: 10;
+  width: min(calc(100% - 2rem), var(--product-max));
+  min-height: 5.75rem;
+  padding-inline: clamp(.5rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.public-root .wordmark { gap: .8rem; color: var(--product-ink); }
+.public-root .wordmark .landing-icon { color: var(--accent-primary); }
+.public-root .wordmark .landing-icon .ui-icon { width: 1.25rem; height: 1.25rem; }
+.public-root .public-nav { gap: clamp(1rem, 2.2vw, 2rem); }
+.public-root .public-nav a { color: var(--content-secondary); }
+.public-root .public-nav a:hover,
+.public-root .public-footer a:hover { color: var(--accent-primary); }
+.public-root .public-header > .button { min-width: 8rem; min-height: var(--target-min, 44px); }
+.public-root .public-menu-toggle { display: none; min-height: var(--target-min, 44px); }
+.public-root .landing-main { width: min(calc(100% - 2rem), var(--product-max)); }
+.public-root .landing-hero {
+  position: relative;
+  min-height: min(52rem, calc(100dvh - 5.75rem));
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: center;
+  padding: clamp(4rem, 8vw, 7.5rem) clamp(.5rem, 3.2vw, 3.5rem) clamp(3.5rem, 6vw, 5.5rem);
+}
+.public-root .landing-hero::before {
+  position: absolute;
+  inset: 7% 0 auto;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(120, 209, 255, .18), transparent);
+  pointer-events: none;
+}
+.public-root .hero-copy { position: relative; z-index: 2; max-width: 43rem; }
+.public-root .hero-copy h1 {
+  max-width: 10ch;
+  font: 800 clamp(4rem, 7.5vw, 7.2rem)/.92 var(--product-display);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.public-root .landing-title-line { display: block; }
+.public-root .landing-title-line.is-accent { color: var(--accent-primary); }
+.public-root .hero-lede { max-width: 35rem; margin-top: 2rem; color: var(--content-secondary); font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.65; }
+.public-root .hero-actions { gap: 1.15rem; margin-top: 2.35rem; }
+.public-root .hero-actions .button-primary {
+  min-width: 10.5rem;
+  min-height: var(--target-min, 44px);
+  background: var(--accent-primary);
+  color: var(--abu-void);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 20px rgba(120, 209, 255, .28);
+}
+.public-root .hero-actions .button-primary:hover {
+  background: #a0ddff;
+  border-color: #a0ddff;
+  box-shadow: 0 0 28px rgba(120, 209, 255, .45);
+}
+.public-root .hero-actions .text-link {
+  min-height: var(--target-min, 44px);
+  color: var(--content-secondary);
+}
+.public-root .hero-actions .text-link:hover {
+  color: var(--accent-primary);
+}
+.public-root .landing-hero-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.2rem;
+  margin-top: 3.4rem;
+  color: var(--product-muted);
+  font: 700 .59rem/1.2 var(--product-mono);
+  letter-spacing: .1em;
+}
+.public-root .landing-hero-notes span { display: inline-flex; align-items: center; gap: .45rem; }
+.public-root .landing-hero-notes span::before { width: .35rem; height: .35rem; content: ""; border-radius: 50%; background: var(--accent-success); box-shadow: 0 0 0 .25rem rgba(93, 216, 164, .12); }
+.public-root .landing-stage {
+  min-height: clamp(27rem, 42vw, 38rem);
+  isolation: isolate;
+  overflow: visible;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+/* Portal astral circular nas bordas da cena com toques violetas escassos */
+.public-root .landing-stage::before {
+  content: "";
+  position: absolute;
+  width: min(38rem, 92vw);
+  height: min(38rem, 92vw);
+  border-radius: 50%;
+  border: 1px solid rgba(120, 209, 255, .22);
+  box-shadow: inset 0 0 32px rgba(120, 209, 255, .08), 0 0 36px rgba(120, 209, 255, .12);
+  pointer-events: none;
+  z-index: 0;
+}
+.public-root .landing-stage::after {
+  content: "";
+  position: absolute;
+  width: min(43rem, 104vw);
+  height: min(43rem, 104vw);
+  border-radius: 50%;
+  border: 1px dashed rgba(166, 155, 255, .2);
+  box-shadow: 0 0 48px rgba(166, 155, 255, .06);
+  pointer-events: none;
+  z-index: 0;
+}
+.public-root .landing-stage-glow {
+  position: absolute;
+  width: min(34rem, 86vw);
+  height: min(34rem, 86vw);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 45%, rgba(120, 209, 255, .16) 72%, rgba(166, 155, 255, .09) 86%, transparent 100%),
+    radial-gradient(circle at 50% 50%, rgba(120, 209, 255, .05), transparent 52%);
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 0;
+}
+.public-root .landing-float-card {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-width: 10rem;
+  padding: .75rem .8rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--surface-panel);
+  box-shadow: 0 .9rem 2rem rgba(0, 0, 0, .42);
+}
+.public-root .landing-float-card .landing-icon { color: var(--accent-primary); }
+.public-root .landing-float-card .ui-icon { width: 1.05rem; height: 1.05rem; }
+.public-root .landing-float-copy { display: grid; gap: .22rem; }
+.public-root .landing-float-copy small { color: var(--product-muted); font: 700 .5rem/1 var(--product-mono); letter-spacing: .12em; }
+.public-root .landing-float-copy strong { color: var(--product-ink); font: 700 .72rem/1 var(--product-display); }
+.public-root .landing-float-pack { top: 7%; right: -3%; }
+.public-root .landing-signal-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100% - 1rem, 76rem);
+  margin-inline: auto;
+  border-block: 1px solid var(--border-subtle);
+}
+.public-root .landing-metric { display: flex; align-items: flex-start; gap: .8rem; min-width: 0; padding: 1.45rem clamp(.75rem, 2vw, 1.6rem); border-right: 1px solid var(--border-subtle); }
+.public-root .landing-metric:last-child { border-right: 0; }
+.public-root .landing-metric > .landing-icon { flex: 0 0 auto; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--border-subtle); border-radius: 50%; color: var(--accent-primary); background: var(--surface-panel); }
+.public-root .landing-metric .ui-icon { width: 1rem; height: 1rem; }
+.public-root .landing-metric-copy { display: grid; gap: .25rem; min-width: 0; }
+.public-root .landing-metric-copy small { color: var(--product-muted); font: 700 .55rem/1 var(--product-mono); letter-spacing: .12em; }
+.public-root .landing-metric-copy strong { color: var(--product-ink); font: 800 1rem/1 var(--product-display); letter-spacing: .04em; }
+.public-root .landing-metric-copy > span { overflow: hidden; color: var(--product-copy); font-size: .68rem; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.public-root .landing-section { width: min(100%, 76rem); padding: clamp(4.5rem, 9vw, 8rem) clamp(.5rem, 3.2vw, 3.5rem); border-top: 1px solid var(--border-subtle); }
+.public-root .landing-section-lede { max-width: 45rem; margin-top: 1.2rem; color: var(--product-copy); line-height: 1.65; }
+.public-root .landing-section-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+.public-root .landing-section-head > div { min-width: 0; }
+.public-root .landing-section-head h2 { max-width: 16ch; }
+.public-root .landing-section-head > .text-link { flex: 0 0 auto; min-height: var(--target-min, 44px); }
+.public-root .landing-story { position: relative; }
+.public-root .landing-story::before { position: absolute; top: 0; right: 3.5rem; width: 10rem; height: 10rem; content: ""; border: 1px solid rgba(120, 209, 255, .14); border-radius: 50%; box-shadow: 0 0 0 1.5rem rgba(120, 209, 255, .025), 0 0 0 3rem rgba(166, 155, 255, .018); pointer-events: none; }
+.public-root .landing-story .steps { position: relative; z-index: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 3.2rem; border: 1px solid var(--border-subtle); background: var(--border-subtle); }
+.public-root .landing-story .step-card { display: grid; grid-template-columns: auto 1fr; gap: .65rem .8rem; min-height: 15rem; padding: 1.5rem; border: 0; border-radius: 0; background: var(--surface-panel); }
+.public-root .landing-story .step-card > .landing-icon { grid-column: span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: 1rem; border: 1px solid var(--border-subtle); border-radius: 50%; color: var(--accent-primary); background: var(--surface-elevated); }
+.public-root .landing-story .step-card .ui-icon { width: 1.2rem; height: 1.2rem; }
+.public-root .landing-story .step-card b { color: var(--product-muted); font: 700 .65rem/1 var(--product-mono); letter-spacing: .12em; }
+.public-root .landing-story .step-card strong { color: var(--product-ink); font: 700 1.2rem/1 var(--product-display); }
+.public-root .landing-story .step-card > span:last-child { grid-column: span 2; align-self: end; color: var(--product-copy); font-size: .78rem; line-height: 1.6; }
+.public-root .landing-collection-showcase { background: radial-gradient(ellipse 60% 40% at 10% 50%, rgba(166, 155, 255, .04), transparent 60%), linear-gradient(180deg, transparent, rgba(13, 25, 51, .3) 50%, transparent); }
+.public-root .landing-collection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 3.25rem; }
+.public-root .landing-pack-card { min-width: 0; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-entity); background: var(--surface-panel); box-shadow: var(--shadow-edge); }
+.public-root .landing-pack-art { position: relative; min-height: 16rem; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 35%, rgba(120, 209, 255, .15), rgba(166, 155, 255, .05) 50%, transparent 70%), linear-gradient(150deg, var(--surface-elevated), var(--surface-panel)); }
+.public-root .landing-pack-art::before { position: absolute; inset: 18% 20%; border: 1px solid rgba(120, 209, 255, .28); border-radius: 50%; content: ""; transform: rotate(-20deg) skewX(-16deg); }
+.public-root .landing-pack-art::after { position: absolute; inset: 30% 32%; border: 1px dashed rgba(166, 155, 255, .35); border-radius: 50%; content: ""; transform: rotate(20deg) skewX(-14deg); }
+.public-root .landing-pack-mark { position: relative; z-index: 1; display: grid; place-items: center; width: 5.5rem; height: 5.5rem; border: 1px solid var(--accent-primary); border-radius: 8px; color: var(--accent-primary); font: 800 2rem/1 var(--product-display); background: var(--surface-page); box-shadow: var(--shadow-portal); transform: rotate(45deg); }
+.public-root .landing-pack-mark::first-letter { transform: rotate(-45deg); }
+.public-root .landing-pack-orbit { position: absolute; width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent-info); box-shadow: 0 0 0 .3rem rgba(107, 200, 255, .15); }
+.public-root .landing-pack-orbit.orbit-a { top: 23%; left: 25%; }
+.public-root .landing-pack-orbit.orbit-b { right: 23%; bottom: 25%; background: var(--accent-success); }
+.public-root .landing-pack-art .landing-icon { position: relative; z-index: 1; display: grid; place-items: center; width: 4rem; height: 4rem; border: 1px solid var(--accent-info); border-radius: 50%; color: var(--accent-info); background: var(--surface-page); }
+.public-root .landing-pack-art .landing-icon .ui-icon { width: 1.6rem; height: 1.6rem; }
+.public-root .landing-pack-art-label { position: absolute; right: 1.2rem; bottom: 1rem; color: var(--product-muted); font: 700 .58rem/1 var(--product-mono); letter-spacing: .15em; }
+.public-root .landing-pack-body { padding: 1.35rem; }
+.public-root .landing-pack-body h3 { margin: .8rem 0 .45rem; color: var(--product-ink); font: 700 1.5rem/1 var(--product-display); }
+.public-root .landing-pack-body p { max-width: 32rem; margin: 0; color: var(--product-copy); font-size: .8rem; line-height: 1.55; }
+.public-root .landing-pack-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: .85rem; border-top: 1px solid var(--border-subtle); color: var(--product-muted); font: .65rem/1 var(--product-mono); }
+.public-root .landing-pack-meta strong { color: var(--product-ink); }
+.public-root .landing-pack-body > .text-link { margin-top: 1.6rem; min-height: var(--target-min, 44px); }
+.public-root .landing-contract { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, .85fr); gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+.public-root .landing-contract-trace { position: relative; display: grid; gap: .8rem; padding: 1.1rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-entity); background: var(--surface-panel); box-shadow: var(--shadow-edge); }
+.public-root .landing-trace-item { display: grid; grid-template-columns: 2.25rem 1fr; column-gap: .75rem; align-items: center; min-height: 3.7rem; padding: .55rem .6rem; border: 1px solid transparent; }
+.public-root .landing-trace-item + .landing-trace-arrow { display: block; margin: -.45rem 0 -.45rem 1.05rem; color: var(--accent-primary); font: 1rem/1 var(--product-mono); }
+.public-root .landing-trace-item > .landing-icon { grid-row: span 2; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1px solid var(--border-subtle); border-radius: 50%; color: var(--accent-primary); background: var(--surface-elevated); }
+.public-root .landing-trace-item .ui-icon { width: 1rem; height: 1rem; }
+.public-root .landing-trace-item small { color: var(--product-muted); font: 700 .53rem/1 var(--product-mono); letter-spacing: .14em; }
+.public-root .landing-trace-item strong { color: var(--product-ink); font: 700 .9rem/1 var(--product-display); }
+.public-root .landing-final-cta {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(120, 209, 255, .08), transparent 70%), var(--surface-page);
+  text-align: center;
+}
+.public-root .landing-final-cta::before {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  width: 22rem;
+  height: 22rem;
+  border: 1px solid rgba(120, 209, 255, .16);
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(166, 155, 255, .08);
+  content: "";
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.public-root .landing-final-cta > * { position: relative; z-index: 1; }
+.public-root .landing-final-cta h2 { max-width: none; }
+.public-root .landing-final-cta .landing-section-lede { margin-inline: auto; }
+.public-root .landing-final-cta .button { margin-top: 1.8rem; min-height: var(--target-min, 44px); }
+.public-root .public-footer { width: min(calc(100% - 2rem), var(--product-max)); padding-inline: clamp(.5rem, 3.2vw, 3.5rem); border-top: 1px solid var(--border-subtle); }
+.public-root .public-mobile-menu { inset: .75rem; display: grid; align-content: start; gap: 1.25rem; width: auto; padding: 1.2rem; border: 1px solid var(--product-line-strong); border-radius: var(--radius-control); background: var(--surface-elevated); box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .55); }
+.public-root .public-mobile-menu[hidden] { display: none; }
+.public-root .public-menu-close { justify-self: end; min-height: var(--target-min, 44px); }
+.public-root .public-menu-close,
+.public-root .public-menu-toggle { gap: .45rem; min-height: var(--target-min, 44px); }
+.public-root .public-menu-close .ui-icon,
+.public-root .public-menu-toggle .ui-icon { width: 1rem; height: 1rem; }
+.public-root .public-mobile-links { display: grid; gap: .35rem; }
+.public-root .public-mobile-links > a:not(.button) { min-height: var(--target-min, 44px); display: flex; align-items: center; padding: .6rem .25rem; border-bottom: 1px solid var(--border-subtle); color: var(--product-copy); }
+.public-root .public-mobile-links > a:not(.button):hover { color: var(--accent-primary); }
+  .public-root .landing-portal-artwork { animation: portal-breathe 8s ease-in-out infinite; }
+  .public-root .landing-portal-orbit.orbit-a { animation: portal-orbit-a 48s linear infinite; }
+  .public-root .landing-portal-orbit.orbit-b { animation: portal-orbit-b 62s linear infinite; }
+  .public-root .landing-float-pack { animation: landing-float-in 5s ease-in-out .25s infinite; }
+  .public-root .landing-float-replay { animation: landing-float-in 5.5s ease-in-out 1s infinite reverse; }
+  .public-root .landing-metric > .landing-icon { animation: landing-signal 3s ease-in-out infinite; }
+  .public-root .landing-metric:nth-child(2) > .landing-icon { animation-delay: .4s; }
+  .public-root .landing-metric:nth-child(3) > .landing-icon { animation-delay: .8s; }
+  .public-root .landing-pack-art::before { animation: landing-orbit 12s linear infinite; }
+  .public-root .landing-pack-art::after { animation: landing-orbit 9s linear infinite reverse; }
+  .public-root .landing-stage::after { animation: landing-orbit 24s linear infinite; }
+@keyframes landing-float-in { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.35rem); } }
+@keyframes landing-signal { 0%, 100% { box-shadow: 0 0 0 0 rgba(120, 209, 255, 0); } 50% { box-shadow: 0 0 0 .35rem rgba(120, 209, 255, .15); } }
+@keyframes landing-orbit { to { transform: rotate(360deg); } }
+@keyframes portal-breathe { 0%,100% { transform: scale(.985); } 50% { transform: scale(1.025); } }
+@keyframes portal-orbit-a { from { transform: rotate(-26deg); } to { transform: rotate(334deg); } }
+@keyframes portal-orbit-b { from { transform: rotate(58deg); } to { transform: rotate(418deg); } }
+@media (max-width: 900px) {
+  .public-root .landing-hero { grid-template-columns: minmax(0, 1fr); min-height: auto; padding-top: 5rem; }
+  .public-root .landing-stage { min-height: 31rem; }
+  .public-root .landing-hero-notes { margin-top: 2.5rem; }
+  .public-root .landing-float-pack { right: 0; }
+  .public-root .landing-contract { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .public-root .public-header { min-height: 4.75rem; }
+  .public-root .public-header > .button,
+  .public-root .public-nav { display: none; }
+  .public-root .public-menu-toggle { display: inline-flex; }
+  .public-root .landing-hero { padding-top: 4.5rem; }
+  .public-root .hero-copy h1 { max-width: 8.5ch; font-size: clamp(3.7rem, 16vw, 5.8rem); }
+  .public-root .hero-lede { margin-top: 1.5rem; font-size: .96rem; }
+  .public-root .hero-actions { align-items: stretch; flex-direction: column; gap: .7rem; }
+  .public-root .hero-actions .button-primary { width: 100%; min-height: var(--target-min, 44px); }
+  .public-root .hero-actions .text-link { justify-content: center; min-height: var(--target-min, 44px); }
+  .public-root .landing-hero-notes { display: grid; gap: .7rem; margin-top: 2.2rem; }
+  .public-root .landing-stage { min-height: 23rem; margin-top: 1rem; }
+  .public-root .landing-portal { inset: 0; }
+  .public-root .landing-portal-artwork { width: 100%; }
+  .public-root .landing-float-card { min-width: 8.4rem; padding: .6rem; }
+  .public-root .landing-float-pack { top: 0; right: -.15rem; }
+  .public-root .landing-float-replay { right: 0; bottom: 0; }
+  .public-root .landing-signal-bar { grid-template-columns: 1fr; width: calc(100% - 1rem); }
+  .public-root .landing-metric { border-right: 0; border-bottom: 1px solid var(--border-subtle); }
+  .public-root .landing-metric:last-child { border-bottom: 0; }
+  .public-root .landing-story .steps,
+  .public-root .landing-collection-grid { grid-template-columns: 1fr; }
+  .public-root .landing-section-head { display: block; }
+  .public-root .landing-section-head > .text-link { margin-top: 1rem; }
+  .public-root .landing-story .step-card { min-height: 12rem; }
+  .public-root .landing-section { padding-block: 4rem; }
+  .public-root .landing-section h2 { font-size: clamp(2.1rem, 10vw, 3.2rem); }
+  .public-root .landing-pack-art { min-height: 13rem; }
+  .public-root .landing-contract-trace { margin-top: 1rem; }
+  .public-root .public-footer { align-items: flex-start; flex-direction: column; padding-block: 1.5rem; }
+}
+
+/* The portal is the landing page's signature art: cinematic generated artwork,
+   slow orbital motion, and sparse glass annotations create a calm astral scene. */
+.public-root .landing-stage { min-height: clamp(28rem, 43vw, 40rem); overflow: visible; }
+.public-root .landing-portal { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; isolation: isolate; }
+.public-root .landing-portal-artwork { position: relative; z-index: 0; display: block; width: 100%; height: 100%; max-height: 40rem; object-fit: cover; object-position: 62% 52%; filter: saturate(.84) drop-shadow(0 1.5rem 2rem rgba(1,9,24,.48)); mask-image: radial-gradient(ellipse 78% 82% at 62% 52%, #000 54%, transparent 100%); }
+.public-root .landing-portal-orbit { position: absolute; z-index: 1; display: block; border: 1px solid rgba(156,220,255,.2); border-radius: 50%; pointer-events: none; }
+.public-root .landing-portal-orbit.orbit-a { inset: 12% 3%; transform: rotate(-26deg); border-color: rgba(132,215,255,.28); }
+.public-root .landing-portal-orbit.orbit-b { inset: 0 20%; transform: rotate(58deg); border-style: dashed; border-color: rgba(174,166,255,.2); }
+.public-root .landing-portal-orbit::before { position: absolute; top: 15%; left: 13%; width: .42rem; height: .42rem; content: ""; border: 1px solid rgba(218,247,255,.8); border-radius: 50%; background: var(--abu-portal); box-shadow: 0 0 1.2rem rgba(120,209,255,.85); }
+.public-root .landing-portal-orbit.orbit-b::before { top: auto; right: 11%; bottom: 18%; left: auto; width: .28rem; height: .28rem; background: #c6baff; box-shadow: 0 0 1rem rgba(166,155,255,.8); }
+.public-root .landing-float-card { border-color: rgba(165,207,241,.18); border-radius: 1rem; background: rgba(9,20,43,.74); backdrop-filter: blur(16px); }
+.public-root .landing-float-pack { top: 8%; right: -1%; }
+.public-root .landing-float-replay { bottom: 9%; left: -2%; }
+.public-root .landing-float-replay .landing-icon { color: #c4bdff; }
+.public-root .hero-copy h1 { max-width: 9ch; font-size: clamp(3.8rem, 7vw, 6.8rem); font-weight: 600; letter-spacing: -.075em; line-height: .95; }
+.public-root .hero-copy h1 .is-accent { color: var(--abu-portal); text-shadow: 0 0 2rem rgba(120,209,255,.18); }
+
+/* A measured opening sequence leads from the headline into the portal scene. */
+.public-root .landing-title-line { animation: landing-title-arrive .72s cubic-bezier(.2, .8, .2, 1) both; }
+.public-root .landing-title-line:nth-child(2) { animation-delay: .09s; }
+.public-root .landing-title-line:nth-child(3) { animation-delay: .18s; }
+.public-root .landing-hero-notes span { animation: landing-note-arrive .55s cubic-bezier(.2, .8, .2, 1) both; }
+.public-root .landing-hero-notes span:nth-child(2) { animation-delay: .16s; }
+.public-root .landing-hero-notes span:nth-child(3) { animation-delay: .24s; }
+@keyframes landing-title-arrive { from { opacity: 0; transform: translateY(1.15rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes landing-note-arrive { from { opacity: 0; transform: translateY(.45rem); } to { opacity: 1; transform: translateY(0); } }
+
+/* Scroll progress drives section and card entrances without a main-thread listener. */
+@supports (animation-timeline: view()) {
+  .public-root .landing-section:not(.landing-final-cta) {
+    animation: landing-scroll-arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 26%;
+  }
+  .public-root .landing-story .step-card,
+  .public-root .landing-pack-card,
+  .public-root .landing-proof-card,
+  .public-root .landing-trace-item {
+    animation: landing-card-arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 34%;
+  }
+  .public-root .landing-story .step-card:nth-child(2),
+  .public-root .landing-collection-grid .landing-pack-card:nth-child(2),
+  .public-root .landing-proof-card:nth-child(2),
+  .public-root .landing-trace-item:nth-child(3) { animation-range: entry 5% entry 39%; }
+  .public-root .landing-story .step-card:nth-child(3),
+  .public-root .landing-proof-card:nth-child(3),
+  .public-root .landing-trace-item:nth-child(5) { animation-range: entry 10% entry 44%; }
+}
+@keyframes landing-scroll-arrive { from { opacity: .55; translate: 0 1.1rem; } to { opacity: 1; translate: 0 0; } }
+@keyframes landing-card-arrive { from { opacity: .35; translate: 0 1rem; scale: .985; } to { opacity: 1; translate: 0 0; scale: 1; } }
+
+/* Small physical responses make the portal surfaces feel touchable. */
+.public-root .public-nav a,
+.public-root .public-footer a,
+.public-root .public-mobile-links a,
+.public-root .public-header > .button,
+.public-root .public-menu-toggle,
+.public-root .public-menu-close,
+.public-root .landing-proof-actions .button,
+.public-root .landing-proof-actions .text-link {
+  transition: color .22s ease, background-color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s cubic-bezier(.2,.8,.2,1);
+}
+.public-root .hero-actions .button:hover,
+.public-root .public-header > .button:hover,
+.public-root .public-menu-toggle:hover,
+.public-root .public-menu-close:hover,
+.public-root .landing-proof-actions .button:hover { transform: translateY(-2px); }
+.public-root .hero-actions .button:active,
+.public-root .landing-proof-actions .button:active { transform: translateY(1px) scale(.985); }
+.public-root .public-nav a:focus-visible,
+.public-root .public-footer a:focus-visible,
+.public-root .landing-section a:focus-visible,
+.public-root .public-menu-toggle:focus-visible,
+.public-root .public-menu-close:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 4px; }
+.public-root .landing-story .step-card {
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .35s ease, box-shadow .35s ease;
+}
+.public-root .landing-story .step-card:hover { z-index: 2; transform: translateY(-5px); background: var(--surface-elevated); box-shadow: 0 1rem 2.5rem rgba(0,0,0,.2); }
+.public-root .landing-story .step-card > .landing-icon { transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .3s ease; }
+.public-root .landing-story .step-card:hover > .landing-icon { transform: rotate(-8deg) scale(1.06); border-color: var(--accent-primary); box-shadow: 0 0 1.2rem rgba(120,209,255,.16); }
+.public-root .landing-pack-card { transition: transform .38s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .38s ease; }
+.public-root .landing-pack-card:hover { transform: translateY(-6px); border-color: rgba(120,209,255,.38); box-shadow: 0 1.3rem 3rem rgba(0,0,0,.28), 0 0 2rem rgba(120,209,255,.06); }
+.public-root .landing-pack-art { transition: background-color .35s ease; }
+.public-root .landing-pack-mark,
+.public-root .landing-pack-art > .landing-icon { transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+.public-root .landing-pack-card:hover .landing-pack-mark { transform: rotate(50deg) scale(1.05); box-shadow: 0 0 2.2rem rgba(120,209,255,.22); }
+.public-root .landing-pack-card:hover .landing-pack-art > .landing-icon { transform: scale(1.1) rotate(-6deg); }
+.public-root .landing-contract-trace { transition: border-color .3s ease, box-shadow .3s ease; }
+.public-root .landing-contract-trace:hover { border-color: rgba(120,209,255,.3); box-shadow: 0 1.2rem 2.8rem rgba(0,0,0,.26), 0 0 2rem rgba(120,209,255,.05); }
+.public-root .landing-trace-item { transition: background-color .24s ease, border-color .24s ease; }
+.public-root .landing-trace-item:hover { border-color: var(--border-subtle); background: rgba(120,209,255,.045); }
+.public-root .landing-trace-item > .landing-icon { transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s ease; }
+.public-root .landing-trace-item:hover > .landing-icon { transform: scale(1.08); border-color: var(--accent-primary); }
+.public-root .landing-proof-card[aria-selected="true"] { box-shadow: inset 0 0 0 1px var(--product-line-strong), 0 .8rem 1.8rem rgba(5,12,26,.18); }
+.public-root .landing-final-cta::before { animation: landing-final-orbit 30s linear infinite; }
+@keyframes landing-final-orbit { to { transform: translateX(-50%) rotate(360deg); } }
+
+/* Keep the portal alive through three quiet layers: aperture, orbiting marks,
+   and a low-amplitude halo behind the artwork. */
+.public-root .landing-portal-artwork { animation: portal-breathe 9s cubic-bezier(.4, 0, .2, 1) infinite; }
+.public-root .landing-portal-orbit.orbit-a { animation: portal-orbit-a 54s linear infinite; }
+.public-root .landing-portal-orbit.orbit-b { animation: portal-orbit-b 72s linear infinite; }
+.public-root .landing-stage-glow { animation: portal-halo 7s cubic-bezier(.4, 0, .2, 1) infinite; }
+.public-root .landing-float-pack { animation: landing-float-in 6s cubic-bezier(.4, 0, .2, 1) .2s infinite; }
+.public-root .landing-float-replay { animation: landing-float-in 7s cubic-bezier(.4, 0, .2, 1) 1s infinite reverse; }
+@keyframes portal-halo { 0%, 100% { opacity: .48; transform: scale(.98); } 50% { opacity: .78; transform: scale(1.025); } }
+
+@media (max-width: 900px) {
+  .public-root .hero-copy { max-width: min(100%, 28rem); }
+  .public-root .landing-stage { position: absolute; inset: 0 -1rem 0 auto; width: min(62%, 34rem); height: auto; min-height: 0; margin: 0; opacity: .5; }
+  .public-root .landing-float-pack { right: 0; }
+  .public-root .landing-float-replay { display: none; }
+}
+@media (max-width: 700px) {
+  .public-root .landing-hero { min-height: min(38rem, calc(100svh - 4.75rem)); align-items: start; padding-top: 3.5rem; padding-bottom: 2rem; }
+  .public-root .hero-copy { z-index: 2; max-width: 29rem; }
+  .public-root .hero-copy h1 { max-width: 12ch; font-size: clamp(3rem, 13.7vw, 4.3rem); line-height: .92; }
+  .public-root .hero-lede { max-width: 29ch; margin-top: 1.1rem; font-size: .92rem; line-height: 1.55; }
+  .public-root .hero-actions { align-items: center; flex-direction: row; flex-wrap: wrap; gap: .55rem .8rem; margin-top: 1.4rem; }
+  .public-root .hero-actions .button-primary { width: auto; min-width: 10.5rem; }
+  .public-root .hero-actions .text-link { justify-content: flex-start; }
+  .public-root .landing-hero-notes { display: flex; flex-wrap: wrap; gap: .6rem .8rem; max-width: 24rem; margin-top: 1.35rem; font-size: .52rem; }
+  .public-root .landing-stage { position: absolute; top: 5.25rem; right: -1rem; z-index: 1; width: calc(100% + 2rem); height: 22rem; min-height: 0; margin: 0; opacity: .42; pointer-events: none; }
+  .public-root .landing-stage::before,
+  .public-root .landing-stage::after { z-index: 3; }
+  .public-root .landing-portal-artwork { object-position: 64% 50%; }
+  .public-root .landing-portal-orbit.orbit-a { inset: 12% 0; }
+  .public-root .landing-portal-orbit.orbit-b { inset-inline: 15%; }
+  .public-root .landing-float-card { display: none; }
+}
+
+/* Keep landing metadata legible at compact widths without constraining the hero actions. */
+.public-root .eyebrow,
+.public-root .landing-hero-notes,
+.public-root .landing-float-copy small,
+.public-root .landing-metric-copy small,
+.public-root .landing-metric-copy > span,
+.public-root .landing-story .step-card b,
+.public-root .landing-proof-index,
+.public-root .landing-proof-label,
+.public-root .landing-pack-art-label,
+.public-root .landing-pack-meta,
+.public-root .landing-trace-item small {
+  font-size: max(.75rem, 12px);
+  line-height: 1.4;
+}
+.public-root .landing-hero-notes { letter-spacing: .04em; }
+.public-root .landing-metric-copy > span { overflow: visible; text-overflow: clip; white-space: normal; }
+.public-root .landing-pack-meta { flex-wrap: wrap; }
+
+/* ------------------------------------------------------------------ */
+/* Reduced-motion: honour both the app setting and the OS preference. */
+/* Entrance animations, infinite loops, scroll-timeline drives and    */
+/* hover transforms are suppressed; static appearance is preserved.   */
+/* ------------------------------------------------------------------ */
+.public-root.reduced-motion .hero-copy,
+.public-root.reduced-motion .landing-portal,
+.public-root.reduced-motion .landing-title-line,
+.public-root.reduced-motion .landing-hero-notes span,
+.public-root.reduced-motion .landing-portal-artwork,
+.public-root.reduced-motion .landing-portal-orbit,
+.public-root.reduced-motion .landing-stage-glow,
+.public-root.reduced-motion .landing-float-pack,
+.public-root.reduced-motion .landing-float-replay,
+.public-root.reduced-motion .landing-metric > .landing-icon,
+.public-root.reduced-motion .landing-pack-art::before,
+.public-root.reduced-motion .landing-pack-art::after,
+.public-root.reduced-motion .landing-stage::after,
+.public-root.reduced-motion .landing-final-cta::before,
+.public-root.reduced-motion .landing-section:not(.landing-final-cta),
+.public-root.reduced-motion .landing-story .step-card,
+.public-root.reduced-motion .landing-pack-card,
+.public-root.reduced-motion .landing-proof-card,
+.public-root.reduced-motion .landing-trace-item,
+.reduced-motion .public-root .hero-copy,
+.reduced-motion .public-root .landing-portal,
+.reduced-motion .public-root .landing-title-line,
+.reduced-motion .public-root .landing-hero-notes span,
+.reduced-motion .public-root .landing-portal-artwork,
+.reduced-motion .public-root .landing-portal-orbit,
+.reduced-motion .public-root .landing-stage-glow,
+.reduced-motion .public-root .landing-float-pack,
+.reduced-motion .public-root .landing-float-replay,
+.reduced-motion .public-root .landing-metric > .landing-icon,
+.reduced-motion .public-root .landing-pack-art::before,
+.reduced-motion .public-root .landing-pack-art::after,
+.reduced-motion .public-root .landing-stage::after,
+.reduced-motion .public-root .landing-final-cta::before,
+.reduced-motion .public-root .landing-section:not(.landing-final-cta),
+.reduced-motion .public-root .landing-story .step-card,
+.reduced-motion .public-root .landing-pack-card,
+.reduced-motion .public-root .landing-proof-card,
+.reduced-motion .public-root .landing-trace-item {
+  animation: none !important;
+  animation-timeline: none !important;
+}
+
+.public-root.reduced-motion .hero-actions .button,
+.public-root.reduced-motion .public-mobile-links a,
+.public-root.reduced-motion .public-header > .button,
+.public-root.reduced-motion .public-menu-toggle,
+.public-root.reduced-motion .public-menu-close,
+.public-root.reduced-motion .landing-proof-actions .button,
+.public-root.reduced-motion .landing-proof-actions .text-link,
+.public-root.reduced-motion .landing-section .text-link,
+.public-root.reduced-motion .product-story .steps > div,
+.public-root.reduced-motion .landing-proof-card,
+.public-root.reduced-motion .landing-story .step-card,
+.public-root.reduced-motion .landing-story .step-card > .landing-icon,
+.public-root.reduced-motion .landing-pack-card,
+.public-root.reduced-motion .landing-pack-mark,
+.public-root.reduced-motion .landing-pack-art,
+.public-root.reduced-motion .landing-pack-art > .landing-icon,
+.public-root.reduced-motion .landing-contract-trace,
+.public-root.reduced-motion .landing-trace-item,
+.public-root.reduced-motion .landing-trace-item > .landing-icon,
+.reduced-motion .public-root .hero-actions .button,
+.reduced-motion .public-root .public-mobile-links a,
+.reduced-motion .public-root .public-header > .button,
+.reduced-motion .public-root .public-menu-toggle,
+.reduced-motion .public-root .public-menu-close,
+.reduced-motion .public-root .landing-proof-actions .button,
+.reduced-motion .public-root .landing-proof-actions .text-link,
+.reduced-motion .public-root .landing-section .text-link,
+.reduced-motion .public-root .product-story .steps > div,
+.reduced-motion .public-root .landing-proof-card,
+.reduced-motion .public-root .landing-story .step-card,
+.reduced-motion .public-root .landing-story .step-card > .landing-icon,
+.reduced-motion .public-root .landing-pack-card,
+.reduced-motion .public-root .landing-pack-mark,
+.reduced-motion .public-root .landing-pack-art,
+.reduced-motion .public-root .landing-pack-art > .landing-icon,
+.reduced-motion .public-root .landing-contract-trace,
+.reduced-motion .public-root .landing-trace-item,
+.reduced-motion .public-root .landing-trace-item > .landing-icon {
+  transition: none !important;
+}
+
+.public-root.reduced-motion .hero-actions .button:hover,
+.public-root.reduced-motion .hero-actions .button:active,
+.public-root.reduced-motion .public-header > .button:hover,
+.public-root.reduced-motion .public-menu-toggle:hover,
+.public-root.reduced-motion .public-menu-close:hover,
+.public-root.reduced-motion .landing-proof-actions .button:hover,
+.public-root.reduced-motion .landing-proof-actions .button:active,
+.public-root.reduced-motion .product-story .steps > div:hover,
+.public-root.reduced-motion .landing-proof-card:hover,
+.public-root.reduced-motion .landing-story .step-card:hover,
+.public-root.reduced-motion .landing-story .step-card:hover > .landing-icon,
+.public-root.reduced-motion .landing-pack-card:hover,
+.public-root.reduced-motion .landing-pack-card:hover .landing-pack-mark,
+.public-root.reduced-motion .landing-pack-card:hover .landing-pack-art > .landing-icon,
+.public-root.reduced-motion .landing-contract-trace:hover,
+.public-root.reduced-motion .landing-trace-item:hover,
+.public-root.reduced-motion .landing-trace-item:hover > .landing-icon,
+.reduced-motion .public-root .hero-actions .button:hover,
+.reduced-motion .public-root .hero-actions .button:active,
+.reduced-motion .public-root .public-header > .button:hover,
+.reduced-motion .public-root .public-menu-toggle:hover,
+.reduced-motion .public-root .public-menu-close:hover,
+.reduced-motion .public-root .landing-proof-actions .button:hover,
+.reduced-motion .public-root .landing-proof-actions .button:active,
+.reduced-motion .public-root .product-story .steps > div:hover,
+.reduced-motion .public-root .landing-proof-card:hover,
+.reduced-motion .public-root .landing-story .step-card:hover,
+.reduced-motion .public-root .landing-story .step-card:hover > .landing-icon,
+.reduced-motion .public-root .landing-pack-card:hover,
+.reduced-motion .public-root .landing-pack-card:hover .landing-pack-mark,
+.reduced-motion .public-root .landing-pack-card:hover .landing-pack-art > .landing-icon,
+.reduced-motion .public-root .landing-contract-trace:hover,
+.reduced-motion .public-root .landing-trace-item:hover,
+.reduced-motion .public-root .landing-trace-item:hover > .landing-icon {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-root .hero-copy,
+  .public-root .landing-portal,
+  .public-root .landing-title-line,
+  .public-root .landing-hero-notes span,
+  .public-root .landing-portal-artwork,
+  .public-root .landing-portal-orbit,
+  .public-root .landing-stage-glow,
+  .public-root .landing-float-pack,
+  .public-root .landing-float-replay,
+  .public-root .landing-metric > .landing-icon,
+  .public-root .landing-pack-art::before,
+  .public-root .landing-pack-art::after,
+  .public-root .landing-stage::after,
+  .public-root .landing-final-cta::before,
+  .public-root .landing-section:not(.landing-final-cta),
+  .public-root .landing-story .step-card,
+  .public-root .landing-pack-card,
+  .public-root .landing-proof-card,
+  .public-root .landing-trace-item {
+    animation: none !important;
+    animation-timeline: none !important;
+  }
+
+  .public-root .hero-actions .button,
+  .public-root .public-mobile-links a,
+  .public-root .public-header > .button,
+  .public-root .public-menu-toggle,
+  .public-root .public-menu-close,
+  .public-root .landing-proof-actions .button,
+  .public-root .landing-proof-actions .text-link,
+  .public-root .landing-section .text-link,
+  .public-root .product-story .steps > div,
+  .public-root .landing-proof-card,
+  .public-root .landing-story .step-card,
+  .public-root .landing-story .step-card > .landing-icon,
+  .public-root .landing-pack-card,
+  .public-root .landing-pack-mark,
+  .public-root .landing-pack-art,
+  .public-root .landing-pack-art > .landing-icon,
+  .public-root .landing-contract-trace,
+  .public-root .landing-trace-item,
+  .public-root .landing-trace-item > .landing-icon {
+    transition: none !important;
+  }
+
+  .public-root .hero-actions .button:hover,
+  .public-root .hero-actions .button:active,
+  .public-root .public-header > .button:hover,
+  .public-root .public-menu-toggle:hover,
+  .public-root .public-menu-close:hover,
+  .public-root .landing-proof-actions .button:hover,
+  .public-root .landing-proof-actions .button:active,
+  .public-root .product-story .steps > div:hover,
+  .public-root .landing-proof-card:hover,
+  .public-root .landing-story .step-card:hover,
+  .public-root .landing-story .step-card:hover > .landing-icon,
+  .public-root .landing-pack-card:hover,
+  .public-root .landing-pack-card:hover .landing-pack-mark,
+  .public-root .landing-pack-card:hover .landing-pack-art > .landing-icon,
+  .public-root .landing-contract-trace:hover,
+  .public-root .landing-trace-item:hover,
+  .public-root .landing-trace-item:hover > .landing-icon {
+    transform: none !important;
+  }
+}

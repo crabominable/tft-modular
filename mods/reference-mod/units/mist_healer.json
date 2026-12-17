@@ -4,6 +4,16 @@
   "cost": 2,
   "traits": ["emberkin"],
   "ability_id": "mist_balm",
+  "sprite": {
+    "file": "assets/sprites/mist_healer.png",
+    "sha256": "99b9b6e1dd40b155a2d939ea5d4217c442dd9ba49f8871ce1ff734e49170a41c",
+    "bytes": 937918,
+    "mime": "image/png",
+    "width": 1254,
+    "height": 1254,
+    "scale": 0.82,
+    "ground_anchor": { "x": 0.5, "y": 0.985 }
+  },
   "stats": {
     "hp": 450,
     "atk": 30,

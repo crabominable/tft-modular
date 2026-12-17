@@ -1,0 +1,16 @@
+{
+  "trigger": "ON_CAST",
+  "id": "chakra-control",
+  "name": "Chakra Control",
+  "mana_cost": 60,
+  "targeting": {
+    "type": "SELF"
+  },
+  "effects": [
+    {
+      "type": "HEAL",
+      "amount": 240,
+      "scaling": "NONE"
+    }
+  ]
+}

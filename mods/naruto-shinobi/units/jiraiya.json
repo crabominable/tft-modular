@@ -1,0 +1,27 @@
+{
+  "id": "jiraiya",
+  "name": "Jiraiya",
+  "cost": 4,
+  "traits": [
+    "leaf",
+    "taijutsu"
+  ],
+  "ability_id": "toad-summoning",
+  "stats": {
+    "hp": 980,
+    "atk": 62,
+    "armor": 36,
+    "mr": 34,
+    "range": 2,
+    "attack_speed_milli": 920
+  },
+  "art_url": null,
+  "art": {
+    "file": "assets/jiraiya.webp",
+    "sha256": "f8b05a3ec7d7e737791bd44719160148708ad4c1eec27c6c2c4a7e3a9a64f216",
+    "bytes": 162402,
+    "mime": "image/webp",
+    "width": 1024,
+    "height": 1024
+  }
+}

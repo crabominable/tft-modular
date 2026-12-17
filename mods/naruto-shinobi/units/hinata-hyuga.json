@@ -1,0 +1,27 @@
+{
+  "id": "hinata-hyuga",
+  "name": "Hinata Hyuga",
+  "cost": 1,
+  "traits": [
+    "leaf",
+    "sensor"
+  ],
+  "ability_id": "byakugan",
+  "stats": {
+    "hp": 600,
+    "atk": 39,
+    "armor": 20,
+    "mr": 24,
+    "range": 1,
+    "attack_speed_milli": 760
+  },
+  "art_url": null,
+  "art": {
+    "file": "assets/hinata-hyuga.webp",
+    "sha256": "708235f22e980aa6eb6c37b339df330cb74253b0103cb84fbd9c776e427cb9f2",
+    "bytes": 157220,
+    "mime": "image/webp",
+    "width": 1024,
+    "height": 1024
+  }
+}

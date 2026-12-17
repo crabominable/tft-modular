@@ -1,0 +1,16 @@
+{
+  "trigger": "ON_CAST",
+  "id": "creation-rebirth",
+  "name": "Creation Rebirth",
+  "mana_cost": 90,
+  "targeting": {
+    "type": "SELF"
+  },
+  "effects": [
+    {
+      "type": "HEAL",
+      "amount": 420,
+      "scaling": "NONE"
+    }
+  ]
+}

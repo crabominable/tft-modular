@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">ABU — Auto Battler Universe</title>
+  <desc id="desc">Um portal para novos universos auto-battler.</desc>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#070d1f"/>
+      <stop offset="1" stop-color="#14264a"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#78d1ff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#78d1ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#night)"/>
+  <circle cx="930" cy="310" r="310" fill="url(#halo)"/>
+  <circle cx="930" cy="310" r="205" fill="none" stroke="#78d1ff" stroke-opacity=".68" stroke-width="2"/>
+  <ellipse cx="930" cy="310" rx="105" ry="195" fill="none" stroke="#a69bff" stroke-opacity=".8" stroke-width="2" transform="rotate(28 930 310)"/>
+  <circle cx="930" cy="310" r="76" fill="#0d1933" stroke="#bceaff" stroke-width="2"/>
+  <circle cx="930" cy="310" r="21" fill="#78d1ff"/>
+  <text x="92" y="197" fill="#78d1ff" font-family="Outfit, sans-serif" font-size="25" font-weight="700" letter-spacing="8">ABU · AUTO BATTLER UNIVERSE</text>
+  <text x="88" y="302" fill="#f3f7ff" font-family="Sora, sans-serif" font-size="66" font-weight="700">Atravesse o portal.</text>
+  <text x="94" y="362" fill="#b7c7e2" font-family="Outfit, sans-serif" font-size="29">Seu próximo universo começa na arena.</text>
+</svg>

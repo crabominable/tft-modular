@@ -1,0 +1,21 @@
+{
+  "trigger": "ON_CAST",
+  "id": "sand-coffin",
+  "name": "Sand Coffin",
+  "mana_cost": 80,
+  "targeting": {
+    "type": "NEAREST_ENEMY",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "STUN",
+      "duration_ms": 1500
+    },
+    {
+      "type": "DAMAGE",
+      "amount": 125,
+      "scaling": "NONE"
+    }
+  ]
+}

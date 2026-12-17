@@ -1,0 +1,1561 @@
+.result-draw { color: var(--product-amber); }
+.result-unfinished { color: var(--product-cyan); }
+
+.empty-state {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: start;
+  gap: 1rem;
+  width: min(100% - 3rem, 54rem);
+  margin-inline: auto;
+  padding-block: 5rem;
+}
+.empty-state h1, .empty-state h2 { max-width: 38rem; margin: 0; font: 700 clamp(2.6rem, 7vw, 5rem)/.92 var(--product-display); letter-spacing: -.04em; }
+.empty-state p:not(.eyebrow) { max-width: 32rem; margin: 0; color: var(--product-copy); line-height: 1.6; }
+.empty-state-mark { color: var(--product-amber); font: 800 1rem/1 var(--product-mono); letter-spacing: .16em; }
+.empty-state-path { color: var(--product-muted); font: .7rem/1 var(--product-mono); }
+.empty-state.compact { min-height: auto; width: auto; padding: 3rem 0; }
+.client-content .empty-state {
+  min-height: auto;
+  width: min(100%, 54rem);
+  margin-inline: 0;
+  padding-block: 2rem;
+}
+
+/* Teatro Tático — approved game surface. This final layer intentionally owns
+   the match geometry so legacy responsive declarations cannot turn the game
+   back into a scrolling document. */
+.match-outlet .game-shell {
+  --theater-brass: #d8a936;
+  --theater-brass-soft: rgba(216, 169, 54, .24);
+  --theater-felt: #0b211c;
+  --theater-iron: #071018;
+  isolation: isolate;
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(32, 88, 70, .18), transparent 42%),
+    linear-gradient(145deg, #070d13, #03070c 72%);
+}
+
+.match-outlet .top-bar {
+  min-height: 0;
+  border-bottom: 1px solid var(--theater-brass-soft);
+  background:
+    linear-gradient(90deg, rgba(216,169,54,.055) 1px, transparent 1px) 0 0 / 24px 100%,
+    linear-gradient(180deg, #0d151e, #070c12);
+  box-shadow: 0 8px 24px rgba(0,0,0,.38), inset 0 -1px rgba(255,255,255,.025);
+}
+
+.match-outlet .eco-stat {
+  display: grid;
+  grid-template-columns: 1.05rem auto;
+  grid-template-rows: auto auto;
+  column-gap: .35rem;
+  align-content: center;
+  border-radius: 6px;
+}
+.match-outlet .eco-icon { grid-row: 1 / -1; display: grid; place-items: center; color: currentColor; }
+.match-outlet .eco-icon .ui-icon { width: 1rem; height: 1rem; }
+.match-outlet .eco-stat .lbl { grid-column: 2; font-size: .56rem; }
+.match-outlet .eco-stat .val { grid-column: 2; line-height: .9; }
+
+.match-outlet .hex-field {
+  border-radius: 12px;
+  border: 1px solid rgba(216,169,54,.38);
+  background:
+    repeating-linear-gradient(25deg, rgba(255,255,255,.014) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 50% 45%, rgba(42,104,79,.34), transparent 66%),
+    linear-gradient(145deg, #102b23, var(--theater-felt));
+  box-shadow:
+    0 18px 46px rgba(0,0,0,.5),
+    inset 0 0 0 4px rgba(3,8,10,.62),
+    inset 0 0 52px rgba(0,0,0,.36);
+}
+.match-outlet .hex-cell {
+  border-radius: 9px;
+  border: 1px solid rgba(158,202,177,.24);
+  background: linear-gradient(145deg, rgba(17,52,42,.64), rgba(7,24,21,.72));
+  box-shadow: inset 0 1px rgba(255,255,255,.025), inset 0 -8px 18px rgba(0,0,0,.16);
+}
+.match-outlet .hex-socket {
+  width: clamp(1.5rem, 4vw, 2.25rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(156,200,178,.2);
+  border-radius: 50%;
+  box-shadow: inset 0 4px 10px rgba(0,0,0,.42), 0 1px rgba(255,255,255,.025);
+}
+.match-outlet .hex-cell.valid-target .hex-socket,
+.match-outlet .hex-cell.valid-target .hex-empty-label { color: #baffd2; }
+.match-outlet .phase-banner {
+  font-size: clamp(.78rem, 1.8vw, 1.15rem);
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: none;
+  color: rgba(225,238,229,.055);
+}
+
+.match-outlet .unit-action.icon-only {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity .14s ease, transform .14s ease, background .14s ease;
+}
+.match-outlet .unit-action.icon-only .ui-icon { width: .85rem; height: .85rem; }
+.match-outlet .hex-cell:is(:hover, :focus-within, .selected) .unit-action.icon-only,
+.match-outlet .bench-entry:is(:hover, :focus-within) .unit-action.icon-only { opacity: 1; transform: none; }
+
+.match-outlet .bench-row {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  width: 100%;
+  overflow: visible;
+}
+.match-outlet .bench-entry { min-width: 0; position: relative; }
+.match-outlet .bench-slot { width: 100%; min-width: 0; max-width: none; }
+.match-outlet .bench-slot.empty {
+  min-width: 0;
+  background: rgba(2,8,11,.28);
+  border: 1px dashed rgba(143,184,168,.18);
+  box-shadow: inset 0 4px 10px rgba(0,0,0,.28);
+}
+.match-outlet .bench-entry > .unit-action { position: absolute; right: -.12rem; top: -.28rem; z-index: 4; }
+
+.match-outlet .shop-dock {
+  border-top: 1px solid rgba(216,169,54,.38);
+  background:
+    linear-gradient(90deg, rgba(216,169,54,.04) 1px, transparent 1px) 0 0 / 28px 100%,
+    linear-gradient(180deg, #0c151e, #070c12);
+  box-shadow: 0 -12px 34px rgba(0,0,0,.42);
+}
+.match-outlet .shop-controls .btn-tft,
+.match-outlet .shop-end .btn-tft,
+.match-outlet .shop-card .buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  font-family: var(--product-display, var(--font-display));
+  font-weight: 750;
+  letter-spacing: .015em;
+  text-transform: none;
+}
+.match-outlet .button-icon { display: inline-grid; place-items: center; flex: 0 0 auto; }
+.match-outlet .button-icon .ui-icon { width: .95rem; height: .95rem; }
+.match-outlet .shop-card.empty { opacity: .34; }
+.match-outlet .shop-card.empty .art-empty {
+  border-style: dashed;
+  background: radial-gradient(circle, rgba(216,169,54,.08), transparent 62%);
+}
+
+.remote-match-outlet .top-bar .status-rail {
+  grid-area: utilities;
+  justify-self: end;
+  width: auto;
+  min-width: 0;
+  min-height: 1.75rem;
+  margin: 0;
+  padding: .28rem .55rem;
+  border: 1px solid rgba(70,204,126,.28);
+  border-radius: 999px;
+  background: rgba(5,18,14,.72);
+  font-size: .6rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.remote-match-outlet .top-bar .status-rail::before {
+  content: "";
+  width: .42rem;
+  height: .42rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.remote-match-outlet .top-bar .status-rail[data-status-state="synced"] .status-rail-message {
+  max-width: 9rem;
+}
+
+@media (max-width: 1100px) {
+  .match-outlet .game-shell,
+  .remote-match-outlet .game-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 0 minmax(0, 1fr) minmax(13.5rem, 31dvh);
+    grid-template-areas: "top" "guide" "arena" "shop";
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+  .match-outlet .traits-panel,
+  .match-outlet .foes-panel { display: none; }
+  .match-outlet .top-bar {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: auto auto;
+    grid-template-areas: "brand economy" "stage phase";
+    padding: .45rem .65rem;
+  }
+  .match-outlet .top-bar .replay-utilities { display: none; }
+  .remote-match-outlet .top-bar .status-rail {
+    position: absolute;
+    top: .35rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .match-outlet .arena { min-height: 0; padding: .35rem; overflow: hidden; }
+  .match-outlet .hex-field { width: 100%; height: 100%; min-height: 0; max-height: 100%; padding: .42rem .55rem; }
+  .match-outlet .board-stack { min-height: 0; }
+  .match-outlet .board-side { min-height: 0; }
+  .match-outlet .shop-dock {
+    grid-template-columns: minmax(7.5rem, 10rem) minmax(0, 1fr) minmax(7rem, 9rem);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "guidance guidance guidance" "controls row end";
+    gap: .45rem;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+    padding: .45rem .55rem .55rem;
+  }
+  .match-outlet .shop-guidance { grid-area: guidance; padding: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .match-outlet .shop-controls { grid-area: controls; grid-template-columns: 1fr; align-content: stretch; min-width: 0; }
+  .match-outlet .shop-gold-block { grid-column: auto; }
+  .match-outlet .shop-row {
+    grid-area: row;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: .35rem;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+  }
+  .match-outlet .shop-card { width: auto; min-width: 0; min-height: 0; height: 100%; }
+  .match-outlet .shop-end { grid-area: end; grid-template-columns: 1fr; align-content: stretch; min-width: 0; }
+  .match-outlet .shop-controls .btn-tft,
+  .match-outlet .shop-end .btn-tft { min-width: 0; padding: .42rem; }
+}
+
+@media (max-width: 640px) {
+  .match-outlet .game-shell,
+  .remote-match-outlet .game-shell {
+    grid-template-rows: auto minmax(0, 1fr) minmax(14.25rem, 29dvh);
+    grid-template-areas: "top" "arena" "shop";
+  }
+  .match-outlet .top-bar {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: auto auto auto;
+    grid-template-areas: "brand economy" "stage stage" "phase phase";
+    gap: .2rem .4rem;
+  }
+  .match-outlet .brand-pack,
+  .match-outlet .phase-action-rail { display: none; }
+  .match-outlet .eco-stat { min-width: 2.9rem; padding: .2rem .28rem; grid-template-columns: .8rem auto; column-gap: .2rem; }
+  .match-outlet .eco-stat .lbl { display: none; }
+  .match-outlet .eco-stat .val { font-size: 1.15rem; }
+  .match-outlet .eco-icon .ui-icon { width: .78rem; height: .78rem; }
+  .match-outlet .stage { font-size: .72rem; }
+  .remote-match-outlet .top-bar .status-rail { top: auto; bottom: .35rem; left: auto; right: .55rem; transform: none; }
+  .match-outlet .hex-field { padding: .35rem .4rem; gap: .2rem; }
+  .match-outlet .board-stack { gap: .22rem; }
+  .match-outlet .board-label { font-size: .5rem; }
+  .match-outlet .board-side { gap: .22rem; grid-template-rows: repeat(2, minmax(2.7rem, 1fr)); }
+  .match-outlet .bench-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .22rem; }
+  .match-outlet .bench-entry:nth-child(n+6),
+  .match-outlet .bench-slot.empty:nth-child(n+6) { grid-row: 2; }
+  .match-outlet .bench-name { display: none; }
+  .match-outlet .shop-dock {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "guidance controls" "row row" "end end";
+    gap: .35rem;
+    padding: .38rem .42rem max(.42rem, env(safe-area-inset-bottom));
+  }
+  .match-outlet .shop-guidance { align-self: center; font-size: .58rem; }
+  .match-outlet .shop-controls { grid-template-columns: repeat(2, minmax(3.2rem, 1fr)); grid-template-rows: auto; }
+  .match-outlet .lvl-block,
+  .match-outlet .xp-track { display: none; }
+  .match-outlet .shop-controls .button-label { font-size: 0; }
+  .match-outlet .shop-controls .button-label::after { content: attr(data-short-label); font-size: .66rem; }
+  .match-outlet .shop-row { gap: .22rem; }
+  .match-outlet .shop-card { padding: .25rem; min-height: 7.6rem; }
+  .match-outlet .shop-card .art { min-height: 2.8rem; }
+  .match-outlet .shop-card .title { font-size: .56rem; line-height: 1.05; }
+  .match-outlet .shop-card .traits-line { display: none; }
+  .match-outlet .shop-card .buy { min-height: var(--target-min, 44px); padding: .2rem; font-size: .75rem; }
+  .match-outlet .shop-card .buy .button-icon { display: none; }
+  .match-outlet .shop-end { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .match-outlet .shop-end .btn-tft { min-height: var(--target-min, 44px); font-size: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .match-outlet .unit-action.icon-only { transition: none; }
+  .match-outlet .phase-banner.combat { animation: none; }
+}
+.onboarding-screen, .lobby-screen { max-width: 70rem; }
+.client-lede { max-width: 34rem; color: var(--product-copy); line-height: 1.65; }
+.onboarding-steps { display: grid; gap: .75rem; max-width: 48rem; margin-top: 3rem; }
+.onboarding-steps a { display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: center; gap: 1rem; padding: 1.1rem 1.2rem; border: 1px solid var(--product-line); color: var(--product-ink); background: rgba(13,21,31,.86); transition: border-color .18s ease, transform .18s ease, background .18s ease; }
+.onboarding-steps a:hover { border-color: var(--product-amber); transform: translateX(4px); background: rgba(244,191,69,.06); }
+.onboarding-steps b { color: var(--product-amber); font: 700 .75rem/1 var(--product-mono); }
+.onboarding-steps span { display: grid; gap: .3rem; }
+.onboarding-steps strong { font-size: .9rem; }
+.onboarding-steps small { color: var(--product-muted); font-size: .72rem; }
+.onboarding-steps .ui-icon { width: 1rem; color: var(--product-amber); }
+.lobby-screen { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(18rem, .8fr); gap: 1rem; align-items: start; }
+.lobby-screen > :first-child { grid-column: 1 / -1; margin-bottom: 2rem; }
+.lobby-primary-action {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-block: 1px solid var(--product-line);
+}
+.lobby-primary-action .lobby-actions { margin: 0; }
+.lobby-reproducibility {
+  display: grid;
+  gap: var(--space-3);
+  color: var(--product-muted);
+}
+.lobby-reproducibility:not([open]) > :not(summary) { display: none !important; }
+.lobby-reproducibility summary {
+  cursor: pointer;
+  color: var(--product-copy);
+  font: 700 .72rem/1.2 var(--product-display);
+}
+.lobby-reproducibility[open] summary { color: var(--product-amber); }
+.lobby-reproducibility[open] .lobby-pack-identity { display: block; overflow-wrap: anywhere; }
+.workshop-guidance {
+  margin: 0;
+  padding: .7rem .85rem;
+  border-left: 3px solid var(--product-green);
+  color: var(--product-copy);
+  background: rgba(61, 222, 114, .06);
+  font: .72rem/1.4 var(--product-mono);
+}
+.workshop-guidance[data-guidance-state="blocked"] {
+  border-left-color: var(--product-amber);
+  color: var(--product-amber);
+  background: rgba(215, 167, 47, .08);
+}
+.lobby-card, .lobby-roster { display: grid; gap: 1rem; padding: 1.5rem; border: 1px solid var(--product-line); background: linear-gradient(145deg, rgba(20,35,45,.92), rgba(10,16,24,.96)); }
+.lobby-mode-picker { display: flex; flex-wrap: wrap; gap: .5rem; grid-column: 1 / -1; margin-top: 1.4rem; }
+.lobby-mode-button { display: grid; gap: .3rem; min-width: 11rem; padding: .8rem 1rem; border: 1px solid var(--product-line); color: var(--product-muted); background: rgba(10,16,24,.72); text-align: left; cursor: pointer; transition: border-color .18s ease, color .18s ease, background .18s ease, transform .18s ease; }
+.lobby-mode-button:hover, .lobby-mode-button:focus-visible { border-color: var(--product-amber); color: var(--product-ink); transform: translateY(-1px); }
+.lobby-mode-button.is-active { border-color: var(--product-amber); color: var(--product-ink); background: rgba(244,191,69,.08); box-shadow: inset 3px 0 var(--product-amber); }
+.lobby-mode-button strong { font: 700 .78rem/1 var(--product-display); }
+.lobby-mode-button small { color: var(--product-muted); font-size: .68rem; }
+.lobby-card[hidden] { display: none; }
+.lobby-card-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+.lobby-card-heading h3 { margin: .35rem 0 0; color: var(--product-ink); font: 700 clamp(1.35rem, 3vw, 2rem)/.98 var(--product-display); }
+.lobby-server-card { min-width: 0; }
+.lobby-server-card code { color: var(--product-amber); font-family: var(--product-mono); }
+.lobby-server-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; padding-top: .85rem; border-top: 1px solid var(--product-line); color: var(--product-muted); font: .68rem/1.4 var(--product-mono); }
+.lobby-server-meta [data-server-connection] { color: var(--product-green); }
+.lobby-status[data-status-tone="error"] { color: var(--product-red); }
+.lobby-status[data-status-tone="warning"] { color: var(--product-amber); }
+.lobby-status[data-status-tone="success"] { color: var(--product-green); }
+.lobby-code-label { color: var(--product-muted); font: .62rem/1 var(--product-display); letter-spacing: .14em; }
+.lobby-code { color: var(--product-amber); font: 800 clamp(2rem, 5vw, 3.4rem)/1 var(--product-mono); letter-spacing: .08em; }
+.lobby-card p { min-height: 1.2rem; margin: 0; color: var(--product-green); font-size: .72rem; }
+.lobby-roster > div:not(.lobby-empty) { display: grid; grid-template-columns: 2rem 1fr; align-items: center; column-gap: .7rem; }
+.lobby-roster > div:not(.lobby-empty) strong, .lobby-roster > div:not(.lobby-empty) small { grid-column: 2; }
+.lobby-roster > div:not(.lobby-empty) small { color: var(--product-muted); font-size: .68rem; }
+.lobby-roster > div:not(.lobby-empty) .profile-avatar { grid-row: 1 / span 2; }
+.lobby-empty { padding: 1.2rem; border: 1px dashed var(--product-line-strong); color: var(--product-muted); font-size: .75rem; line-height: 1.5; }
+.collection-detail-hero { display: grid; grid-template-columns: minmax(15rem, .75fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.collection-detail-art { min-height: 22rem; border: 1px solid var(--product-line-strong); }
+.collection-detail-hero h2 { margin: .55rem 0 .8rem; font: 700 clamp(2.3rem, 5vw, 4rem)/.95 var(--product-display); }
+.collection-detail-hero p:not(.eyebrow) { max-width: 30rem; color: var(--product-copy); line-height: 1.6; }
+.detail-metrics { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 4rem; border-block: 1px solid var(--product-line); }
+.detail-metrics div { display: grid; gap: .45rem; padding: 1.4rem; border-right: 1px solid var(--product-line); }
+.detail-metrics div:last-child { border-right: 0; }
+.detail-metrics strong { color: var(--product-amber); font: 700 1.35rem/1 var(--product-display); }
+.detail-metrics span { color: var(--product-muted); font-size: .68rem; }
+.match-result-panel { position: relative; z-index: 4; display: grid; justify-items: center; gap: .8rem; max-width: 32rem; margin: 1.5rem auto; padding: 2.4rem; border: 1px solid var(--product-amber); background: radial-gradient(circle at 50% 0, rgba(244,191,69,.16), transparent 56%), #0b131c; box-shadow: 0 1.5rem 4rem rgba(0,0,0,.32); text-align: center; animation: result-reveal .42s cubic-bezier(.2,.8,.2,1) both; }
+.match-result-panel[data-result="victory"] { border-color: var(--product-green); background: radial-gradient(circle at 50% 0, rgba(100,215,139,.16), transparent 56%), #0b131c; }
+.match-result-panel[data-result="defeat"] { border-color: var(--product-red); background: radial-gradient(circle at 50% 0, rgba(235,102,102,.13), transparent 56%), #0b131c; }
+.match-result-panel h2 { margin: 0; color: var(--product-ink); font: 800 clamp(2.5rem, 7vw, 4.8rem)/.9 var(--product-display); letter-spacing: -.04em; }
+.match-result-detail { margin: 0; color: var(--product-copy); font-size: .76rem; line-height: 1.5; }
+.match-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: .6rem; }
+@keyframes result-reveal { from { opacity: 0; transform: translateY(1rem) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.combat-unit-card { position: relative; overflow: visible; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.combat-unit-card.combat-cast { animation: combat-cast .36s ease both; }
+.combat-unit-card.combat-affected { animation: combat-affected .42s ease both; }
+.combat-unit-card.combat-damage { border-color: var(--danger, #eb6666); box-shadow: 0 0 1.4rem rgba(235,102,102,.25); }
+.combat-unit-card.combat-heal { border-color: var(--success, #64d78b); box-shadow: 0 0 1.4rem rgba(100,215,139,.2); }
+.combat-unit-card.combat-shield { border-color: var(--cyan, #7ec8e8); box-shadow: 0 0 1.4rem rgba(126,200,232,.2); }
+.combat-float-number { position: absolute; top: .2rem; right: .6rem; z-index: 2; pointer-events: none; font: 800 1.15rem/1 var(--product-display); animation: combat-float .76s ease-out both; }
+.combat-float-number.combat-damage { color: var(--danger, #eb6666); }
+.combat-float-number.combat-heal { color: var(--success, #64d78b); }
+.combat-float-number.combat-shield { color: var(--cyan, #7ec8e8); }
+@keyframes combat-cast { 0%,100% { transform: translateY(0); } 35% { transform: translateY(-.22rem) scale(1.02); } }
+@keyframes combat-affected { 0%,100% { transform: translateX(0); } 22% { transform: translateX(-.22rem); } 44% { transform: translateX(.18rem); } }
+@keyframes combat-float { from { opacity: 0; transform: translateY(.5rem) scale(.8); } 22% { opacity: 1; } to { opacity: 0; transform: translateY(-1.8rem) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .combat-unit-card.combat-cast, .combat-unit-card.combat-affected, .combat-float-number { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .match-result-panel { animation: none; } }
+@media (max-width: 760px) {
+  .empty-state { width: min(100% - 2rem, 54rem); }
+  .lobby-screen, .collection-detail-hero { display: block; }
+  .lobby-screen > * + *, .collection-detail-hero > * + * { margin-top: 1rem; }
+  .collection-detail-art { min-height: 14rem; }
+  .detail-metrics { grid-template-columns: repeat(2, 1fr); }
+  .detail-metrics div:nth-child(2) { border-right: 0; }
+  .detail-metrics div:nth-child(-n+2) { border-bottom: 1px solid var(--product-line); }
+}
+
+@media (max-width: 640px) {
+  /* Grid items default to min-content sizing; reset it so long local labels
+     cannot widen the client canvas on a phone. */
+  .client-content { width: calc(100% - 2rem); max-width: 100%; min-width: 0; }
+  .client-content > * { max-width: 100%; min-width: 0; }
+  .lobby-screen { width: 100%; max-width: 100%; min-width: 0; }
+  .lobby-card { min-width: 0; }
+  .lobby-card > label,
+  .lobby-card > p,
+  .lobby-card > .lobby-fields,
+  .lobby-card > .lobby-actions,
+  .lobby-card > .lobby-pack-identity { width: 100%; max-width: 100%; min-width: 0; }
+  .lobby-card select,
+  .lobby-card input { width: 100%; max-width: 100%; min-width: 0; min-height: 44px; padding: 0.6rem 0.75rem; }
+  .lobby-pack-identity { overflow-wrap: anywhere; }
+  .section-intro h2 { overflow-wrap: anywhere; }
+  .lobby-screen > :first-child { margin-bottom: .75rem; }
+  .lobby-screen .section-intro { align-items: flex-start; gap: .75rem; }
+  .lobby-screen .section-intro h2 { font-size: clamp(2.25rem, 11vw, 3rem); line-height: .94; }
+  .lobby-screen .client-lede { margin-top: .75rem; font-size: .86rem; line-height: 1.5; }
+.lobby-screen .section-intro .tag { align-self: flex-start; }
+  .lobby-mode-picker {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+  .lobby-mode-button {
+    min-width: 0;
+    min-height: 44px;
+    padding: .65rem .7rem;
+  }
+}
+
+.collection-technical {
+  min-width: 0;
+  max-width: 100%;
+}
+.collection-technical dl {
+  display: grid;
+  grid-template-columns: minmax(6rem, auto) minmax(0, 1fr);
+  gap: .45rem 1rem;
+  min-width: 0;
+  margin: 1rem 0 0;
+}
+.collection-technical dt,
+.collection-technical dd { min-width: 0; }
+.collection-technical dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* The remote match keeps transport state visible without competing with the board. */
+.remote-match-outlet .status-rail {
+  position: relative;
+  z-index: 2;
+  border-bottom-color: rgba(215, 167, 47, 0.22);
+  background: rgba(8, 13, 22, 0.94);
+  letter-spacing: 0.04em;
+}
+
+/* Component display rules must never defeat the native hidden attribute. */
+.lobby-server-card [hidden] { display: none !important; }
+
+@media (max-width: 640px) {
+  .remote-match-outlet .status-rail {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.7rem;
+  }
+}
+
+/* Match visibility fixes that are not part of the canonical hierarchy block
+   below. These declarations keep live controls ahead of compact hide rules. */
+.match-outlet .replay-controls > button:nth-of-type(n + 2) { display: inline-flex; }
+.match-outlet .game-shell:has(.stage[data-combat-phase="shop"]) .combat-scene { display: grid; }
+.match-outlet .game-shell:has(.stage[data-combat-phase="shop"][data-combat-event-count="0"]) .combat-scene { display: none; }
+
+/* P0/P1 hierarchy fixes: replay actions and combat feedback stay discoverable
+   while the top-bar remains the single source of live economy values. */
+.match-outlet .replay-controls {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.match-outlet .replay-controls .replay-hash {
+  display: inline-flex;
+  flex: 0 1 8rem;
+}
+.match-outlet .hud-flow-status { display: none; }
+.match-outlet .shop-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.match-outlet .combat-scene .combat-units,
+.match-outlet .combat-scene .combat-log { display: grid; }
+.match-outlet .combat-scene .combat-units:empty,
+.match-outlet .combat-scene .combat-log:empty { display: none; }
+.match-outlet .combat-summary {
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.match-outlet .combat-summary > .panel-title,
+.match-outlet .combat-summary > .combat-status { margin: 0; min-width: 0; clear: none; }
+.match-outlet .combat-review-toggle {
+  min-height: 44px;
+  padding: 0.4rem 0.65rem;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.match-outlet .combat-details { display: grid; gap: 0.55rem; min-width: 0; }
+.match-outlet .combat-details[hidden],
+.match-outlet .combat-review-toggle[hidden] { display: none !important; }
+.match-outlet .combat-scene[data-result-ready="true"]:not([data-collapsed="true"]) .combat-details {
+  max-height: min(11rem, 24dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.match-outlet .combat-scene[data-result-ready="true"]:not([data-collapsed="true"]) .combat-log {
+  max-height: none;
+  overflow: visible;
+}
+.match-outlet .arena { overflow-y: auto; justify-content: flex-start; }
+.match-outlet .hex-field { height: auto; min-height: 0; flex: 1 1 auto; }
+.match-outlet .hex-cell.filled { overflow: visible; }
+.match-outlet .hex-cell.filled .unit-actions { position: static; display: flex; width: 100%; }
+.match-outlet .hex-field[data-game-phase="combat"] .unit-actions { display: none; }
+.match-outlet .hex-cell.filled .unit-actions .unit-action { position: static; width: 100%; min-height: 44px; font-size: .75rem; }
+.match-outlet .replay-controls .tactical-button { min-width: var(--target-min); min-height: var(--target-min); flex: 0 0 auto; font-size: 0.75rem; }
+.match-outlet .combat-controls .tactical-button { min-height: 44px; font-size: 0.75rem; }
+.match-outlet .shop-controls .btn-tft { min-height: 44px; font-size: 0.75rem; }
+.match-outlet .shop-card .buy { min-height: 44px; font-size: 0.75rem; }
+.match-outlet .shop-end .btn-tft { min-height: 44px; font-size: 0.75rem; }
+.match-outlet .client-nav a span,
+.match-outlet .app-bottom-nav a span { display: block; }
+
+/* Combat is a read-only presentation: keep the result rail visible and
+   reclaim the shop's card grid so the arena never becomes a second scroll
+   surface full of disabled controls. */
+.match-outlet .shop-dock[data-shop-decision="combat"] .shop-controls,
+.match-outlet .shop-dock[data-shop-decision="combat"] .shop-row,
+.match-outlet .shop-dock[data-shop-decision="combat"] .shop-end {
+  display: none;
+}
+.match-outlet .shop-dock[data-shop-decision="combat"] {
+  grid-template-areas: "guidance";
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  max-height: none;
+  align-content: start;
+}
+
+@media (max-width: 640px) {
+  .match-outlet .combat-summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .match-outlet .combat-summary > .panel-title { grid-column: 1; grid-row: 1; }
+  .match-outlet .combat-summary > .combat-status { grid-column: 1; grid-row: 2; }
+  .match-outlet .combat-review-toggle { grid-column: 2; grid-row: 1 / span 2; }
+  .match-outlet .replay-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .match-outlet .replay-controls .replay-hash { grid-column: 1 / -1; max-width: none; }
+  .match-outlet .hex-field { min-height: 390px; }
+  .match-outlet .board-stack { min-height: 300px; }
+  .match-outlet .board-side { flex-basis: 132px; min-height: 132px; }
+  .match-outlet .hex-cell.filled .unit-actions .unit-action { min-height: 44px; padding: .1rem .2rem; font-size: .75rem; }
+}
+
+/* Wave 2 motion/a11y: lobby/onboarding touch targets meet 44px on mobile.
+   No keyframes here use layout properties (transform/opacity/color only). */
+@media (max-width: 760px) {
+  .lobby-card .button, .onboarding-steps a { min-height: 44px; }
+}
+
+/* Keep the mission title and progress counter legible when the compact
+   product layout is used at laptop and phone widths. */
+.match-outlet .onboarding-heading {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+.match-outlet .onboarding-heading strong { flex: 0 1 auto; white-space: nowrap; }
+.match-outlet .onboarding-heading span { flex: 0 0 auto; }
+
+@media (min-width: 641px) and (max-width: 1440px) {
+  .match-outlet .onboarding-panel {
+    grid-template-columns: minmax(10rem, 11rem) minmax(0, 1fr) minmax(8rem, 18rem) auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .match-outlet .onboarding-host {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .match-outlet .onboarding-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .match-outlet .onboarding-heading {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  .match-outlet .onboarding-panel h2,
+  .match-outlet .onboarding-progress,
+  .match-outlet .onboarding-actions {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .match-outlet .shop-dock[data-shop-decision="combat"] .shop-controls,
+  .match-outlet .shop-dock[data-shop-decision="combat"] .shop-row,
+  .match-outlet .shop-dock[data-shop-decision="combat"] .shop-end {
+    display: none;
+  }
+  .match-outlet .shop-dock[data-shop-decision="combat"] {
+    grid-template-areas: "guidance";
+    grid-template-columns: 1fr;
+    padding: 0.5rem 0.75rem;
+    min-height: 0;
+  }
+}
+
+/* Product primitives used by the client screens. Keep the information
+   hierarchy legible when the legacy engine markup is rendered in the shell. */
+.ui-panel {
+  margin-top: 1.5rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--product-line);
+}
+.ui-panel-title {
+  margin: 0 0 .7rem;
+  color: var(--product-muted);
+  font: 700 .65rem/1 var(--product-display);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.ui-panel-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .45rem 1rem;
+  min-width: 0;
+  color: var(--product-copy);
+}
+.ui-panel-body > strong,
+.ui-panel-body > small,
+.ui-panel-body > p { grid-column: 1; min-width: 0; margin: 0; }
+.ui-panel-body > small { color: var(--product-muted); font-size: .72rem; }
+.ui-panel-body > p { line-height: 1.5; }
+.ui-panel-body > .status-badge { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+/* panel() keeps caller content inside a wrapper; preserve the same two-column
+   hierarchy for the actual children so metadata cannot collapse into a title. */
+.ui-panel-body > div:not(.home-quick-actions) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .45rem 1rem;
+  min-width: 0;
+}
+.ui-panel-body > div:not(.home-quick-actions) > strong,
+.ui-panel-body > div:not(.home-quick-actions) > small,
+.ui-panel-body > div:not(.home-quick-actions) > p { grid-column: 1; min-width: 0; margin: 0; }
+.ui-panel-body > div:not(.home-quick-actions) > small { color: var(--product-muted); font-size: .72rem; }
+.ui-panel-body > div:not(.home-quick-actions) > p { line-height: 1.5; }
+.ui-panel-body > div:not(.home-quick-actions) > .status-badge {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.7rem;
+  padding: .25rem .5rem;
+  border: 1px solid var(--product-line-strong);
+  border-radius: 999px;
+  color: var(--product-muted);
+  font: 700 .58rem/1 var(--product-display);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.status-success { border-color: rgba(100,215,139,.45); color: var(--product-green); }
+.status-warning { border-color: rgba(244,191,69,.5); color: var(--product-amber); }
+.home-quick-actions { display: flex; flex-wrap: wrap; gap: .5rem; grid-column: 1 / -1; }
+
+.collections-import {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--product-line);
+  background: linear-gradient(145deg, rgba(20,35,45,.72), rgba(10,16,24,.84));
+}
+.collections-import h2 { margin: 0 0 .65rem; font: 700 1.2rem/1 var(--product-display); }
+.collections-import > p { max-width: 34rem; margin: 0; color: var(--product-copy); line-height: 1.5; }
+.import-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.import-row input { flex: 1 1 14rem; min-width: 0; }
+.collections-toolbar { margin-top: .75rem; }
+.collections-toolbar input { width: min(100%, 22rem); }
+.collection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1.5rem; min-width: 0; }
+.collection-card { min-width: 0; overflow: hidden; border: 1px solid var(--product-line); background: #0d151f; }
+.pack-spine {
+  min-height: 10rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, rgba(126,200,232,.24), transparent 42%), linear-gradient(145deg, #203d47, #0d151f);
+}
+.pack-spine span { color: rgba(244,191,69,.9); font: 800 clamp(3rem, 10vw, 5rem)/1 var(--product-display); letter-spacing: -.08em; }
+.collection-card-body { min-width: 0; padding: 1.1rem; }
+.collection-card-body h3 { margin: 0 0 .4rem; font: 700 1.25rem/1 var(--product-display); }
+.collection-card-body p { margin: 0; color: var(--product-copy); font-size: .76rem; }
+.collection-card-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--product-line); }
+.collection-card-actions .button { flex: 1 1 8rem; }
+.collection-technical { margin-top: .85rem; color: var(--product-muted); font-size: .7rem; }
+.collection-technical summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
+.collection-technical dl { grid-template-columns: minmax(4rem, auto) minmax(0, 1fr); gap: .35rem .75rem; }
+
+.workshop-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 1.5rem 0 .75rem;
+}
+.workshop-steps button { min-height: 44px; padding: .55rem .7rem; border: 1px solid var(--product-line); color: var(--product-muted); background: transparent; }
+.workshop-steps button[aria-current="step"], .workshop-steps button:hover, .workshop-steps button:focus-visible { border-color: var(--product-amber); color: var(--product-ink); }
+.workshop-form { display: grid; gap: .5rem; max-width: 36rem; }
+.workshop-field { min-width: 0; }
+.workshop-field > label { display: grid; grid-template-columns: minmax(6rem, auto) minmax(0, 1fr); align-items: center; gap: .75rem; min-height: 44px; color: var(--product-copy); }
+.workshop-field > label > input { width: 100%; min-width: 0; }
+.workshop-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+
+.settings-group > div { display: grid; gap: .35rem; }
+
+@media (max-width: 560px) {
+  .ui-panel-body { grid-template-columns: minmax(0, 1fr); }
+  .ui-panel-body > .status-badge { grid-column: 1; grid-row: auto; justify-self: start; }
+  .workshop-field > label { grid-template-columns: minmax(5.75rem, auto) minmax(0, 1fr); gap: .5rem; }
+  .import-row input { flex-basis: 100%; }
+  .import-row .button { flex: 1 1 auto; }
+}
+
+/* Narrow match and form contracts. These rules intentionally live last: the
+   match skin in product.css has higher specificity than the engine's generic
+   responsive rules, so its desktop tracks must be reset explicitly below
+   960px. Every control remains in normal document flow and can grow with its
+   label instead of being clipped by a fixed row. */
+.lobby-card > label,
+.lobby-card .lobby-fields > label {
+  display: grid;
+  align-content: start;
+  gap: .45rem;
+  min-width: 0;
+  color: var(--product-ink);
+  line-height: 1.3;
+}
+.lobby-card input,
+.lobby-card select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: .65rem .75rem;
+  line-height: 1.25;
+}
+.lobby-card .lobby-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  min-width: 0;
+}
+.lobby-card .lobby-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+  min-width: 0;
+}
+.lobby-card .lobby-actions .button { flex: 1 1 12rem; }
+.lobby-card .lobby-actions .text-link {
+  min-height: 44px;
+  padding: .65rem .5rem;
+}
+
+@media (max-width: 960px) {
+  .match-outlet .game-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 0 auto auto auto auto auto;
+    grid-template-areas: "top" "utility" "guide" "arena" "foes" "shop" "traits";
+    height: auto;
+    min-height: 100dvh;
+    max-height: none;
+    overflow: visible;
+  }
+  .match-outlet .top-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: "brand economy" "stage stage" "phase phase" "utilities utilities";
+    align-items: center;
+    min-height: 0;
+    height: auto;
+    padding: .55rem .75rem;
+    overflow: visible;
+  }
+  .match-outlet .top-bar .stage {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.15;
+  }
+  .match-outlet .top-bar .phase-action-rail {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .match-outlet .top-bar .replay-utilities { justify-self: start; }
+  .match-outlet .arena { overflow: visible; }
+  .match-outlet .shop-dock {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "guidance" "controls" "row" "end";
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    max-height: none;
+    overflow: visible;
+    padding: .75rem max(.75rem, env(safe-area-inset-right)) .85rem max(.75rem, env(safe-area-inset-left));
+  }
+  .match-outlet .shop-guidance {
+    max-width: none;
+    padding: 0;
+  }
+  .match-outlet .shop-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    width: 100%;
+    min-width: 0;
+  }
+  .match-outlet .shop-gold-block { grid-column: 1 / -1; }
+  .match-outlet .shop-row {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: .2rem .1rem .35rem;
+    overscroll-behavior-x: contain;
+  }
+  .match-outlet .shop-card {
+    flex: 0 0 clamp(148px, 30vw, 190px);
+    width: auto;
+    min-width: 0;
+    min-height: 188px;
+    height: auto;
+  }
+  .match-outlet .shop-card button.buy {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+  }
+  .match-outlet .shop-end {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .lobby-card .lobby-fields { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .match-outlet .top-bar { padding-inline: .65rem; }
+  .match-outlet .shop-dock { padding-inline: .65rem; }
+  .match-outlet .shop-card { flex-basis: clamp(144px, 42vw, 172px); }
+}
+
+/* The three-column match still needs a taller header at laptop widths. The
+   original 62px shell row could not contain its 44px replay target plus the
+   stage copy, which made the phase rail paint over the header below it. */
+@media (min-width: 961px) and (max-width: 1100px) {
+  .match-outlet .game-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 0 auto auto auto auto auto;
+    grid-template-areas: "top" "utility" "guide" "arena" "foes" "shop" "traits";
+    height: auto;
+    min-height: 100dvh;
+    max-height: none;
+    overflow: visible;
+  }
+  .match-outlet .top-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: "brand economy" "stage stage" "phase phase" "utilities utilities";
+    height: auto;
+    min-height: 0;
+    padding: .55rem .75rem;
+    overflow: visible;
+  }
+  .match-outlet .top-bar .stage {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.1;
+  }
+  .match-outlet .top-bar .phase-action-rail {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .match-outlet .top-bar .replay-utilities { justify-self: start; }
+  .match-outlet .arena { overflow: visible; }
+  .match-outlet .hex-field {
+    width: 100%;
+    height: auto;
+    min-height: clamp(310px, 40vw, 390px);
+    max-height: none;
+  }
+  .match-outlet .board-stack { min-height: clamp(228px, 30vw, 300px); }
+  .match-outlet .bench-row {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+  .match-outlet .shop-dock {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "guidance" "controls" "row" "end";
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    max-height: none;
+    overflow: visible;
+    padding: .75rem max(.75rem, env(safe-area-inset-right)) .85rem max(.75rem, env(safe-area-inset-left));
+  }
+  .match-outlet .shop-guidance { max-width: none; padding: 0; }
+  .match-outlet .shop-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    width: 100%;
+    min-width: 0;
+  }
+  .match-outlet .shop-row {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: .2rem .1rem .35rem;
+  }
+  .match-outlet .shop-card {
+    flex: 0 0 clamp(148px, 24vw, 190px);
+    min-width: 0;
+    min-height: 188px;
+    height: auto;
+  }
+  .match-outlet .shop-card button.buy {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+  }
+  .match-outlet .shop-end { width: 100%; min-width: 0; }
+}
+
+@media (max-width: 1100px) {
+  /* A 44px board target cannot also contain the desktop portrait stack. */
+  .match-outlet .hex-cell .unit-chip .portrait {
+    width: 24px;
+    height: 24px;
+    border-width: 1px;
+  }
+  .match-outlet .hex-cell .unit-chip .unit-star,
+  .match-outlet .hex-cell .unit-star {
+    min-height: .55rem;
+    font-size: .46rem;
+  }
+  .match-outlet .hex-cell .unit-chip .name {
+    font-size: .54rem;
+    line-height: 1;
+  }
+}
+
+/* Remote status is a real shell child, not an anonymous grid item. Keeping it
+   in the reserved utility track prevents its margins from painting over the
+   arena border when the responsive match switches to one column. */
+.remote-match-outlet .game-shell {
+  grid-template-rows: auto auto 0 minmax(0, 1fr) auto;
+  grid-template-areas: "top top top" "utility utility utility" "guide guide guide" "traits arena foes" "shop shop shop";
+}
+.remote-match-outlet .status-rail {
+  grid-area: utility;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.25rem;
+  margin: 0;
+  padding: .45rem .85rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.remote-match-outlet .shop-controls .btn-tft,
+.remote-match-outlet .shop-end .btn-tft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: var(--target-min, 44px);
+  padding: .65rem .8rem;
+  font: 800 clamp(.84rem, 1.1vw, 1rem)/1.1 var(--product-display, var(--font-display, sans-serif));
+  letter-spacing: .06em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.remote-match-outlet .combat-unit-card {
+  padding-right: 4.1rem;
+}
+
+@media (max-width: 1100px) {
+  .remote-match-outlet .game-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 0 auto auto auto auto;
+    grid-template-areas: "top" "utility" "guide" "arena" "foes" "shop" "traits";
+    height: auto;
+    min-height: 100dvh;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* Combat removes the shop dock, but it must not remove the header's intrinsic
+   height. The generic match combat rule uses a fixed 62px top track for the
+   wide three-column shell; at compact widths that leaves the stage and phase
+   rail painting into the utility/status row. */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .remote-match-outlet .game-shell:has(.shop-dock[data-shop-decision="combat"]) {
+    grid-template-rows: auto auto 0 auto auto auto auto;
+  }
+}
+
+@media (min-width: 1101px) {
+  .remote-match-outlet .game-shell:has(.shop-dock[data-shop-decision="combat"]) {
+    grid-template-rows: auto auto 0 minmax(0, 1fr) auto;
+  }
+}
+
+/* Combat cards contain two different reading tasks: persistent unit state and
+   the transient effect number. On compact screens the action moves to its own
+   row, while the reserved right inset keeps the animated number off the text. */
+@media (max-width: 800px) {
+  /* Combat keeps the same identity stack as planning. A 44px target is
+     enough for an empty cell, but not for portrait + stars + name; give the
+     filled combat cells a real content budget so labels never paint outside
+     the board frame. */
+  .remote-match-outlet .hex-field[data-game-phase="combat"] .hex-cell.filled,
+  .remote-match-outlet .hex-field[data-game-phase="combat"] .hex-cell.enemy-filled {
+    min-height: 3.5rem;
+    justify-content: flex-start;
+    overflow: visible;
+  }
+  .remote-match-outlet .hex-field[data-game-phase="combat"] .hex-cell.filled .hex-select {
+    height: auto;
+    min-height: 3.1rem;
+    padding: .1rem;
+  }
+  .remote-match-outlet .hex-field[data-game-phase="shop"] .hex-cell.filled {
+    min-height: calc(var(--target-min, 44px) * 2 + .35rem);
+    justify-content: flex-start;
+    overflow: visible;
+  }
+  .remote-match-outlet .hex-field[data-game-phase="shop"] .hex-cell.filled .hex-select {
+    flex: 0 0 var(--target-min, 44px);
+    width: 100%;
+    height: var(--target-min, 44px);
+    min-height: var(--target-min, 44px);
+    padding: .1rem;
+  }
+  .remote-match-outlet .hex-field[data-game-phase="shop"] .hex-cell.filled .unit-chip .portrait {
+    width: 20px;
+    height: 20px;
+  }
+  .remote-match-outlet .hex-field[data-game-phase="shop"] .hex-cell.filled .unit-chip .unit-star {
+    min-height: .5rem;
+    font-size: .44rem;
+  }
+  .remote-match-outlet .hex-field[data-game-phase="shop"] .hex-cell.filled .unit-chip .name {
+    font-size: .56rem;
+    line-height: 1;
+  }
+  .remote-match-outlet .hex-field[data-game-phase="shop"] .hex-cell.filled .unit-actions {
+    flex: 0 0 var(--target-min, 44px);
+    width: 100%;
+    min-width: 0;
+  }
+  .remote-match-outlet .shop-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+  }
+  .remote-match-outlet .shop-card {
+    width: 100%;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .remote-match-outlet .combat-unit-card {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto;
+    gap: .25rem .4rem;
+    padding: .5rem 4.1rem .5rem .55rem;
+  }
+  .remote-match-outlet .combat-unit-action {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+  .remote-match-outlet .combat-float-number {
+    top: .45rem;
+    right: .65rem;
+    font-size: 1rem;
+  }
+}
+
+/* Teatro Tático cascade lock. Kept at EOF because older compatibility waves
+   intentionally remain above while the match migrates component by component. */
+.product-root .match-outlet .game-shell,
+.product-root .remote-match-outlet .game-shell {
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+.product-root .remote-match-outlet .top-bar .status-rail {
+  grid-area: utilities;
+  width: auto;
+  min-height: 1.75rem;
+  margin: 0;
+  padding: .28rem .55rem;
+}
+.product-root .match-outlet .bench-row {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  overflow: visible;
+}
+.product-root .match-outlet .bench-slot { min-width: 0; width: 100%; }
+
+@media (max-width: 1100px) {
+  .product-root .match-outlet .game-shell,
+  .product-root .remote-match-outlet .game-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) minmax(13.5rem, 31dvh);
+    grid-template-areas: "top" "guide" "arena" "shop";
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+  .product-root .match-outlet .traits-panel,
+  .product-root .match-outlet .foes-panel { display: none; }
+  .product-root .match-outlet .arena { min-height: 0; overflow: hidden; }
+  .product-root .match-outlet .hex-field { width: 100%; height: 100%; min-height: 0; max-height: 100%; }
+  .product-root .match-outlet .shop-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: "guidance guidance" "controls end" "row row";
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+  }
+  .product-root .match-outlet .shop-controls,
+  .product-root .match-outlet .shop-end {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 44px;
+    align-content: start;
+    min-width: 0;
+    width: 100%;
+  }
+  .product-root .match-outlet .shop-controls .btn-tft,
+  .product-root .match-outlet .shop-end .btn-tft {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    height: 44px;
+    padding: .3rem .4rem;
+    white-space: normal;
+    line-height: 1.05;
+  }
+  .product-root .match-outlet .shop-controls .button-label,
+  .product-root .match-outlet .shop-end .button-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .product-root .match-outlet .shop-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .product-root .match-outlet .shop-card { width: auto; min-width: 0; min-height: 0; height: 100%; }
+}
+
+@media (max-width: 640px) {
+  .product-root .match-outlet .game-shell,
+  .product-root .remote-match-outlet .game-shell {
+    grid-template-rows: auto auto minmax(0, 1fr) minmax(15.25rem, 30dvh);
+    grid-template-areas: "top" "guide" "arena" "shop";
+  }
+  .product-root .match-outlet .top-bar {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: auto auto auto;
+    grid-template-areas: "brand economy" "stage stage" "phase phase";
+  }
+  .product-root .match-outlet .bench-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .product-root .match-outlet .shop-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: "guidance guidance" "controls end" "row row";
+  }
+  .product-root .match-outlet .shop-controls { grid-template-columns: repeat(2, minmax(3.2rem, 1fr)); grid-template-rows: auto; }
+  .product-root .match-outlet .shop-controls .button-label { font-size: .62rem; }
+  .product-root .match-outlet .shop-controls .button-label::after { content: none; }
+  .product-root .match-outlet .shop-row {
+    display: flex;
+    gap: .45rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+  .product-root .match-outlet .shop-card {
+    flex: 0 0 clamp(7.75rem, 36vw, 9rem);
+    height: 100%;
+    scroll-snap-align: start;
+  }
+.product-root .match-outlet .shop-end { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Battlefield pass: keep the cell as a floor marker and the unit as a piece,
+   instead of drawing a card inside another card. */
+.product-root .match-outlet .hex-field,
+.product-root .remote-match-outlet .hex-field {
+  width: min(100%, 960px);
+  padding: clamp(.45rem, 1.2vw, .9rem);
+  border: 1px solid rgba(183, 205, 156, .34);
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(ellipse 68% 48% at 50% 48%, rgba(104, 143, 91, .31), transparent 74%),
+    radial-gradient(ellipse 32% 28% at 15% 12%, rgba(181, 137, 78, .15), transparent 78%),
+    linear-gradient(155deg, #283a30 0%, #1b3028 54%, #202d31 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 -2rem 4rem rgba(5, 12, 10, .35), 0 1rem 2.4rem rgba(0, 0, 0, .34);
+}
+
+.product-root .match-outlet .board-side,
+.product-root .remote-match-outlet .board-side {
+  gap: .2rem .3rem;
+}
+
+.product-root .match-outlet .hex-cell,
+.product-root .remote-match-outlet .hex-cell {
+  min-height: clamp(4.25rem, 9vh, 6rem);
+  padding: .12rem;
+  overflow: visible;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.product-root .match-outlet .hex-cell::before,
+.product-root .remote-match-outlet .hex-cell::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 1px;
+  border: 1px solid rgba(191, 210, 167, .24);
+  border-radius: .32rem;
+  background: linear-gradient(145deg, rgba(130, 157, 110, .2), rgba(17, 34, 28, .32));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 -9px 15px rgba(5, 14, 11, .18);
+  pointer-events: none;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.product-root .match-outlet .hex-cell::after,
+.product-root .remote-match-outlet .hex-cell::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 23%;
+  right: 23%;
+  bottom: 12%;
+  height: 12%;
+  border-radius: 50%;
+  background: rgba(3, 9, 8, .32);
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+.product-root .match-outlet .hex-cell:hover,
+.product-root .remote-match-outlet .hex-cell:hover {
+  border-color: transparent;
+  transform: none;
+  box-shadow: none;
+}
+
+.product-root .match-outlet .hex-cell:hover::before,
+.product-root .remote-match-outlet .hex-cell:hover::before {
+  border-color: rgba(218, 218, 168, .52);
+  background: linear-gradient(145deg, rgba(153, 177, 124, .27), rgba(27, 47, 36, .4));
+}
+
+.product-root .match-outlet .hex-cell.filled::before,
+.product-root .remote-match-outlet .hex-cell.filled::before,
+.product-root .match-outlet .hex-cell.enemy-filled::before,
+.product-root .remote-match-outlet .hex-cell.enemy-filled::before {
+  background: linear-gradient(145deg, rgba(125, 158, 105, .3), rgba(20, 39, 30, .45));
+}
+
+.product-root .match-outlet .hex-cell.selected::before,
+.product-root .remote-match-outlet .hex-cell.selected::before {
+  border-color: rgba(255, 218, 105, .92);
+  box-shadow: inset 0 0 0 1px rgba(255, 218, 105, .42), 0 0 1rem rgba(242, 195, 74, .27);
+}
+
+.product-root .match-outlet .hex-cell.valid-target::before,
+.product-root .remote-match-outlet .hex-cell.valid-target::before {
+  border-color: rgba(112, 221, 147, .78);
+  background: linear-gradient(145deg, rgba(63, 157, 91, .3), rgba(17, 65, 42, .38));
+  box-shadow: inset 0 0 1rem rgba(71, 196, 112, .13);
+}
+
+.product-root .match-outlet .hex-cell > .hex-select,
+.product-root .remote-match-outlet .hex-cell > .hex-select,
+.product-root .match-outlet .hex-cell > .unit-chip,
+.product-root .remote-match-outlet .hex-cell > .unit-chip {
+  position: relative;
+  z-index: 1;
+}
+
+.product-root .match-outlet .hex-cell > .hex-select,
+.product-root .remote-match-outlet .hex-cell > .hex-select {
+  min-height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+}
+
+.product-root .match-outlet .hex-cell .unit-chip,
+.product-root .remote-match-outlet .hex-cell .unit-chip {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .12rem;
+  width: 100%;
+  text-align: center;
+}
+
+.product-root .match-outlet .hex-cell .unit-chip .portrait,
+.product-root .remote-match-outlet .hex-cell .unit-chip .portrait {
+  width: clamp(2.6rem, 5vmin, 3.4rem);
+  height: clamp(2.6rem, 5vmin, 3.4rem);
+  margin: 0;
+  overflow: hidden;
+  border-width: 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #476b6c, #142521 74%);
+  box-shadow: 0 3px 9px rgba(3, 10, 9, .58) !important;
+}
+
+.product-root .match-outlet .hex-cell .unit-chip .portrait img,
+.product-root .remote-match-outlet .hex-cell .unit-chip .portrait img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: contain;
+}
+
+.product-root .match-outlet .hex-cell .unit-chip .unit-star,
+.product-root .remote-match-outlet .hex-cell .unit-chip .unit-star {
+  position: absolute;
+  top: .02rem;
+  right: calc(50% - clamp(1.3rem, 2.5vmin, 1.7rem));
+  z-index: 2;
+  display: inline-flex;
+  min-height: 0;
+  align-items: center;
+  padding: .08rem .22rem;
+  border: 1px solid rgba(255, 224, 122, .48);
+  border-radius: 99px;
+  background: rgba(9, 16, 16, .88);
+  font-size: .56rem;
+  line-height: 1;
+  text-shadow: none;
+}
+
+.product-root .match-outlet .hex-cell .unit-chip .name,
+.product-root .remote-match-outlet .hex-cell .unit-chip .name {
+  max-width: calc(100% + .5rem);
+  padding: .12rem .28rem;
+  border-radius: .22rem;
+  background: linear-gradient(90deg, transparent, rgba(8, 14, 15, .8) 18%, rgba(8, 14, 15, .8) 82%, transparent);
+  font-size: clamp(.58rem, .7vw, .72rem);
+  line-height: 1.05;
+}
+
+@media (max-width: 640px) {
+  .product-root .match-outlet .hex-field,
+  .product-root .remote-match-outlet .hex-field { padding: .35rem; border-radius: .8rem; }
+  .product-root .match-outlet .hex-cell,
+  .product-root .remote-match-outlet .hex-cell { min-height: clamp(2.85rem, 6.3vh, 3.5rem); }
+  .product-root .match-outlet .hex-cell .unit-chip .portrait,
+  .product-root .remote-match-outlet .hex-cell .unit-chip .portrait {
+    width: clamp(1.8rem, 4.4vmin, 2.1rem);
+    height: clamp(1.8rem, 4.4vmin, 2.1rem);
+  }
+  .product-root .match-outlet .hex-cell .unit-chip .unit-star,
+  .product-root .remote-match-outlet .hex-cell .unit-chip .unit-star { font-size: .48rem; }
+.product-root .match-outlet .hex-cell .unit-chip .name,
+.product-root .remote-match-outlet .hex-cell .unit-chip .name { font-size: .52rem; }
+}
+
+/* Result and replay views: outcome first, useful match details second, and
+   verification metadata available on demand. These rules stay inside the
+   client product pages so they do not affect the live board or landing. */
+.client-root .result-screen,
+.client-root .replay-detail-screen {
+  width: min(100%, 62rem);
+  margin: 0 auto;
+}
+.client-root .result-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  grid-template-areas:
+    "hero summary"
+    "hero traits"
+    "hero validation"
+    "hero actions";
+  align-content: center;
+  align-items: start;
+  gap: .9rem 1.25rem;
+  min-height: min(40rem, calc(100dvh - 18rem));
+  width: min(100%, 68rem);
+}
+.client-root .result-hero {
+  grid-area: hero;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(126, 200, 232, .28);
+  border-left: 3px solid var(--product-cyan);
+  border-radius: 10px;
+  background: linear-gradient(112deg, rgba(35, 100, 145, .18), rgba(10, 20, 34, .4) 68%);
+  animation: result-summary-arrive .38s cubic-bezier(.2, .75, .25, 1) both;
+}
+.client-root .result-hero .eyebrow { margin-bottom: .65rem; color: var(--product-cyan); }
+.client-root .result-hero h2 {
+  margin: 0;
+  color: var(--product-ink);
+  font: 800 clamp(2.3rem, 6vw, 4rem)/.98 var(--product-display);
+  letter-spacing: -.045em;
+}
+.client-root .result-winner { margin: .65rem 0 0; color: var(--product-copy); font-size: clamp(.9rem, 1.6vw, 1.05rem); }
+.client-root .result-hero--defeat { border-left-color: var(--product-red); background: linear-gradient(112deg, rgba(144, 57, 73, .16), rgba(10, 20, 34, .4) 68%); }
+.client-root .result-hero--draw,
+.client-root .result-hero--unfinished { border-left-color: var(--product-line-strong); }
+.client-root .result-summary {
+  grid-area: summary;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+  border-block: 1px solid var(--product-line);
+}
+.client-root .result-stat { display: grid; gap: .42rem; min-width: 0; padding: 1rem 1.1rem; border-right: 1px solid var(--product-line); }
+.client-root .result-stat:last-child { border-right: 0; }
+.client-root .result-stat span { color: var(--product-muted); font-size: .72rem; }
+.client-root .result-stat strong { color: var(--product-cyan); font: 700 1.2rem/1.2 var(--product-display); overflow-wrap: anywhere; }
+.client-root .result-stat.is-unavailable strong { color: var(--product-muted); font: 500 .86rem/1.3 var(--font-body, sans-serif); }
+.client-root .result-traits { grid-area: traits; min-width: 0; }
+.client-root .result-traits h3 { margin: 0 0 .5rem; color: var(--product-ink); font: 700 .95rem/1.3 var(--product-display); }
+.client-root .result-traits ul { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.client-root .result-traits li { padding: .4rem .65rem; border: 1px solid var(--product-line); border-radius: 999px; color: var(--product-copy); font-size: .75rem; }
+.client-root .replay-validation { grid-area: validation; margin: 0; color: var(--product-muted); font-size: .76rem; line-height: 1.5; }
+.client-root .replay-validation[data-replay-validated="true"] { color: var(--product-cyan); }
+.client-root .result-actions,
+.client-root .replay-detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: 1.25rem; }
+.client-root .result-actions { grid-area: actions; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; margin-top: 0; }
+.client-root .result-actions > * { min-width: 0; }
+.client-root .result-actions .text-link { grid-column: 1 / -1; justify-self: start; }
+.client-root .result-actions > *,
+.client-root .replay-detail-actions > * { flex: 0 0 auto; }
+.client-root .result-actions .button-primary,
+.client-root .replay-detail-actions .button-primary { box-shadow: 0 7px 22px rgba(62, 161, 213, .18); }
+.client-root .result-actions .button:hover,
+.client-root .replay-detail-actions .button:hover { transform: translateY(-2px); }
+.client-root .result-actions .button:active,
+.client-root .replay-detail-actions .button:active { transform: translateY(0) scale(.98); }
+.client-root .replay-detail-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
+.client-root .replay-detail-hero > div { min-width: 0; }
+.client-root .replay-detail-hero .eyebrow { color: var(--product-cyan); }
+.client-root .replay-detail-hero h2 { margin: 0; font: 800 clamp(1.9rem, 4vw, 3rem)/1.02 var(--product-display); letter-spacing: -.04em; overflow-wrap: anywhere; }
+.client-root .replay-detail-hero .client-lede { max-width: 42rem; margin: .65rem 0 0; color: var(--product-copy); line-height: 1.55; }
+.client-root .replay-detail-hero .tag { flex: 0 0 auto; margin-top: 1.55rem; }
+.client-root .replay-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.5rem; border-block: 1px solid var(--product-line); }
+.client-root .replay-stat { display: grid; gap: .42rem; padding: 1rem 1.1rem; border-right: 1px solid var(--product-line); }
+.client-root .replay-stat:last-child { border-right: 0; }
+.client-root .replay-stat span { color: var(--product-muted); font-size: .72rem; }
+.client-root .replay-stat strong { color: var(--product-cyan); font: 700 1.25rem/1.2 var(--product-display); }
+.client-root .replay-stat.is-unavailable strong { color: var(--product-muted); font-size: .9rem; font-weight: 500; }
+.client-root .replay-verification { margin-top: 1rem; border-top: 1px solid var(--product-line); color: var(--product-muted); }
+.client-root .replay-verification summary { width: fit-content; min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--product-copy); font-size: .76rem; font-weight: 700; }
+.client-root .replay-verification summary:hover { color: var(--product-cyan); }
+.client-root .replay-verification summary:focus-visible { outline: 2px solid var(--product-cyan); outline-offset: 3px; }
+.client-root .replay-verification dl { display: grid; gap: .65rem; margin: .5rem 0 0; padding: .9rem 1rem; border: 1px solid var(--product-line); border-radius: 8px; background: rgba(8, 17, 29, .62); }
+.client-root .replay-verification dl > div { display: grid; grid-template-columns: minmax(8rem, .3fr) minmax(0, 1fr); gap: .8rem; align-items: start; }
+.client-root .replay-verification dt { color: var(--product-muted); font-size: .7rem; }
+.client-root .replay-verification dd { min-width: 0; margin: 0; color: var(--product-copy); font-size: .72rem; overflow-wrap: anywhere; }
+.client-root .replay-verification code { color: var(--product-cyan); font: .7rem/1.5 var(--product-mono); overflow-wrap: anywhere; }
+@keyframes result-summary-arrive { from { opacity: 0; transform: translateY(.65rem); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 640px) {
+  .client-root .result-screen { display: block; min-height: 0; }
+  .client-root .result-hero { min-height: 0; }
+  .client-root .result-summary,
+  .client-root .result-traits,
+  .client-root .replay-validation,
+  .client-root .result-actions { margin-top: 1rem; }
+  .client-root .result-actions { display: flex; }
+  .client-root .result-actions .text-link { grid-column: auto; }
+  .client-root .result-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .client-root .result-stat:nth-child(2) { border-right: 0; }
+  .client-root .result-stat:first-child { border-bottom: 1px solid var(--product-line); }
+  .client-root .result-stat:nth-child(2) { border-bottom: 1px solid var(--product-line); }
+  .client-root .replay-detail-hero { display: block; }
+  .client-root .replay-detail-hero .tag { display: inline-flex; margin-top: .85rem; }
+  .client-root .replay-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: .75rem; }
+  .client-root .replay-stat { gap: .25rem; padding: .7rem .75rem; }
+  .client-root .replay-stat strong { font-size: 1rem; }
+  .client-root .replay-verification { margin-top: .5rem; }
+  .client-root .replay-verification dl { gap: .45rem; margin-top: .25rem; padding: .7rem .75rem; }
+  .client-root .result-actions > *,
+  .client-root .replay-detail-actions > * { flex: 1 1 100%; }
+  .client-root .result-actions .text-link,
+  .client-root .replay-detail-actions .text-link { justify-content: flex-start; }
+  .client-root .replay-verification dl > div { grid-template-columns: 1fr; gap: .2rem; }
+}

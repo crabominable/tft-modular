@@ -4,6 +4,12 @@
  * WASM-facing match handle. Plugin and commands cross the boundary as JSON strings.
  */
 export class WasmMatch {
+    static __wrap(ptr) {
+        const obj = Object.create(WasmMatch.prototype);
+        obj.__wbg_ptr = ptr;
+        WasmMatchFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
     __destroy_into_raw() {
         const ptr = this.__wbg_ptr;
         this.__wbg_ptr = 0;
@@ -41,10 +47,71 @@ export class WasmMatch {
         }
     }
     /**
+     * Export the exact applied command log through the engine replay contract.
+     * @param {string} mod_hash
+     * @returns {string}
+     */
+    export_replay_json(mod_hash) {
+        let deferred3_0;
+        let deferred3_1;
+        try {
+            const ptr0 = passStringToWasm0(mod_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len0 = WASM_VECTOR_LEN;
+            const ret = wasm.wasmmatch_export_replay_json(this.__wbg_ptr, ptr0, len0);
+            var ptr2 = ret[0];
+            var len2 = ret[1];
+            if (ret[3]) {
+                ptr2 = 0; len2 = 0;
+                throw takeFromExternrefTable0(ret[2]);
+            }
+            deferred3_0 = ptr2;
+            deferred3_1 = len2;
+            return getStringFromWasm0(ptr2, len2);
+        } finally {
+            wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+        }
+    }
+    /**
+     * Construct a match only after the engine validates and executes the
+     * envelope once. The host must pre-validate the canonical SHA-256 pack
+     * hash and include it as `plugin_json.mod_hash`; this boundary requires
+     * equality with `expected_mod_hash`.
+     * @param {string} plugin_json
+     * @param {string} replay_json
+     * @param {string} expected_mod_hash
+     * @returns {WasmMatch}
+     */
+    static from_replay_json(plugin_json, replay_json, expected_mod_hash) {
+        const ptr0 = passStringToWasm0(plugin_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passStringToWasm0(replay_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len1 = WASM_VECTOR_LEN;
+        const ptr2 = passStringToWasm0(expected_mod_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len2 = WASM_VECTOR_LEN;
+        const ret = wasm.wasmmatch_from_replay_json(ptr0, len0, ptr1, len1, ptr2, len2);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return WasmMatch.__wrap(ret[0]);
+    }
+    /**
+     * True when this handle uses the eight-seat battle royale ruleset.
+     * @returns {boolean}
+     */
+    is_eight_player() {
+        const ret = wasm.wasmmatch_is_eight_player(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
      * Create a match from a plugin bundle JSON and seed.
      *
      * Expected plugin shape:
-     * `{ "manifest": {...}, "units": [...], "traits": [...], "abilities": [...] }`
+     * `{ "manifest": {...}, "units": [...], "traits": [...], "abilities": [...],
+     *    "mod_hash": "<canonical SHA-256>" }`
+     *
+     * `mod_hash` is required: the bundle is validated by the checked engine
+     * constructor (which verifies the canonical hash) before any match
+     * exists, and the identity is bound to this handle for replay export.
      * @param {string} plugin_json
      * @param {bigint} seed
      */
@@ -58,6 +125,29 @@ export class WasmMatch {
         this.__wbg_ptr = ret[0];
         WasmMatchFinalization.register(this, this.__wbg_ptr, this);
         return this;
+    }
+    /**
+     * Create a local eight-player match with the caller on seat 0 and seven AIs.
+     * @param {string} plugin_json
+     * @param {bigint} seed
+     * @returns {WasmMatch}
+     */
+    static new_eight_player(plugin_json, seed) {
+        const ptr0 = passStringToWasm0(plugin_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.wasmmatch_new_eight_player(ptr0, len0, seed);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return WasmMatch.__wrap(ret[0]);
+    }
+    /**
+     * Original deterministic match seed as a JavaScript BigInt.
+     * @returns {bigint}
+     */
+    seed() {
+        const ret = wasm.wasmmatch_seed(this.__wbg_ptr);
+        return BigInt.asUintN(64, ret);
     }
     /**
      * Full match snapshot as JSON (`MatchSnapshot`).
@@ -82,7 +172,8 @@ export class WasmMatch {
         }
     }
     /**
-     * Deterministic state hash as 16-char lowercase hex.
+     * Deterministic state hash as an unsigned decimal string, matching
+     * `MatchSnapshot.state_hash`.
      * @returns {string}
      */
     state_hash() {

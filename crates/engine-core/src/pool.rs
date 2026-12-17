@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 use crate::ids::DefId;
 use crate::plugin::{PluginData, UnitDef};
 use crate::rng::Rng;
+use crate::rules::RuleProfile;
 
 /// Copies placed in the shared pool per unit, indexed by cost (1..=5).
 pub const COPIES_BY_COST: [u16; 6] = [0, 30, 25, 18, 10, 9];
@@ -15,19 +16,19 @@ pub const SHOP_SIZE: usize = 5;
 /// Cost-tier odds (c1..c5 percentages) for levels 1..=9.
 /// Rows sum to 100.
 const SHOP_ODDS: [[u8; 5]; 9] = [
-    [100, 0, 0, 0, 0],  // 1
-    [100, 0, 0, 0, 0],  // 2
-    [75, 25, 0, 0, 0],  // 3
-    [55, 30, 15, 0, 0], // 4
-    [45, 33, 20, 2, 0], // 5
-    [30, 40, 25, 5, 0], // 6
-    [19, 30, 35, 15, 1],// 7
-    [18, 25, 32, 22, 3],// 8
-    [10, 20, 25, 35, 10],// 9
+    [100, 0, 0, 0, 0],    // 1
+    [100, 0, 0, 0, 0],    // 2
+    [75, 25, 0, 0, 0],    // 3
+    [55, 30, 15, 0, 0],   // 4
+    [45, 33, 20, 2, 0],   // 5
+    [30, 40, 25, 5, 0],   // 6
+    [19, 30, 35, 15, 1],  // 7
+    [18, 25, 32, 22, 3],  // 8
+    [10, 20, 25, 35, 10], // 9
 ];
 
 /// Shared bag of unit copies keyed by definition id.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug)]
 pub struct UnitPool {
     /// Remaining copies per unit def id.
     counts: BTreeMap<String, u16>,
@@ -35,6 +36,19 @@ pub struct UnitPool {
     costs: BTreeMap<String, u8>,
     /// Def ids grouped by cost (stable order from plugin load).
     by_cost: [Vec<String>; 6],
+    /// Maximum copies per cost tier for this pool's match profile.
+    copies_by_cost: [u16; 6],
+}
+
+impl Default for UnitPool {
+    fn default() -> Self {
+        Self {
+            counts: BTreeMap::new(),
+            costs: BTreeMap::new(),
+            by_cost: std::array::from_fn(|_| Vec::new()),
+            copies_by_cost: COPIES_BY_COST,
+        }
+    }
 }
 
 impl UnitPool {
@@ -43,13 +57,35 @@ impl UnitPool {
         Self::from_units(&plugin.units)
     }
 
+    pub fn new_with_profile(plugin: &PluginData, profile: &RuleProfile) -> Self {
+        Self::from_units_with_profile(&plugin.units, profile)
+    }
+
     /// Build from an arbitrary unit list (tests / custom packs).
     pub fn from_units(units: &[UnitDef]) -> Self {
+        Self::from_units_with_copy_table(units, COPIES_BY_COST)
+    }
+
+    pub fn from_units_with_profile(units: &[UnitDef], profile: &RuleProfile) -> Self {
+        let mut copies_by_cost = [0; 6];
+        for (cost, copies) in profile.copies_per_cost.iter().copied().enumerate().take(6) {
+            copies_by_cost[cost] = copies;
+        }
+        Self::from_units_with_copy_table(units, copies_by_cost)
+    }
+
+    fn from_units_with_copy_table(units: &[UnitDef], copies_by_cost: [u16; 6]) -> Self {
         let mut pool = Self::default();
+        pool.copies_by_cost = copies_by_cost;
         for unit in units {
             let cost = unit.cost.clamp(1, 5);
-            let copies = COPIES_BY_COST[cost as usize];
+            let copies = pool.copies_by_cost[cost as usize];
             let id = unit.id.as_str().to_string();
+            // Keep custom/test construction safe even though plugin validation
+            // rejects duplicate definition IDs.
+            if pool.counts.contains_key(&id) {
+                continue;
+            }
             pool.counts.insert(id.clone(), copies);
             pool.costs.insert(id.clone(), cost);
             pool.by_cost[cost as usize].push(id);
@@ -63,6 +99,52 @@ impl UnitPool {
 
     pub fn cost_of(&self, unit_id: &str) -> Option<u8> {
         self.costs.get(unit_id).copied()
+    }
+
+    pub(crate) fn checkpoint_counts(&self) -> Vec<(String, u16)> {
+        self.counts
+            .iter()
+            .map(|(id, count)| (id.clone(), *count))
+            .collect()
+    }
+
+    pub(crate) fn from_checkpoint_counts(
+        units: &[UnitDef],
+        counts: &[(String, u16)],
+    ) -> Option<Self> {
+        Self::from_checkpoint_counts_with_table(units, counts, COPIES_BY_COST)
+    }
+
+    pub(crate) fn from_checkpoint_counts_with_profile(
+        units: &[UnitDef],
+        counts: &[(String, u16)],
+        profile: &RuleProfile,
+    ) -> Option<Self> {
+        let mut copies_by_cost = [0; 6];
+        for (cost, copies) in profile.copies_per_cost.iter().copied().enumerate().take(6) {
+            copies_by_cost[cost] = copies;
+        }
+        Self::from_checkpoint_counts_with_table(units, counts, copies_by_cost)
+    }
+
+    fn from_checkpoint_counts_with_table(
+        units: &[UnitDef],
+        counts: &[(String, u16)],
+        copies_by_cost: [u16; 6],
+    ) -> Option<Self> {
+        let mut pool = Self::from_units_with_copy_table(units, copies_by_cost);
+        if counts.len() != pool.counts.len() {
+            return None;
+        }
+        let mut seen = std::collections::BTreeSet::new();
+        for (id, count) in counts {
+            let cost = *pool.costs.get(id)?;
+            if !seen.insert(id.as_str()) || *count > pool.copies_by_cost[cost as usize] {
+                return None;
+            }
+            *pool.counts.get_mut(id)? = *count;
+        }
+        Some(pool)
     }
 
     /// Remove one copy if available.
@@ -79,8 +161,13 @@ impl UnitPool {
 
     /// Return one copy (e.g. sell / shop refresh of unsold offers).
     pub fn return_unit(&mut self, unit_id: &str) {
+        let Some(cost) = self.costs.get(unit_id).copied() else {
+            return;
+        };
         if let Some(count) = self.counts.get_mut(unit_id) {
-            *count = count.saturating_add(1);
+            *count = count
+                .saturating_add(1)
+                .min(self.copies_by_cost[cost as usize]);
         }
     }
 
@@ -100,9 +187,31 @@ impl UnitPool {
         out
     }
 
+    pub fn draw_shop_with_profile(
+        &mut self,
+        rng: &mut Rng,
+        level: u8,
+        shop_size: usize,
+        profile: &RuleProfile,
+    ) -> Vec<Option<DefId>> {
+        let index = usize::from(level.clamp(1, profile.max_level) - 1);
+        let odds = profile
+            .shop_odds
+            .get(index)
+            .map(Vec::as_slice)
+            .unwrap_or(&[]);
+        (0..shop_size)
+            .map(|_| self.draw_one_with_odds(rng, odds))
+            .collect()
+    }
+
     fn draw_one(&mut self, rng: &mut Rng, level: u8) -> Option<DefId> {
         let odds = Self::odds_for_level(level);
-        let cost = self.roll_available_cost(rng, &odds)?;
+        self.draw_one_with_odds(rng, &odds)
+    }
+
+    fn draw_one_with_odds(&mut self, rng: &mut Rng, odds: &[u8]) -> Option<DefId> {
+        let cost = self.roll_available_cost(rng, odds)?;
         let candidates: Vec<&String> = self.by_cost[cost as usize]
             .iter()
             .filter(|id| self.remaining(id) > 0)
@@ -110,17 +219,17 @@ impl UnitPool {
         if candidates.is_empty() {
             return None;
         }
-        let pick = candidates[rng.gen_range_usize(candidates.len())];
+        let pick = candidates[rng.gen_range_u64(candidates.len() as u64) as usize];
         let id = pick.clone();
         self.take(&id);
         Some(DefId::new(id))
     }
 
     /// Weighted cost roll among tiers that still have at least one copy.
-    fn roll_available_cost(&self, rng: &mut Rng, odds: &[u8; 5]) -> Option<u8> {
+    fn roll_available_cost(&self, rng: &mut Rng, odds: &[u8]) -> Option<u8> {
         let mut weights = [0u32; 5];
         let mut total = 0u32;
-        for (i, &pct) in odds.iter().enumerate() {
+        for (i, &pct) in odds.iter().take(5).enumerate() {
             let cost = (i as u8) + 1;
             if pct == 0 {
                 continue;
@@ -147,7 +256,7 @@ impl UnitPool {
             }
             return None;
         }
-        let roll = rng.gen_range_usize(total as usize) as u32;
+        let roll = rng.gen_range_u64(total as u64) as u32;
         let mut acc = 0u32;
         for (i, w) in weights.iter().enumerate() {
             if *w == 0 {

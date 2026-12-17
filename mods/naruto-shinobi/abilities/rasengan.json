@@ -1,0 +1,17 @@
+{
+  "trigger": "ON_CAST",
+  "id": "rasengan",
+  "name": "Rasengan",
+  "mana_cost": 60,
+  "targeting": {
+    "type": "NEAREST_ENEMY",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 155,
+      "scaling": "ATK"
+    }
+  ]
+}

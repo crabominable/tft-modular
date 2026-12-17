@@ -1,0 +1,16 @@
+{
+  "trigger": "ON_CAST",
+  "id": "toad-summoning",
+  "name": "Toad Summoning",
+  "mana_cost": 80,
+  "targeting": {
+    "type": "SELF"
+  },
+  "effects": [
+    {
+      "type": "SHIELD",
+      "amount": 360,
+      "duration_ms": 5000
+    }
+  ]
+}

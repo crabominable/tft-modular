@@ -1,0 +1,28 @@
+{
+  "id": "uchiha",
+  "name": "Uchiha",
+  "breakpoints": [
+    {
+      "min_units": 2,
+      "modifiers": [
+        {
+          "stat": "mr",
+          "amount": 18
+        }
+      ]
+    },
+    {
+      "min_units": 3,
+      "modifiers": [
+        {
+          "stat": "mr",
+          "amount": 34
+        },
+        {
+          "stat": "atk",
+          "amount": 18
+        }
+      ]
+    }
+  ]
+}

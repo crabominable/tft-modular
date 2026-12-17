@@ -3,9 +3,10 @@
   "$id": "https://tft-modular.local/schemas/trait.schema.json",
   "type": "object",
   "additionalProperties": false,
+  "$comment": "Trait counts are distinct unit definition IDs on the board; only the highest satisfied breakpoint applies.",
   "required": ["id", "name", "breakpoints"],
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9_\\-]+$" },
+    "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9_\\-]+$" },
     "name": { "type": "string", "minLength": 1, "maxLength": 80 },
     "breakpoints": {
       "type": "array",

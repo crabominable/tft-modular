@@ -1,0 +1,17 @@
+{
+  "trigger": "ON_CAST",
+  "id": "byakugan",
+  "name": "Byakugan",
+  "mana_cost": 60,
+  "targeting": {
+    "type": "NEAREST_ENEMY",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 145,
+      "scaling": "ATK"
+    }
+  ]
+}

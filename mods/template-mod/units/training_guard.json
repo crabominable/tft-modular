@@ -1,0 +1,8 @@
+{
+  "id": "training_guard",
+  "name": "Training Guard",
+  "cost": 1,
+  "traits": [],
+  "ability_id": "training_strike",
+  "stats": { "hp": 500, "atk": 35, "armor": 10, "mr": 10, "range": 1, "attack_speed_milli": 700 }
+}

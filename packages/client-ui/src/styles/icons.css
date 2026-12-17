@@ -1,0 +1,46 @@
+/* Curated Phosphor Bold SVGs use currentColor and a shared 256-unit viewBox. */
+
+.ui-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: 0 0 auto;
+  align-self: center;
+  vertical-align: -0.18em;
+  fill: currentColor;
+}
+
+.ui-icon-sm {
+  width: 0.8rem;
+  height: 0.8rem;
+  vertical-align: -0.12em;
+}
+.ui-icon-lg {
+  width: 1.35rem;
+  height: 1.35rem;
+  vertical-align: -0.24em;
+}
+
+/* Icon + label pairs: fixed gap, no wrap split. */
+.icon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  white-space: nowrap;
+}
+
+/* State icons pair with text; the text carries meaning for AT. */
+.icon-tone-success { color: var(--accent-success); }
+.icon-tone-info { color: var(--accent-info); }
+.icon-tone-danger { color: var(--accent-danger); }
+.icon-tone-decision { color: var(--accent-primary); }
+.icon-tone-muted { color: var(--content-muted); }
+
+.ui-icon[aria-hidden="true"] { pointer-events: none; }
+.ui-icon[data-state="error"] { color: var(--accent-danger); }
+.ui-icon[data-state="success"] { color: var(--accent-success); }
+
+/* Decorative grid alignment for nav rails and buttons. */
+.client-nav .ui-icon,
+.button .ui-icon {
+  margin-inline: 0;
+}

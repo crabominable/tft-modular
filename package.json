@@ -2,13 +2,36 @@
   "name": "tft-modular",
   "private": true,
   "packageManager": "pnpm@9.15.0",
+  "pnpm": {
+    "overrides": {
+      "fast-uri": "3.1.6"
+    }
+  },
+  "engines": {
+    "node": ">=20.19.0 <23"
+  },
   "scripts": {
-    "test": "pnpm -r test",
-    "test:loader": "pnpm --filter @tft/plugin-loader test",
-    "build:wasm": "wasm-pack build crates/engine-wasm --target web --out-dir ../../packages/client-ui/src/wasm-pkg",
-    "bundle-mod": "node --experimental-strip-types tools/bundle-mod.mjs",
-    "validate-mod": "pnpm --filter validator-cli start -- ../../mods/reference-mod",
-    "verify:js": "pnpm test:loader && pnpm validate-mod",
-    "dev": "pnpm --filter client-ui dev"
+    "test": "corepack pnpm -r test",
+    "test:loader": "node --experimental-strip-types --test packages/plugin-loader/src/limits.test.ts packages/plugin-loader/src/validate.test.ts packages/plugin-loader/src/assets.test.ts packages/plugin-loader/src/zip.test.ts packages/plugin-loader/src/load-dir.test.ts packages/plugin-loader/src/bundle-validation.test.ts packages/plugin-loader/src/client-boundary.test.ts packages/plugin-loader/src/hash.test.ts packages/plugin-loader/src/distribution.test.ts",
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "vercel:build": "node scripts/vercel/build.mjs",
+    "bundle-mod": "node --experimental-strip-types tools/bundle-mod.mjs --public",
+    "check:bundle": "node --experimental-strip-types tools/bundle-mod.mjs --check --public",
+    "test:bundle": "node --experimental-strip-types --test tools/bundle-mod.test.mjs",
+    "import:dattebayo": "node tools/import-dattebayo.mjs",
+    "import:dattebayo:pack": "node tools/import-dattebayo.mjs --starter-pack",
+    "test:import": "node --test tools/import-dattebayo.test.mjs",
+    "test:offline": "node --test tools/offline-performance.test.mjs",
+    "test:multiplayer": "node tools/test-multiplayer-remote.mjs",
+    "test:multiplayer:any-pack": "node --experimental-strip-types tools/test-multiplayer-any-pack.mjs",
+    "validate-mod": "node --experimental-strip-types tools/validator-cli/src/cli.ts mods/reference-mod",
+    "validate-naruto-pack": "node --experimental-strip-types tools/validator-cli/src/cli.ts mods/naruto-shinobi",
+    "validate-reference-mod": "node --experimental-strip-types tools/validator-cli/src/cli.ts mods/reference-mod",
+    "validate-packs": "pnpm run validate-reference-mod && pnpm run validate-naruto-pack",
+    "test:security": "pnpm run test:loader && pnpm run test:import && pnpm run test:offline",
+    "generate:validators": "pnpm --filter @tft/plugin-loader generate:validators",
+    "check:validators": "pnpm --filter @tft/plugin-loader check:validators",
+    "verify:js": "pnpm run test:loader && node --experimental-strip-types --test tools/bundle-mod.test.mjs && node --experimental-strip-types tools/validator-cli/src/cli.ts mods/reference-mod",
+    "dev": "corepack pnpm --filter client-ui dev"
   }
 }

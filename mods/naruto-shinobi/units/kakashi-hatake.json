@@ -1,0 +1,27 @@
+{
+  "id": "kakashi-hatake",
+  "name": "Kakashi Hatake",
+  "cost": 3,
+  "traits": [
+    "leaf",
+    "sensor"
+  ],
+  "ability_id": "lightning-blade",
+  "stats": {
+    "hp": 760,
+    "atk": 64,
+    "armor": 30,
+    "mr": 28,
+    "range": 2,
+    "attack_speed_milli": 800
+  },
+  "art_url": null,
+  "art": {
+    "file": "assets/kakashi-hatake.webp",
+    "sha256": "5ee370e98e469919ba0514e33783af089761d337d8c1bcbf46d7f20770d157d0",
+    "bytes": 159552,
+    "mime": "image/webp",
+    "width": 1024,
+    "height": 1024
+  }
+}

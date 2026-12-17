@@ -1,0 +1,41 @@
+{
+  "id": "leaf",
+  "name": "Hidden Leaf",
+  "breakpoints": [
+    {
+      "min_units": 2,
+      "modifiers": [
+        {
+          "stat": "atk",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "min_units": 4,
+      "modifiers": [
+        {
+          "stat": "atk",
+          "amount": 24
+        },
+        {
+          "stat": "hp",
+          "amount": 90
+        }
+      ]
+    },
+    {
+      "min_units": 6,
+      "modifiers": [
+        {
+          "stat": "atk",
+          "amount": 42
+        },
+        {
+          "stat": "hp",
+          "amount": 180
+        }
+      ]
+    }
+  ]
+}

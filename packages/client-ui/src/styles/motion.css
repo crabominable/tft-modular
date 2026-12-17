@@ -1,0 +1,160 @@
+/* Task 2 motion layer: state styles for product buttons/cards.
+   Motion uses transform/opacity/color only — never layout. Durations and
+   easing resolve to the canonical tokens in product.css (DESIGN.md §7). */
+
+.button, .card {
+  transition:
+    transform var(--duration-interaction, 180ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    opacity var(--duration-interaction, 180ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    background-color var(--duration-feedback, 120ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    border-color var(--duration-feedback, 120ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    color var(--duration-feedback, 120ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* Default → hover: lift, never glow on every component. */
+.button:hover:not(:disabled), .card-selectable:hover {
+  transform: translateY(-2px);
+}
+.button:active:not(:disabled), .card-selectable:active {
+  transform: translateY(0) scale(0.99);
+}
+.button:focus-visible, .card-selectable:focus-visible {
+  outline: 2px solid var(--accent-primary, #d7a72f);
+  outline-offset: 2px;
+}
+.button:disabled, .card-selectable:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Selected uses amber outline + position shift, not color alone. */
+.button[aria-pressed="true"], .card-selected {
+  border-color: var(--accent-primary, #d7a72f);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-edge);
+}
+
+/* Loading: opacity pulse on the control itself; spinner inherits currentColor. */
+.button.is-loading, .card.is-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+.button.is-loading::after {
+  content: "";
+  width: 0.9em;
+  height: 0.9em;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: motion-spin var(--duration-scene, 420ms) linear infinite;
+}
+
+/* Error/success pair icon + text; never color alone (see icons.css). */
+.is-error {
+  border-color: var(--accent-danger, #ff5c5c);
+}
+.is-success {
+  border-color: var(--accent-success, #3dde72);
+}
+.motion-shake {
+  animation: motion-shake var(--duration-panel, 260ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.motion-rise {
+  animation: motion-rise var(--duration-panel, 260ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+.motion-fade {
+  animation: motion-fade var(--duration-interaction, 180ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+
+/* Event feedback is finite: semantic state remains after displacement ends. */
+.motion-buy, .motion-place, .motion-sell {
+  animation: motion-confirm 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.motion-feedback {
+  animation: motion-feedback 120ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.motion-result {
+  animation: motion-result 420ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* List enter stagger stays under 400ms total (DESIGN.md §7). */
+.motion-stagger > * {
+  animation: motion-rise var(--duration-panel, 260ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+.motion-stagger > *:nth-child(2) { animation-delay: 40ms; }
+.motion-stagger > *:nth-child(3) { animation-delay: 80ms; }
+.motion-stagger > *:nth-child(4) { animation-delay: 120ms; }
+.motion-stagger > *:nth-child(n+5) { animation-delay: 140ms; }
+
+@keyframes motion-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes motion-shake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+@keyframes motion-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes motion-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes motion-confirm {
+  50% { transform: translateY(-2px) scale(1.01); }
+}
+@keyframes motion-feedback {
+  50% { filter: brightness(1.2); }
+}
+@keyframes motion-result {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduced motion: state changes stay, loops and travel go. */
+@media (prefers-reduced-motion: reduce) {
+  .button, .card, .card-selectable {
+    transition: none;
+  }
+  .button:hover:not(:disabled), .card-selectable:hover,
+  .button:active:not(:disabled), .card-selectable:active,
+  .button[aria-pressed="true"], .card-selected {
+    transform: none;
+  }
+  .button.is-loading::after,
+  .motion-shake, .motion-rise, .motion-fade, .motion-buy, .motion-place, .motion-sell, .motion-feedback, .motion-result, .motion-stagger > * {
+    animation: none;
+  }
+  .motion-rise, .motion-fade, .motion-stagger > * {
+    opacity: 1;
+  }
+  .reveal, .reveal.is-visible, .enter-fade, .enter-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Wave 2 scroll-safe entries: compositor-only (transform/opacity/color).
+   Hidden state is transform+opacity; visible state restores them so
+   IntersectionObserver toggles never shift layout or trigger scroll. */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity var(--duration-panel, 260ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    transform var(--duration-panel, 260ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.enter-fade { animation: motion-fade var(--duration-interaction, 180ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)) both; }
+.enter-rise { animation: reveal-rise var(--duration-panel, 260ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)) both; }
+@keyframes reveal-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

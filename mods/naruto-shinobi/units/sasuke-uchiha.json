@@ -1,0 +1,27 @@
+{
+  "id": "sasuke-uchiha",
+  "name": "Sasuke Uchiha",
+  "cost": 2,
+  "traits": [
+    "uchiha",
+    "leaf"
+  ],
+  "ability_id": "chidori",
+  "stats": {
+    "hp": 680,
+    "atk": 55,
+    "armor": 24,
+    "mr": 22,
+    "range": 2,
+    "attack_speed_milli": 760
+  },
+  "art_url": null,
+  "art": {
+    "file": "assets/sasuke-uchiha.webp",
+    "sha256": "01713fe862e02515bcb408007b1433618fbb456571542cfc289ba56affbb685e",
+    "bytes": 157844,
+    "mime": "image/webp",
+    "width": 1024,
+    "height": 1024
+  }
+}

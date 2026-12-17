@@ -1,0 +1,8 @@
+/* Fixed runtime states use the Vite stylesheet graph, not inline style attrs. */
+.boot-error-message { max-width: 28rem; color: #ff8e8e; }
+.boot-error-hint { color: var(--muted); font-size: 0.85rem; }
+.advanced-description { margin: 0 0 0.4rem; color: var(--muted); }
+.advanced-action { width: 100%; margin-top: 0.35rem; }
+.advanced-status { margin: 0.4rem 0 0; color: var(--muted); }
+.advanced-error { margin: 0.4rem 0 0; color: var(--danger); }
+.trait-empty-message { padding: 0 0.35rem; color: var(--muted); font-size: 0.85rem; font-weight: 600; }

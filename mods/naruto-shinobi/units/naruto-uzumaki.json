@@ -1,0 +1,27 @@
+{
+  "id": "naruto-uzumaki",
+  "name": "Naruto Uzumaki",
+  "cost": 1,
+  "traits": [
+    "leaf",
+    "tailed-beast"
+  ],
+  "ability_id": "rasengan",
+  "stats": {
+    "hp": 620,
+    "atk": 42,
+    "armor": 22,
+    "mr": 18,
+    "range": 2,
+    "attack_speed_milli": 780
+  },
+  "art_url": null,
+  "art": {
+    "file": "assets/naruto-uzumaki.webp",
+    "sha256": "741ac752b141f17446b27c1212262f414b7c14547efada5fb1d508dc13e25c41",
+    "bytes": 188706,
+    "mime": "image/webp",
+    "width": 1024,
+    "height": 1024
+  }
+}

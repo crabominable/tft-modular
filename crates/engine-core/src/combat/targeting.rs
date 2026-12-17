@@ -1,6 +1,7 @@
 //! Deterministic targeting helpers for combat.
 
 use super::{CombatUnit, Pos, Side};
+use crate::rng::Rng;
 
 /// Chebyshev distance (king-move). Range checks use this so range-1 is any adjacent cell including diagonal.
 #[inline]
@@ -22,33 +23,38 @@ pub fn in_range(attacker: Pos, target: Pos, range: i32) -> bool {
 
 /// Living units on the opposite side of `side`.
 pub fn enemies<'a>(units: &'a [CombatUnit], side: Side) -> impl Iterator<Item = &'a CombatUnit> {
-    units
-        .iter()
-        .filter(move |u| u.is_alive() && u.side != side)
+    units.iter().filter(move |u| u.is_alive() && u.side != side)
 }
 
 /// Nearest living enemy by Chebyshev distance; ties broken by smaller instance id.
 pub fn nearest_enemy(units: &[CombatUnit], self_idx: usize) -> Option<usize> {
-    let me = units.get(self_idx)?;
+    nearest_enemies(units, self_idx, 1).into_iter().next()
+}
+
+/// Nearest living enemies by Chebyshev distance, then instance id.
+pub fn nearest_enemies(units: &[CombatUnit], self_idx: usize, count: usize) -> Vec<usize> {
+    let Some(me) = units.get(self_idx) else {
+        return Vec::new();
+    };
     if !me.is_alive() {
-        return None;
+        return Vec::new();
     }
     let origin = me.pos();
     let side = me.side;
-    let mut best: Option<(i32, u32, usize)> = None;
+    let mut candidates = Vec::new();
     for (i, u) in units.iter().enumerate() {
         if i == self_idx || !u.is_alive() || u.side == side {
             continue;
         }
         let d = chebyshev(origin, u.pos());
-        let key = (d, u.id.0, i);
-        match best {
-            None => best = Some(key),
-            Some(cur) if key < cur => best = Some(key),
-            _ => {}
-        }
+        candidates.push((d, u.id.0, i));
     }
-    best.map(|(_, _, i)| i)
+    candidates.sort_unstable();
+    candidates
+        .into_iter()
+        .take(count)
+        .map(|(_, _, i)| i)
+        .collect()
 }
 
 /// All living enemy indices, stable id order.
@@ -65,12 +71,28 @@ pub fn all_enemies(units: &[CombatUnit], side: Side) -> Vec<usize> {
 
 /// Pick a random living enemy using the provided index in `0..count` (caller supplies RNG).
 /// Returns the unit index among enemies sorted by instance id.
-pub fn random_enemy_at(units: &[CombatUnit], side: Side, pick: usize) -> Option<usize> {
+pub fn random_enemy_at(units: &[CombatUnit], side: Side, pick: u64) -> Option<usize> {
     let enemies = all_enemies(units, side);
     if enemies.is_empty() {
         return None;
     }
-    Some(enemies[pick % enemies.len()])
+    Some(enemies[(pick % enemies.len() as u64) as usize])
+}
+
+/// Select up to `count` living enemies without replacement in stable id order.
+pub fn random_enemies_at(
+    units: &[CombatUnit],
+    side: Side,
+    rng: &mut Rng,
+    count: usize,
+) -> Vec<usize> {
+    let mut candidates = all_enemies(units, side);
+    let mut selected = Vec::with_capacity(count.min(candidates.len()));
+    while !candidates.is_empty() && selected.len() < count {
+        let index = rng.gen_range_u64(candidates.len() as u64) as usize;
+        selected.push(candidates.swap_remove(index));
+    }
+    selected
 }
 
 /// One 4-directional step from `from` toward `to`.
@@ -136,6 +158,7 @@ mod tests {
             y,
             hp: 100,
             max_hp: 100,
+            base_max_hp: 100,
             mana: 0,
             shield: 0,
             shield_until_tick: 0,
@@ -144,6 +167,8 @@ mod tests {
             base_atk: 10,
             armor: 0,
             base_armor: 0,
+            mr: 0,
+            base_mr: 0,
             range: 1,
             attack_speed_milli: 1000,
             next_attack_tick: 0,

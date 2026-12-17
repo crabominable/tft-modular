@@ -1,0 +1,27 @@
+{
+  "assetId": "arena-ember-frontier-v1",
+  "assetType": "arena.background",
+  "collection": "Ember Frontier",
+  "file": "/assets/arena-ember-frontier-v1.png",
+  "mime": "image/png",
+  "bytes": 2424263,
+  "width": 1672,
+  "height": 941,
+  "sha256": "0ecfec033e32b4a892d23fea579d62dc01d89c252ae321ed56a218793b858513",
+  "hashScope": "exact bytes of the PNG file",
+  "sourceUrl": null,
+  "generatedAt": "2026-09-23",
+  "sourceVersion": null,
+  "generation": {
+    "tool": "image_gen.imagegen",
+    "modelVersion": null,
+    "promptOriginal": "Create an original landscape environment plate for a polished fantasy auto-battler arena, wide 16:9 composition, high top-down orthographic game camera with only a very slight tilt. The center 72 percent is a broad, flat, calm fighting ground made from worn slate flagstones and soft moss, evenly lit and deliberately low contrast so separate units, interface labels and placement markers remain readable over it. Do not draw a grid or distinct tile borders. Frame the outer edges and corners with restrained lush emerald forest foliage, sculpted roots, low ferns, tiny mushrooms, broken stone plinths and a few small warm brass lanterns; keep the central board open and leave the bottom edge visually quiet for an overlay bench. Twilight canopy light, jade, slate and muted brass palette, rich environmental depth only around the perimeter, painterly stylized 3D indie strategy game art, refined hand-painted materials, crisp readable shapes, atmospheric but gameplay-first. No characters, no creatures, no weapons, no interface, no text, no logos, no watermark, no dramatic bright effect crossing the center.",
+    "thirdPartyReferences": [],
+    "transformation": "Generated from the original text prompt with no reference image supplied; copied to the client public asset directory without pixel edits."
+  },
+  "responsible": "TFT Modular project",
+  "license": null,
+  "rightsReviewStatus": "PENDING",
+  "exclusivityClaim": "NONE",
+  "reviewNotes": "No third-party reference images or source artwork were supplied for generation. No license, exclusivity, or legal approval is claimed. Review the applicable image-generation terms before external distribution."
+}

@@ -5,16 +5,14 @@ pub mod targeting;
 
 use std::collections::HashMap;
 
+use serde::{Deserialize, Serialize};
+
 use crate::ids::{DefId, UnitInstanceId};
-use crate::plugin::{
-    AbilityDef, AbilityTrigger, TargetingType, UnitDef, UnitStats,
-};
+use crate::plugin::{AbilityDef, AbilityTrigger, EffectType, TargetingType, UnitDef, UnitStats};
 use crate::rng::Rng;
 
-use effects::{
-    apply_damage, apply_effect, basic_attack_damage, tick_status_expiry,
-};
-use targeting::{in_range, nearest_enemy, random_enemy_at, step_toward};
+use effects::{apply_damage, apply_effect_observed, basic_attack_damage, tick_status_expiry};
+use targeting::{in_range, nearest_enemies, nearest_enemy, random_enemies_at, step_toward};
 
 /// Simulation timestep in milliseconds.
 pub const TICK_MS: i32 = 50;
@@ -50,6 +48,24 @@ pub enum CombatResult {
     Draw,
 }
 
+/// A deterministic, client-observable combat effect.
+///
+/// Events are emitted in simulation order. `sequence` is a zero-based index
+/// over the complete combat stream and is therefore stable for a fixed seed
+/// and initial state. `amount` is the applied value (HP damage/heal, shield
+/// added, or stat-mod value); status effects without a scalar use zero.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CombatEvent {
+    pub sequence: u32,
+    pub tick: u32,
+    pub source: UnitInstanceId,
+    pub target: UnitInstanceId,
+    pub effect_type: EffectType,
+    pub amount: i32,
+    pub remaining_hp: i32,
+    pub remaining_shield: i32,
+}
+
 /// Grid cell.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Pos {
@@ -75,6 +91,7 @@ pub struct CombatUnit {
     pub y: i32,
     pub hp: i32,
     pub max_hp: i32,
+    pub base_max_hp: i32,
     pub mana: i32,
     pub shield: i32,
     pub shield_until_tick: u32,
@@ -83,6 +100,8 @@ pub struct CombatUnit {
     pub base_atk: i32,
     pub armor: i32,
     pub base_armor: i32,
+    pub mr: i32,
+    pub base_mr: i32,
     pub range: i32,
     pub attack_speed_milli: i32,
     /// Next tick at which this unit may basic-attack.
@@ -110,13 +129,7 @@ impl CombatUnit {
     }
 
     /// Build a combat unit from a unit definition and placement.
-    pub fn from_def(
-        id: UnitInstanceId,
-        side: Side,
-        def: &UnitDef,
-        x: i32,
-        y: i32,
-    ) -> Self {
+    pub fn from_def(id: UnitInstanceId, side: Side, def: &UnitDef, x: i32, y: i32) -> Self {
         Self::from_stats(
             id,
             side,
@@ -145,6 +158,7 @@ impl CombatUnit {
             y,
             hp: stats.hp,
             max_hp: stats.hp,
+            base_max_hp: stats.hp,
             mana: 0,
             shield: 0,
             shield_until_tick: 0,
@@ -153,6 +167,8 @@ impl CombatUnit {
             base_atk: stats.atk,
             armor: stats.armor,
             base_armor: stats.armor,
+            mr: stats.mr,
+            base_mr: stats.mr,
             range: stats.range,
             attack_speed_milli: stats.attack_speed_milli,
             next_attack_tick: 0,
@@ -170,6 +186,7 @@ pub struct CombatState {
     pub units: Vec<CombatUnit>,
     abilities: HashMap<String, AbilityDef>,
     rng: Rng,
+    events: Vec<CombatEvent>,
     finished: Option<CombatResult>,
 }
 
@@ -185,6 +202,7 @@ impl CombatState {
             units: Vec::new(),
             abilities: map,
             rng: Rng::new(seed),
+            events: Vec::new(),
             finished: None,
         }
     }
@@ -200,6 +218,16 @@ impl CombatState {
 
     pub fn result(&self) -> Option<CombatResult> {
         self.finished
+    }
+
+    /// Complete deterministic effect stream emitted by this combat.
+    pub fn events(&self) -> &[CombatEvent] {
+        &self.events
+    }
+
+    /// Alias for callers that refer to the output as a timeline.
+    pub fn event_stream(&self) -> &[CombatEvent] {
+        self.events()
     }
 
     /// Living units on a side.
@@ -307,7 +335,15 @@ impl CombatState {
         let atk = self.units[idx].atk;
         let armor = self.units[tidx].armor;
         let dmg = basic_attack_damage(atk, armor);
-        apply_damage(&mut self.units[tidx], dmg);
+        let amount = apply_damage(&mut self.units[tidx], dmg);
+        self.record_event(
+            self.units[idx].id,
+            self.units[tidx].id,
+            EffectType::Damage,
+            amount,
+            self.units[tidx].hp,
+            self.units[tidx].shield,
+        );
 
         // Attack cooldown from attack_speed_milli (APS milli / 1000).
         let interval = attack_interval_ticks(self.units[idx].attack_speed_milli);
@@ -354,27 +390,72 @@ impl CombatState {
                 // Re-borrow target mutably per effect.
                 // Caster may be the same as target (SELF).
                 if tidx == caster_idx {
-                    apply_effect(effect, &caster_snap, &mut self.units[caster_idx], tick);
+                    let outcome = apply_effect_observed(
+                        effect,
+                        &caster_snap,
+                        &mut self.units[caster_idx],
+                        tick,
+                    );
+                    self.record_event(
+                        caster_snap.id,
+                        self.units[caster_idx].id,
+                        effect.kind,
+                        outcome.amount,
+                        outcome.remaining_hp,
+                        outcome.remaining_shield,
+                    );
                 } else {
-                    apply_effect(effect, &caster_snap, &mut self.units[tidx], tick);
+                    let outcome =
+                        apply_effect_observed(effect, &caster_snap, &mut self.units[tidx], tick);
+                    self.record_event(
+                        caster_snap.id,
+                        self.units[tidx].id,
+                        effect.kind,
+                        outcome.amount,
+                        outcome.remaining_hp,
+                        outcome.remaining_shield,
+                    );
                 }
             }
         }
+    }
+
+    fn record_event(
+        &mut self,
+        source: UnitInstanceId,
+        target: UnitInstanceId,
+        effect_type: EffectType,
+        amount: i32,
+        remaining_hp: i32,
+        remaining_shield: i32,
+    ) {
+        self.events.push(CombatEvent {
+            sequence: self.events.len() as u32,
+            tick: self.tick,
+            source,
+            target,
+            effect_type,
+            amount,
+            remaining_hp,
+            remaining_shield,
+        });
     }
 
     fn ability_targets(&mut self, caster_idx: usize, ab: &AbilityDef) -> Vec<usize> {
         let side = self.units[caster_idx].side;
         match ab.targeting.kind {
             TargetingType::SelfTarget => vec![caster_idx],
-            TargetingType::NearestEnemy => nearest_enemy(&self.units, caster_idx)
-                .into_iter()
-                .collect(),
-            TargetingType::RandomEnemy => {
-                let pick = self.rng.gen_range_usize(usize::MAX);
-                random_enemy_at(&self.units, side, pick)
-                    .into_iter()
-                    .collect()
-            }
+            TargetingType::NearestEnemy => nearest_enemies(
+                &self.units,
+                caster_idx,
+                ab.targeting.count.unwrap_or(1) as usize,
+            ),
+            TargetingType::RandomEnemy => random_enemies_at(
+                &self.units,
+                side,
+                &mut self.rng,
+                ab.targeting.count.unwrap_or(1) as usize,
+            ),
             TargetingType::AllEnemies => {
                 let mut idxs: Vec<usize> = self
                     .units
@@ -397,9 +478,10 @@ impl CombatState {
         // Occupancy: any living unit's cell (except self).
         let units = &self.units;
         let occupied = |p: Pos| {
-            units.iter().enumerate().any(|(i, u)| {
-                i != idx && u.is_alive() && u.x == p.x && u.y == p.y
-            })
+            units
+                .iter()
+                .enumerate()
+                .any(|(i, u)| i != idx && u.is_alive() && u.x == p.x && u.y == p.y)
         };
         let in_bounds = |p: Pos| p.x >= 0 && p.x < BOARD_SIZE && p.y >= 0 && p.y < BOARD_SIZE;
 

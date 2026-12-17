@@ -123,3 +123,25 @@ fn buy_xp_and_bench_capacity_constant() {
     assert_eq!(player.xp, 4);
     assert_eq!(player.level, 2);
 }
+
+#[test]
+fn returning_a_copy_cannot_mint_beyond_pool_capacity() {
+    let unit = UnitDef {
+        id: DefId::new("duplicate-safe"),
+        name: "Duplicate Safe".into(),
+        cost: 1,
+        traits: vec![],
+        ability_id: None,
+        stats: UnitStats {
+            hp: 1,
+            atk: 1,
+            armor: 0,
+            mr: 0,
+            range: 1,
+            attack_speed_milli: 1000,
+        },
+    };
+    let mut pool = UnitPool::from_units(&[unit]);
+    pool.return_unit("duplicate-safe");
+    assert_eq!(pool.remaining("duplicate-safe"), COPIES_BY_COST[1]);
+}

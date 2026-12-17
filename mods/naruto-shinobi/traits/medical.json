@@ -1,0 +1,28 @@
+{
+  "id": "medical",
+  "name": "Medical Ninja",
+  "breakpoints": [
+    {
+      "min_units": 2,
+      "modifiers": [
+        {
+          "stat": "hp",
+          "amount": 100
+        }
+      ]
+    },
+    {
+      "min_units": 3,
+      "modifiers": [
+        {
+          "stat": "hp",
+          "amount": 220
+        },
+        {
+          "stat": "mr",
+          "amount": 20
+        }
+      ]
+    }
+  ]
+}

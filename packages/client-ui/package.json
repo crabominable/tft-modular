@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --experimental-strip-types --test src/contract.test.ts src/replay.test.ts src/bundle.test.ts src/modCache.test.ts src/modLoad-policy.test.ts src/performanceBudget.test.ts src/app/router.test.ts src/app/store.test.ts src/app/shell.test.ts src/app/main-route.test.ts src/app/render-route.test.ts src/app/icons.test.ts src/app/persistence.test.ts src/app/reload-flow.test.ts src/app/collection-runtime.test.ts src/screens/collections.test.ts src/screens/workshop.test.ts src/screens/public-site.test.ts src/screens/lobby.test.ts src/screens/replay-detail.test.ts src/screens/result.test.ts src/multiplayer/local-client.test.ts src/ui/dom.test.ts src/ui/interactions.test.ts src/ui/combat-events.test.ts src/ui/onboarding.test.ts src/ui/primitives.test.ts src/ui/motion.test.ts src/ui/game-layout.test.ts src/ui/feedback.test.ts src/ui/advanced.test.ts src/ui/wave2-visual.test.ts src/ui/wave3-visual.test.ts src/ui/remote-app.test.ts src/ui/status-rail.test.ts src/ui/hud.test.ts src/ui/board.test.ts src/ui/shop.test.ts src/screens/client-home.test.ts src/styles/match-screen.test.ts",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

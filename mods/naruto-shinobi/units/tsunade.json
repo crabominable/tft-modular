@@ -1,0 +1,27 @@
+{
+  "id": "tsunade",
+  "name": "Tsunade",
+  "cost": 4,
+  "traits": [
+    "leaf",
+    "medical"
+  ],
+  "ability_id": "creation-rebirth",
+  "stats": {
+    "hp": 900,
+    "atk": 58,
+    "armor": 34,
+    "mr": 36,
+    "range": 1,
+    "attack_speed_milli": 900
+  },
+  "art_url": null,
+  "art": {
+    "file": "assets/tsunade.webp",
+    "sha256": "68e5e62d0417eaa427e4e0e406075e6613535ca684e5a7c90df98483bdcd2937",
+    "bytes": 151898,
+    "mime": "image/webp",
+    "width": 1024,
+    "height": 1024
+  }
+}

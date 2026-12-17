@@ -1,0 +1,27 @@
+{
+  "id": "rock-lee",
+  "name": "Rock Lee",
+  "cost": 1,
+  "traits": [
+    "leaf",
+    "taijutsu"
+  ],
+  "ability_id": "primary-lotus",
+  "stats": {
+    "hp": 700,
+    "atk": 50,
+    "armor": 26,
+    "mr": 14,
+    "range": 1,
+    "attack_speed_milli": 720
+  },
+  "art_url": null,
+  "art": {
+    "file": "assets/rock-lee.webp",
+    "sha256": "a7d589b0ea3be33e3da44f6e487f1a3e5baf42d76c98b4b7e2dde3b6c5e831ee",
+    "bytes": 172094,
+    "mime": "image/webp",
+    "width": 1024,
+    "height": 1024
+  }
+}

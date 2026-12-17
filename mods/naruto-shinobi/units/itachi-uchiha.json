@@ -1,0 +1,27 @@
+{
+  "id": "itachi-uchiha",
+  "name": "Itachi Uchiha",
+  "cost": 4,
+  "traits": [
+    "uchiha",
+    "sensor"
+  ],
+  "ability_id": "amaterasu",
+  "stats": {
+    "hp": 820,
+    "atk": 76,
+    "armor": 26,
+    "mr": 38,
+    "range": 3,
+    "attack_speed_milli": 860
+  },
+  "art_url": null,
+  "art": {
+    "file": "assets/itachi-uchiha.webp",
+    "sha256": "b2d21d32771653265090635c69653a238b1d3c27a5bda7b731181b675e2e10a7",
+    "bytes": 108488,
+    "mime": "image/webp",
+    "width": 1024,
+    "height": 1024
+  }
+}

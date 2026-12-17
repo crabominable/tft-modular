@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Public default: reference-mod / Ember Frontier. Keep the URL list in sync with the deployed public surfaces. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc></url>
+  <url><loc>/docs</loc></url>
+</urlset>

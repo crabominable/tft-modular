@@ -1,0 +1,21 @@
+{
+  "trigger": "ON_CAST",
+  "id": "chidori",
+  "name": "Chidori",
+  "mana_cost": 65,
+  "targeting": {
+    "type": "NEAREST_ENEMY",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 180,
+      "scaling": "ATK"
+    },
+    {
+      "type": "STUN",
+      "duration_ms": 700
+    }
+  ]
+}

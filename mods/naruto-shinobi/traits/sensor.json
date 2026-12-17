@@ -1,0 +1,28 @@
+{
+  "id": "sensor",
+  "name": "Sensor",
+  "breakpoints": [
+    {
+      "min_units": 2,
+      "modifiers": [
+        {
+          "stat": "mr",
+          "amount": 16
+        }
+      ]
+    },
+    {
+      "min_units": 4,
+      "modifiers": [
+        {
+          "stat": "mr",
+          "amount": 34
+        },
+        {
+          "stat": "armor",
+          "amount": 18
+        }
+      ]
+    }
+  ]
+}

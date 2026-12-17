@@ -4,6 +4,16 @@
   "cost": 2,
   "traits": ["bulwark"],
   "ability_id": "guard_pulse",
+  "sprite": {
+    "file": "assets/sprites/stone_warden.png",
+    "sha256": "376fb571d1aac93584daddee39d6a471e8040e875d1dff1837e0e03eb8958057",
+    "bytes": 2277799,
+    "mime": "image/png",
+    "width": 1254,
+    "height": 1254,
+    "scale": 0.82,
+    "ground_anchor": { "x": 0.5, "y": 0.95 }
+  },
   "stats": {
     "hp": 800,
     "atk": 40,

@@ -2,6 +2,7 @@
 export {
   loadPackFromFiles,
   loadPackFromZip,
+  loadPackFromJson,
 } from "./load-core.ts";
 export type {
   AbilityDef,

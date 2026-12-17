@@ -2,17 +2,32 @@
 
 use engine_core::command::Command;
 use engine_core::match_state::{Match, Phase};
-use engine_core::plugin::PluginData;
+use engine_core::plugin::{PluginData, ValidatedPlugin};
 use engine_core::replay::run_commands;
+use engine_core::Rng;
 
-fn load_reference_plugin_from_strings() -> PluginData {
+fn load_reference_plugin_from_strings() -> ValidatedPlugin {
     // Path from crates/engine-core/tests/ → repo mods/reference-mod
     let manifest = include_str!("../../../mods/reference-mod/manifest.json");
-    let units = [
+    let source_units = [
         include_str!("../../../mods/reference-mod/units/ember_scout.json"),
         include_str!("../../../mods/reference-mod/units/stone_warden.json"),
         include_str!("../../../mods/reference-mod/units/mist_healer.json"),
     ];
+    // The browser's collection loader removes presentation-only sprite
+    // descriptors before sending gameplay data to the Rust engine.
+    let units: Vec<String> = source_units
+        .iter()
+        .map(|source| {
+            let mut unit: serde_json::Value =
+                serde_json::from_str(source).expect("valid reference unit JSON");
+            unit.as_object_mut()
+                .expect("reference unit is an object")
+                .remove("sprite");
+            serde_json::to_string(&unit).expect("serialize gameplay unit")
+        })
+        .collect();
+    let unit_refs: Vec<&str> = units.iter().map(String::as_str).collect();
     let traits = [
         include_str!("../../../mods/reference-mod/traits/emberkin.json"),
         include_str!("../../../mods/reference-mod/traits/bulwark.json"),
@@ -22,7 +37,7 @@ fn load_reference_plugin_from_strings() -> PluginData {
         include_str!("../../../mods/reference-mod/abilities/guard_pulse.json"),
         include_str!("../../../mods/reference-mod/abilities/mist_balm.json"),
     ];
-    PluginData::from_json_files(manifest, &units, &traits, &abilities).expect("reference pack")
+    PluginData::from_json_files(manifest, &unit_refs, &traits, &abilities).expect("reference pack")
 }
 
 #[test]
@@ -45,7 +60,7 @@ fn identical_seeds_and_commands_match() {
 }
 
 /// Apply each command; ignore errors so the log stays in lockstep across runs.
-fn run_tolerant(plugin: PluginData, seed: u64, cmds: &[(u8, Command)]) -> u64 {
+fn run_tolerant(plugin: ValidatedPlugin, seed: u64, cmds: &[(u8, Command)]) -> u64 {
     let mut m = Match::new(plugin, seed);
     for (pid, cmd) in cmds {
         let _ = m.apply(*pid, cmd.clone());
@@ -117,4 +132,11 @@ fn buy_place_end_sequence_deterministic() {
     assert_eq!(m1.state_hash(), m2.state_hash());
     assert_eq!(m1.phase(), m2.phase());
     assert_eq!(m1.round(), m2.round());
+}
+
+#[test]
+fn range_seed_vector_is_cross_target_stable() {
+    let mut rng = Rng::new(42);
+    let values: Vec<u64> = (0..5).map(|_| rng.gen_range_u64(10)).collect();
+    assert_eq!(values, [3, 7, 9, 1, 4]);
 }

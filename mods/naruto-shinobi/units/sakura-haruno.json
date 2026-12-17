@@ -1,0 +1,27 @@
+{
+  "id": "sakura-haruno",
+  "name": "Sakura Haruno",
+  "cost": 2,
+  "traits": [
+    "leaf",
+    "medical"
+  ],
+  "ability_id": "chakra-control",
+  "stats": {
+    "hp": 720,
+    "atk": 46,
+    "armor": 28,
+    "mr": 24,
+    "range": 1,
+    "attack_speed_milli": 820
+  },
+  "art_url": null,
+  "art": {
+    "file": "assets/sakura-haruno.webp",
+    "sha256": "dc249ad7f31b10253971811fe32a555c627b8026ac52e090b0b59abcbe315e1d",
+    "bytes": 168222,
+    "mime": "image/webp",
+    "width": 1024,
+    "height": 1024
+  }
+}

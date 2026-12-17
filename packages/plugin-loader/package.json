@@ -9,7 +9,9 @@
     "./browser": "./src/browser.ts"
   },
   "scripts": {
-    "test": "node --experimental-strip-types --test src/limits.test.ts src/validate.test.ts src/zip.test.ts"
+    "generate:validators": "node scripts/generate-validators.mjs",
+    "check:validators": "node scripts/generate-validators.mjs --check",
+    "test": "node --experimental-strip-types --test src/limits.test.ts src/validate.test.ts src/assets.test.ts src/zip.test.ts src/load-dir.test.ts src/bundle-validation.test.ts src/client-boundary.test.ts src/hash.test.ts src/distribution.test.ts"
   },
   "dependencies": {
     "@tft/plugin-schema": "workspace:*",

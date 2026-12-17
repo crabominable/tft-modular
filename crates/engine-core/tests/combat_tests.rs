@@ -1,8 +1,7 @@
 //! Integration tests for minimal deterministic combat.
 
-use engine_core::combat::{
-    CombatResult, CombatState, CombatUnit, Side, MAX_TICKS,
-};
+use engine_core::combat::effects::{duration_ticks, magic_damage};
+use engine_core::combat::{CombatResult, CombatState, CombatUnit, Side, MAX_TICKS};
 use engine_core::ids::{DefId, UnitInstanceId};
 use engine_core::plugin::{
     AbilityDef, AbilityEffect, AbilityTrigger, EffectType, Scaling, Targeting, TargetingType,
@@ -53,7 +52,11 @@ fn melee_kills_stationary_target() {
         .iter()
         .find(|u| u.id == UnitInstanceId(2))
         .expect("defender");
-    assert!(defender.hp <= 0, "defender should be dead, hp={}", defender.hp);
+    assert!(
+        defender.hp <= 0,
+        "defender should be dead, hp={}",
+        defender.hp
+    );
 
     let attacker = combat
         .units
@@ -139,7 +142,11 @@ fn on_cast_ability_deals_bonus_damage() {
 
     let result = combat.run_to_completion();
     assert_eq!(result, CombatResult::Winner(Side::A));
-    let dummy = combat.units.iter().find(|u| u.id == UnitInstanceId(2)).unwrap();
+    let dummy = combat
+        .units
+        .iter()
+        .find(|u| u.id == UnitInstanceId(2))
+        .unwrap();
     assert!(dummy.hp <= 0);
 }
 
@@ -188,11 +195,90 @@ fn heal_ability_restores_hp() {
     // One attack → mana 10 → cast heal → hp min(100, 40+50)=90.
     // Enemy still swings for min 1 damage after, so expect > starting 40.
     combat.tick_once();
-    let healer = combat.units.iter().find(|u| u.id == UnitInstanceId(1)).unwrap();
+    let healer = combat
+        .units
+        .iter()
+        .find(|u| u.id == UnitInstanceId(1))
+        .unwrap();
     assert!(
         healer.hp > 40 && healer.hp <= 100,
         "expected heal after cast, hp={}",
         healer.hp
     );
     assert_eq!(healer.mana, 0, "mana spent on cast");
+}
+
+#[test]
+fn combat_events_are_ordered_and_capture_effect_snapshot() {
+    let mut combat = CombatState::empty(7);
+    combat.add_unit(CombatUnit::from_stats(
+        UnitInstanceId(1),
+        Side::A,
+        DefId::new("attacker"),
+        &stats(100, 30, 0, 1, 1000),
+        None,
+        1,
+        2,
+    ));
+    combat.add_unit(CombatUnit::from_stats(
+        UnitInstanceId(2),
+        Side::B,
+        DefId::new("defender"),
+        &stats(100, 5, 0, 1, 1000),
+        None,
+        1,
+        1,
+    ));
+
+    combat.tick_once();
+    let events = combat.events();
+    assert_eq!(events.len(), 2);
+    assert_eq!(events[0].sequence, 0);
+    assert_eq!(events[0].tick, 0);
+    assert_eq!(events[0].source, UnitInstanceId(1));
+    assert_eq!(events[0].target, UnitInstanceId(2));
+    assert_eq!(events[0].effect_type, EffectType::Damage);
+    assert_eq!(events[0].amount, 30);
+    assert_eq!(events[0].remaining_hp, 70);
+    assert_eq!(events[1].sequence, 1);
+    assert_eq!(events[1].source, UnitInstanceId(2));
+    assert_eq!(events[1].target, UnitInstanceId(1));
+    assert_eq!(events[1].remaining_hp, 95);
+}
+
+#[test]
+fn same_seed_replays_an_identical_combat_event_stream() {
+    let build = || {
+        let mut combat = CombatState::empty(99);
+        combat.add_unit(CombatUnit::from_stats(
+            UnitInstanceId(1),
+            Side::A,
+            DefId::new("caster"),
+            &stats(120, 20, 0, 1, 1000),
+            None,
+            1,
+            2,
+        ));
+        combat.add_unit(CombatUnit::from_stats(
+            UnitInstanceId(2),
+            Side::B,
+            DefId::new("target"),
+            &stats(120, 15, 0, 1, 1000),
+            None,
+            1,
+            1,
+        ));
+        combat
+    };
+
+    let mut first = build();
+    let mut replay = build();
+    assert_eq!(first.run_to_completion(), replay.run_to_completion());
+    assert_eq!(first.events(), replay.events());
+}
+
+#[test]
+fn magic_damage_uses_mr_and_duration_rounds_up() {
+    assert_eq!(magic_damage(100, 100), 50);
+    assert_eq!(duration_ticks(Some(51)), 2);
 }

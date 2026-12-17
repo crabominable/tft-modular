@@ -1,0 +1,21 @@
+{
+  "trigger": "ON_CAST",
+  "id": "eight-gates",
+  "name": "Eight Gates",
+  "mana_cost": 95,
+  "targeting": {
+    "type": "ALL_ENEMIES",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 360,
+      "scaling": "ATK"
+    },
+    {
+      "type": "STUN",
+      "duration_ms": 900
+    }
+  ]
+}

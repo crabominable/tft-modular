@@ -6,8 +6,12 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum Command {
-    BuyUnit { shop_index: u8 },
-    SellUnit { unit_instance_id: u32 },
+    BuyUnit {
+        shop_index: u8,
+    },
+    SellUnit {
+        unit_instance_id: u32,
+    },
     Reroll,
     BuyExp,
     PlaceUnit {
@@ -15,6 +19,8 @@ pub enum Command {
         cell: (u8, u8),
     },
     EndShopPhase,
+    LockShop,
+    UnlockShop,
 }
 
 #[cfg(test)]
@@ -35,6 +41,8 @@ mod tests {
                 cell: (1, 0),
             },
             Command::EndShopPhase,
+            Command::LockShop,
+            Command::UnlockShop,
         ];
         for cmd in cmds {
             let json = serde_json::to_string(&cmd).unwrap();

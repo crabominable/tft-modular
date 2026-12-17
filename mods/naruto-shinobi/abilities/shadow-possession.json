@@ -1,0 +1,21 @@
+{
+  "trigger": "ON_CAST",
+  "id": "shadow-possession",
+  "name": "Shadow Possession",
+  "mana_cost": 75,
+  "targeting": {
+    "type": "NEAREST_ENEMY",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "STUN",
+      "duration_ms": 1300
+    },
+    {
+      "type": "DAMAGE",
+      "amount": 85,
+      "scaling": "NONE"
+    }
+  ]
+}

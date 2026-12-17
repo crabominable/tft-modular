@@ -1,0 +1,27 @@
+{
+  "id": "shikamaru-nara",
+  "name": "Shikamaru Nara",
+  "cost": 2,
+  "traits": [
+    "leaf",
+    "sensor"
+  ],
+  "ability_id": "shadow-possession",
+  "stats": {
+    "hp": 650,
+    "atk": 38,
+    "armor": 20,
+    "mr": 32,
+    "range": 3,
+    "attack_speed_milli": 900
+  },
+  "art_url": null,
+  "art": {
+    "file": "assets/shikamaru-nara.webp",
+    "sha256": "11982a923f9a03f9ac23762b169955a8b5227e0ce459375f289d4c8d774258a2",
+    "bytes": 115042,
+    "mime": "image/webp",
+    "width": 1024,
+    "height": 1024
+  }
+}

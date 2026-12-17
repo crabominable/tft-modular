@@ -1,0 +1,17 @@
+{
+  "trigger": "ON_CAST",
+  "id": "primary-lotus",
+  "name": "Primary Lotus",
+  "mana_cost": 55,
+  "targeting": {
+    "type": "NEAREST_ENEMY",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 175,
+      "scaling": "ATK"
+    }
+  ]
+}

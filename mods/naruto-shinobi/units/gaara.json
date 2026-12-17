@@ -1,0 +1,27 @@
+{
+  "id": "gaara",
+  "name": "Gaara",
+  "cost": 3,
+  "traits": [
+    "sand",
+    "sensor"
+  ],
+  "ability_id": "sand-coffin",
+  "stats": {
+    "hp": 940,
+    "atk": 52,
+    "armor": 42,
+    "mr": 26,
+    "range": 2,
+    "attack_speed_milli": 880
+  },
+  "art_url": null,
+  "art": {
+    "file": "assets/gaara.webp",
+    "sha256": "431409e03ce824e7cc113483221280f47d33545c46fe4c8889711a0f6076e7fe",
+    "bytes": 226838,
+    "mime": "image/webp",
+    "width": 1024,
+    "height": 1024
+  }
+}

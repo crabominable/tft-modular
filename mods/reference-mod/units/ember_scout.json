@@ -4,6 +4,16 @@
   "cost": 1,
   "traits": ["emberkin"],
   "ability_id": "spark_cut",
+  "sprite": {
+    "file": "assets/sprites/ember_scout.png",
+    "sha256": "54527e113f36b3efca3c23c523fe8099210fc348bb26f88b3c31c510c406f1f3",
+    "bytes": 874522,
+    "mime": "image/png",
+    "width": 1254,
+    "height": 1254,
+    "scale": 0.82,
+    "ground_anchor": { "x": 0.5, "y": 0.985 }
+  },
   "stats": {
     "hp": 500,
     "atk": 45,

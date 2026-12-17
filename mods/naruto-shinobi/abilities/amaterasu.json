@@ -1,0 +1,17 @@
+{
+  "trigger": "ON_CAST",
+  "id": "amaterasu",
+  "name": "Amaterasu",
+  "mana_cost": 85,
+  "targeting": {
+    "type": "RANDOM_ENEMY",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 320,
+      "scaling": "NONE"
+    }
+  ]
+}

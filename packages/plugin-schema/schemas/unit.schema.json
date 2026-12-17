@@ -10,11 +10,50 @@
     "cost": { "type": "integer", "minimum": 1, "maximum": 5 },
     "traits": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9_\\-]+$" },
       "maxItems": 4,
       "uniqueItems": true
     },
-    "ability_id": { "type": ["string", "null"] },
+    "ability_id": { "type": ["string", "null"], "maxLength": 64, "pattern": "^[a-z0-9_\\-]+$" },
+    "art_url": { "type": ["string", "null"], "maxLength": 2048, "format": "uri-reference", "description": "Optional display URL. Remote http(s) URLs are rejected at bundle validation unless a pinned art record exists; local distribution must use the pinned art file." },
+    "art": {
+      "type": ["object", "null"],
+      "description": "Pinned local asset record. Required whenever art_url points at a remote or local file; the loader verifies bytes, MIME, dimensions and SHA-256.",
+      "additionalProperties": false,
+      "required": ["file", "sha256", "bytes", "mime", "width", "height"],
+      "properties": {
+        "file": { "type": "string", "maxLength": 512, "pattern": "^assets\\/[a-z0-9_\\-\\/]+\\.(png|webp|svg)$" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer", "minimum": 1, "maximum": 8388608 },
+        "mime": { "type": "string", "enum": ["image/png", "image/webp", "image/svg+xml"] },
+        "width": { "type": "integer", "minimum": 256, "maximum": 1024 },
+        "height": { "type": "integer", "minimum": 256, "maximum": 1024 }
+      }
+    },
+    "sprite": {
+      "type": ["object", "null"],
+      "description": "Pinned transparent full-body PNG used as the in-world unit figure. Kept separate from the square portrait art.",
+      "additionalProperties": false,
+      "required": ["file", "sha256", "bytes", "mime", "width", "height", "scale", "ground_anchor"],
+      "properties": {
+        "file": { "type": "string", "maxLength": 512, "pattern": "^assets\\/sprites\\/[a-z0-9_\\-]+\\.png$" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer", "minimum": 1, "maximum": 4194304 },
+        "mime": { "const": "image/png" },
+        "width": { "type": "integer", "minimum": 256, "maximum": 1280 },
+        "height": { "type": "integer", "minimum": 256, "maximum": 1280 },
+        "scale": { "type": "number", "minimum": 0.4, "maximum": 1.4 },
+        "ground_anchor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": {
+            "x": { "type": "number", "minimum": 0, "maximum": 1 },
+            "y": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    },
     "stats": {
       "type": "object",
       "additionalProperties": false,

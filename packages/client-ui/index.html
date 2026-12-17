@@ -3,24 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TFT Modular — Shinobi Leaf</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/src/styles/game.css" />
+    <meta name="application-name" content="ABU — Auto Battler Universe" />
+    <meta name="description" content="ABU — Auto Battler Universe: crie coleções, monte seu time e explore partidas auto-battler em um universo modular." />
+    <meta property="og:title" content="ABU — Auto Battler Universe" />
+    <meta property="og:description" content="Monte seu time. Atravesse o portal. Descubra novos universos." />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ABU — Auto Battler Universe" />
+    <meta name="twitter:description" content="Monte seu time. Atravesse o portal. Descubra novos universos." />
+    <meta name="twitter:image" content="/og-image.svg" />
+    <meta name="theme-color" content="#070d1f" />
+    <link rel="preload" href="/fonts/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/Sora-Variable.ttf" as="font" type="font/ttf" crossorigin />
+    <style id="boot-critical">#boot{position:fixed;inset:0;display:grid;place-items:center;z-index:100;background:#070d1f}</style>
+    <link rel="canonical" href="/" />
+    <title>ABU — Auto Battler Universe</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
     <div id="boot" class="boot-screen">
       <div class="boot-card">
-        <div class="boot-logo">TFT MODULAR</div>
+        <div class="boot-logo">ABU</div>
         <div class="boot-sub">Carregando pack + motor…</div>
         <div class="boot-bar"><span></span></div>
       </div>
     </div>
-    <div id="app" hidden></div>
+    <!-- App mount contract: AppShell owns #app and renders <main id="screen-outlet"> per route. -->
+    <div id="app" data-app-mount="screen-outlet" hidden></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

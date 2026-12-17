@@ -1,0 +1,9 @@
+# Local output and compiler caches are regenerated or unused by the hosted build.
+/output/
+/target/
+/packages/client-ui/dist/
+/.worktrees/
+/.orca-worktrees/
+/.superpowers/
+/.playwright-cli/
+/.env*

@@ -1,0 +1,17 @@
+{
+  "trigger": "ON_CAST",
+  "id": "lightning-blade",
+  "name": "Lightning Blade",
+  "mana_cost": 70,
+  "targeting": {
+    "type": "NEAREST_ENEMY",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 230,
+      "scaling": "ATK"
+    }
+  ]
+}

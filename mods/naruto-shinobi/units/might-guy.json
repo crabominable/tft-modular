@@ -1,0 +1,27 @@
+{
+  "id": "might-guy",
+  "name": "Might Guy",
+  "cost": 5,
+  "traits": [
+    "leaf",
+    "taijutsu"
+  ],
+  "ability_id": "eight-gates",
+  "stats": {
+    "hp": 1040,
+    "atk": 92,
+    "armor": 38,
+    "mr": 22,
+    "range": 1,
+    "attack_speed_milli": 740
+  },
+  "art_url": null,
+  "art": {
+    "file": "assets/might-guy.webp",
+    "sha256": "0399d4ca1b1db86405634c5fa5034d7a3df73b22157e80ceffc5e4e4eb5d6c1c",
+    "bytes": 160384,
+    "mime": "image/webp",
+    "width": 1024,
+    "height": 1024
+  }
+}

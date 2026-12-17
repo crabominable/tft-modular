@@ -1,0 +1,15 @@
+{
+  "id": "tailed-beast",
+  "name": "Tailed Beast",
+  "breakpoints": [
+    {
+      "min_units": 2,
+      "modifiers": [
+        {
+          "stat": "hp",
+          "amount": 160
+        }
+      ]
+    }
+  ]
+}

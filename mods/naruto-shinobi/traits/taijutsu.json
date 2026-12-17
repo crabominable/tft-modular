@@ -1,0 +1,24 @@
+{
+  "id": "taijutsu",
+  "name": "Taijutsu",
+  "breakpoints": [
+    {
+      "min_units": 2,
+      "modifiers": [
+        {
+          "stat": "atk",
+          "amount": 14
+        }
+      ]
+    },
+    {
+      "min_units": 3,
+      "modifiers": [
+        {
+          "stat": "atk",
+          "amount": 32
+        }
+      ]
+    }
+  ]
+}

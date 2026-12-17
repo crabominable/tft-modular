@@ -5,12 +5,12 @@
   "additionalProperties": false,
   "required": ["id", "name", "trigger", "targeting", "effects"],
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9_\\-]+$" },
+    "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9_\\-]+$" },
     "name": { "type": "string", "minLength": 1, "maxLength": 80 },
     "mana_cost": { "type": "integer", "minimum": 0, "maximum": 200, "default": 100 },
     "trigger": {
       "type": "string",
-      "enum": ["ON_CAST", "ON_HIT", "ON_DEATH", "ROUND_START"]
+      "enum": ["ON_CAST"]
     },
     "targeting": {
       "type": "object",
@@ -38,9 +38,9 @@
             "enum": ["DAMAGE", "HEAL", "SHIELD", "STUN", "STAT_MOD"]
           },
           "amount": { "type": "integer", "minimum": 0, "maximum": 100000 },
-          "duration_ms": { "type": "integer", "minimum": 0, "maximum": 60000 },
+          "duration_ms": { "type": "integer", "minimum": 50, "maximum": 60000 },
           "stat": { "type": "string", "enum": ["hp", "atk", "armor", "mr"] },
-          "scaling": { "type": "string", "enum": ["NONE", "AP", "ATK"] }
+          "scaling": { "type": "string", "enum": ["NONE", "ATK"] }
         }
       }
     }

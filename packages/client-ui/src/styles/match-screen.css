@@ -1,0 +1,1918 @@
+/* Match screen: the arena is the game surface; interface chrome stays at its edges. */
+.product-root :is(.match-outlet, .remote-match-outlet) {
+  --match-ink: var(--surface-page);
+  --match-panel: var(--surface-panel);
+  --match-panel-raised: var(--surface-elevated);
+  --match-copy: var(--content-primary);
+  --match-muted: var(--content-secondary);
+  --match-subtle: var(--content-muted);
+  --match-action: var(--accent-primary);
+  --match-blue: var(--accent-info);
+  --match-violet: var(--accent-violet);
+  --match-life: var(--accent-success);
+  --match-gold: var(--resource-gold);
+  --match-danger: var(--accent-danger);
+  --match-line: var(--border-subtle);
+  --match-line-strong: rgba(183, 199, 226, .28);
+  --match-portal-glow: var(--shadow-portal);
+  color: var(--match-copy);
+}
+
+/* —— Animated swirl background canvas —— */
+.product-root :is(.match-outlet, .remote-match-outlet) .swirl-bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  image-rendering: auto;
+}
+
+/* Ensure game shell sits above the swirl canvas */
+.product-root :is(.match-outlet, .remote-match-outlet) .game-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Disable the animated swirl when the user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .product-root :is(.match-outlet, .remote-match-outlet) .swirl-bg-canvas {
+    display: none;
+  }
+}
+.product-root.reduced-motion :is(.match-outlet, .remote-match-outlet) .swirl-bg-canvas {
+  display: none;
+}
+/* High-contrast mode: hide the swirl for readability */
+.product-root.high-contrast :is(.match-outlet, .remote-match-outlet) .swirl-bg-canvas {
+  display: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .game-shell {
+  grid-template-rows: clamp(3.5rem, 6vh, 4.15rem) 0 auto minmax(0, 1fr) clamp(11rem, 19vh, 13.5rem);
+  grid-template-columns: clamp(9rem, 10.4vw, 11rem) minmax(0, 1fr) clamp(9.5rem, 11.2vw, 12rem);
+  grid-template-areas:
+    "top top top"
+    "utility utility utility"
+    "guide guide guide"
+    "traits arena foes"
+    "shop shop shop";
+  gap: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(120, 209, 255, .05), transparent 60%),
+    linear-gradient(180deg, rgba(13, 25, 51, .55) 0%, rgba(7, 13, 31, .6) 78%);
+  color: var(--match-copy);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .game-shell:has(.shop-dock[data-shop-decision="combat"]) {
+  grid-template-rows: clamp(3.5rem, 6vh, 4.15rem) 0 auto minmax(0, 1fr) minmax(3.2rem, auto);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .top-bar {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: .35rem clamp(.65rem, 1.6vw, 1.4rem);
+  gap: clamp(.55rem, 1.4vw, 1.35rem);
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background:
+    linear-gradient(90deg, rgba(120, 209, 255, .03) 1px, transparent 1px) 0 0 / 2.5rem 100%,
+    linear-gradient(180deg, rgba(20, 38, 74, .85), rgba(13, 25, 51, .92));
+  box-shadow: 0 7px 22px rgba(0, 0, 0, .28);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .brand {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  flex: 0 1 13rem;
+  min-width: 7rem;
+  gap: .06rem;
+  color: var(--accent-primary);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .brand-wordmark {
+  font-size: .7rem;
+  letter-spacing: .15em;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .brand-pack {
+  color: var(--content-secondary);
+  font-size: .61rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .brand-wordmark,
+.product-root :is(.match-outlet, .remote-match-outlet) .brand-pack { grid-column: 1; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .brand .match-exit {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: .3rem .5rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .top-bar .stage {
+  flex: 0 1 17rem;
+  min-width: 0;
+  max-width: 17rem;
+  overflow: hidden;
+  font-size: .82rem;
+  letter-spacing: .055em;
+  color: var(--content-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .top-bar .stage em {
+  color: var(--accent-primary);
+  font-size: 1.1rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .top-bar .phase-action-rail {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0 .55rem;
+  overflow: hidden;
+  border-left: 1px solid var(--border-subtle);
+  color: var(--content-secondary);
+  font-size: .76rem;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-root .match-outlet .top-bar .phase-action-rail { display: none; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .eco-cluster {
+  flex: 0 0 auto;
+  gap: .15rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .eco-stat {
+  display: grid;
+  grid-template-columns: 1rem auto;
+  grid-template-rows: auto auto;
+  min-width: 3.6rem;
+  padding: .1rem .38rem;
+  column-gap: .28rem;
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid var(--border-subtle);
+  background: transparent;
+  box-shadow: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .eco-stat .eco-icon {
+  grid-row: 1 / -1;
+  align-self: center;
+  color: var(--resource-gold);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .eco-stat.hp .eco-icon { color: var(--accent-success); }
+.product-root :is(.match-outlet, .remote-match-outlet) .eco-stat.lvl .eco-icon { color: var(--accent-info); }
+.product-root :is(.match-outlet, .remote-match-outlet) .eco-icon .ui-icon { width: .9rem; height: .9rem; }
+.product-root :is(.match-outlet, .remote-match-outlet) .eco-stat .lbl {
+  grid-column: 2;
+  color: var(--content-muted);
+  font-size: .55rem;
+  letter-spacing: .09em;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .eco-stat .val {
+  grid-column: 2;
+  color: var(--content-primary);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .advanced {
+  z-index: 12;
+  min-height: 0;
+  margin: 0;
+  padding: 0 .8rem;
+  align-self: center;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .advanced > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .12rem .55rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 99px;
+  background: var(--surface-elevated);
+  color: var(--content-secondary);
+  font-size: .62rem;
+  cursor: pointer;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .advanced[open] .panel {
+  position: absolute;
+  top: 1.65rem;
+  right: .8rem;
+  z-index: 20;
+  width: min(27rem, calc(100vw - 2rem));
+  padding: .85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: .7rem;
+  background: var(--surface-panel);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, .5);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .onboarding-host {
+  min-height: 0;
+  max-height: none;
+  padding: .15rem clamp(.65rem, 1.5vw, 1.3rem);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .onboarding-panel,
+.product-root :is(.match-outlet, .remote-match-outlet) .flow-state-panel,
+.product-root :is(.match-outlet, .remote-match-outlet) .result-feedback {
+  gap: .55rem;
+  padding: .35rem .65rem;
+  border: 0;
+  border-left: 2px solid var(--accent-primary);
+  border-radius: 0;
+  background: linear-gradient(90deg, rgba(120, 209, 255, .1), transparent 85%);
+  box-shadow: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .onboarding-panel h2 { color: var(--content-primary); font-size: .78rem; }
+.product-root :is(.match-outlet, .remote-match-outlet) .onboarding-panel p,
+.product-root :is(.match-outlet, .remote-match-outlet) .flow-state-panel p,
+.product-root :is(.match-outlet, .remote-match-outlet) .result-feedback p { color: var(--content-secondary); font-size: .7rem; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .contract-error {
+  position: absolute;
+  z-index: 30;
+  top: 4.8rem;
+  left: 50%;
+  width: min(35rem, calc(100% - 2rem));
+  margin: 0;
+  transform: translateX(-50%);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .traits-panel,
+.product-root :is(.match-outlet, .remote-match-outlet) .foes-panel {
+  min-width: 0;
+  min-height: 0;
+  padding: .75rem .7rem;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(90deg, rgba(13, 25, 51, .88), rgba(7, 13, 31, .35));
+  box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .foes-panel {
+  background: linear-gradient(270deg, rgba(13, 25, 51, .88), rgba(7, 13, 31, .35));
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .traits-panel h3,
+.product-root :is(.match-outlet, .remote-match-outlet) .foes-panel h3 {
+  margin: 0 0 .65rem;
+  padding-bottom: .42rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--content-secondary);
+  font-size: .66rem;
+  letter-spacing: .14em;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .trait-row {
+  display: grid;
+  grid-template-columns: 1.85rem minmax(0, 1fr);
+  align-items: center;
+  gap: .48rem;
+  min-height: 2.65rem;
+  padding: .3rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .trait-row.active {
+  border-bottom-color: rgba(120, 209, 255, .35);
+  background: linear-gradient(90deg, rgba(120, 209, 255, .14), transparent);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .trait-icon {
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: .35rem;
+  background: var(--surface-panel);
+  color: var(--content-muted);
+  font-size: .63rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .trait-row.active .trait-icon {
+  border-color: rgba(120, 209, 255, .6);
+  background: rgba(20, 38, 74, .9);
+  color: var(--accent-primary);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .trait-name {
+  overflow: hidden;
+  color: var(--content-primary);
+  font-size: .73rem;
+  text-overflow: ellipsis;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .trait-count {
+  color: var(--content-muted);
+  font-size: .62rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .trait-row.active .trait-count { color: var(--accent-primary); }
+.product-root :is(.match-outlet, .remote-match-outlet) .trait-empty-message { color: var(--content-muted); font-size: .75rem; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .foe-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .2rem .35rem;
+  align-items: center;
+  margin: 0;
+  padding: .42rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .foe-card .name {
+  overflow: hidden;
+  color: var(--content-primary);
+  font-size: .69rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .foe-card.you .name { color: var(--accent-primary); }
+.product-root :is(.match-outlet, .remote-match-outlet) .hp-bar { grid-column: 1 / -1; height: .28rem; margin: .08rem 0; border-radius: 99px; background: rgba(7, 13, 31, .8); }
+.product-root :is(.match-outlet, .remote-match-outlet) .hp-bar i { border-radius: inherit; background: linear-gradient(90deg, var(--accent-success), var(--abu-life)); }
+.product-root :is(.match-outlet, .remote-match-outlet) .foe-card .hp-num { color: var(--content-secondary); font-size: .58rem; white-space: nowrap; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .arena {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  padding: .35rem .65rem;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  justify-content: stretch;
+  place-items: stretch;
+  background:
+    /* Outer subtle orbital portal halo at the perimeter */
+    radial-gradient(ellipse 72% 58% at 50% 46%, transparent 64%, rgba(120, 209, 255, .11) 68%, rgba(166, 155, 255, .06) 71%, transparent 74%),
+    /* Concentric faint orbital whisper ring */
+    radial-gradient(ellipse 84% 68% at 50% 46%, transparent 70%, rgba(107, 200, 255, .07) 74%, transparent 78%),
+    /* Calm observatory floor keeping board cells and figures low contrast */
+    radial-gradient(ellipse 55% 45% at 50% 46%, rgba(20, 38, 74, .25) 0%, rgba(13, 25, 51, .4) 60%, transparent 100%),
+    /* Deep cosmic perimeter vignette */
+    radial-gradient(ellipse 90% 80% at 50% 50%, transparent 45%, rgba(7, 13, 31, .65) 80%, var(--abu-void) 100%),
+    /* Cosmic night base */
+    linear-gradient(180deg, #0a142c 0%, #070d1f 65%, #050914 100%);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  padding: clamp(.55rem, 1.2vw, 1rem) clamp(.45rem, 1.1vw, .9rem) .4rem;
+  gap: .35rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .phase-banner {
+  position: absolute;
+  z-index: 0;
+  top: 45%;
+  left: 50%;
+  max-width: 90%;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  color: rgba(183, 199, 226, .05);
+  font-size: clamp(2rem, 5.2vw, 5rem);
+  font-weight: 850;
+  letter-spacing: .12em;
+  line-height: 1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .board-stack {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr);
+  min-height: 0;
+  gap: clamp(.12rem, .5vh, .38rem);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .board-label {
+  padding: .15rem .4rem;
+  color: var(--content-muted);
+  font-size: .61rem;
+  letter-spacing: .18em;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .board-label.enemy { color: var(--accent-danger); }
+.product-root :is(.match-outlet, .remote-match-outlet) .board-label.player { color: var(--accent-primary); }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .board-side {
+  display: grid;
+  width: 100%;
+  min-height: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  isolation: isolate;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: min(88%, 11.5rem);
+  height: 76%;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse, rgba(120, 209, 255, .03), rgba(13, 25, 51, .2) 70%, transparent 100%);
+  box-shadow: none;
+  opacity: .14;
+  transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, opacity .16s ease;
+  pointer-events: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell::after {
+  display: none;
+  content: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell:hover::before {
+  border-color: rgba(120, 209, 255, .5);
+  background: radial-gradient(ellipse, rgba(120, 209, 255, .14), rgba(13, 25, 51, .2) 64%, transparent 100%);
+  opacity: .72;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell:is(.filled, .enemy-filled)::before {
+  opacity: .42;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .board-side.enemy .hex-cell::before { border-color: rgba(255, 129, 148, .2); }
+.product-root :is(.match-outlet, .remote-match-outlet) .board-side.player .hex-cell::before { border-color: rgba(120, 209, 255, .2); }
+.product-root :is(.match-outlet, .remote-match-outlet) .board-side.enemy .hex-cell.enemy-filled::before {
+  background: linear-gradient(180deg, rgba(255, 129, 148, .12), rgba(13, 25, 51, .25));
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .board-side.player .hex-cell.filled::before {
+  background: linear-gradient(180deg, rgba(120, 209, 255, .12), rgba(13, 25, 51, .25));
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell.selected { z-index: 2; }
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell.selected::before {
+  border-color: var(--accent-primary);
+  background: radial-gradient(ellipse, rgba(120, 209, 255, .24), rgba(20, 38, 74, .18) 68%, transparent 100%);
+  box-shadow: var(--shadow-portal);
+  opacity: 1;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell.valid-target::before {
+  border-color: rgba(107, 200, 255, .8);
+  border-style: dashed;
+  background: radial-gradient(ellipse, rgba(107, 200, 255, .2), rgba(20, 38, 74, .15) 68%, transparent 100%);
+  box-shadow: 0 0 1rem rgba(107, 200, 255, .25);
+  opacity: 1;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell > .hex-select {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  min-width: 0;
+  padding: .18rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+  color: inherit;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell > .hex-select:focus-visible,
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-slot:focus-visible,
+.product-root :is(.match-outlet, .remote-match-outlet) .advanced > summary:focus-visible,
+.product-root :is(.match-outlet, .remote-match-outlet) .match-exit:focus-visible,
+.product-root :is(.match-outlet, .remote-match-outlet) .btn-tft:focus-visible,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .buy:focus-visible,
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-action.icon-only:focus-visible {
+  outline: 3px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-socket {
+  width: clamp(1.2rem, 3vw, 2rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(13, 25, 51, .6), rgba(7, 13, 31, .1) 68%, transparent 70%);
+  box-shadow: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-empty-label {
+  padding: .18rem .35rem;
+  border-radius: 99px;
+  background: rgba(13, 25, 51, .85);
+  color: var(--content-secondary);
+  font-size: .63rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-chip {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: .1rem;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: center;
+  transition: transform .16s ease, filter .16s ease;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-chip::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  bottom: .86rem;
+  left: 50%;
+  width: 52%;
+  height: .48rem;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, .6), rgba(0, 0, 0, .2) 48%, transparent 74%);
+  filter: blur(2px);
+  box-shadow: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell .unit-chip .portrait {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: clamp(2.5rem, 6vh, 3.3rem);
+  height: clamp(2.5rem, 6vh, 3.3rem);
+  margin: 0 auto -.02rem;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 .3rem .3rem rgba(0, 0, 0, .5)) saturate(1.04);
+  place-items: end center;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell .unit-chip .portrait:has(img) {
+  background: transparent !important;
+  font-size: 0;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell .unit-chip .portrait:has(img)::before,
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell .unit-chip .portrait:has(img)::after { display: none; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell .unit-chip .portrait img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell .unit-chip .unit-star {
+  position: absolute;
+  z-index: 3;
+  top: -.1rem;
+  right: calc(50% - 1.5rem);
+  display: inline-flex;
+  min-height: 0;
+  padding: .08rem .24rem;
+  border: 1px solid rgba(246, 203, 115, .52);
+  border-radius: 99px;
+  background: rgba(13, 25, 51, .92);
+  color: var(--resource-gold);
+  font-size: .55rem;
+  line-height: 1;
+  text-shadow: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell .unit-chip .name {
+  position: relative;
+  z-index: 2;
+  max-width: calc(100% + .5rem);
+  overflow: hidden;
+  padding: .08rem .18rem;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(90deg, transparent, rgba(7, 13, 31, .82) 16%, rgba(7, 13, 31, .82) 84%, transparent);
+  color: var(--content-primary) !important;
+  font-size: clamp(.58rem, .69vw, .7rem);
+  line-height: 1.05;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-chip .cost { display: none; }
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell.selected .unit-chip { transform: translateY(-.18rem) scale(1.06); filter: brightness(1.12); }
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell.enemy-filled .unit-chip::before { border-color: rgba(255, 129, 148, .4); }
+
+/* Full-body figures sit on the floor plane; the hex stays an interaction target. */
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell:has(.unit-chip.has-unit-sprite) {
+  z-index: 3;
+  overflow: visible;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell > .hex-select,
+.product-root :is(.match-outlet, .remote-match-outlet) .board-side,
+.product-root :is(.match-outlet, .remote-match-outlet) .board-stack { overflow: visible; }
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-chip.has-unit-sprite {
+  height: 100%;
+  overflow: visible;
+  isolation: isolate;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-chip.has-unit-sprite .portrait { display: none !important; }
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-figure {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 0;
+  display: block;
+  width: 145%;
+  height: 168%;
+  overflow: visible;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-sprite {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translate(var(--sprite-offset-x, 0%), var(--sprite-offset-y, 0%)) scale(var(--sprite-scale, 1));
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 .42rem .35rem rgba(0, 0, 0, .58)) saturate(1.06);
+  pointer-events: none;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-chip.has-unit-sprite .name {
+  position: absolute;
+  z-index: 3;
+  right: auto;
+  bottom: .02rem;
+  left: 50%;
+  max-width: 125%;
+  transform: translateX(-50%);
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-chip.has-unit-sprite .unit-star { top: .05rem; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-slot.has-unit-sprite {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-slot.has-unit-sprite .bench-portrait { display: none; }
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-slot.has-unit-sprite .bench-figure {
+  left: 34%;
+  bottom: 0;
+  width: 68%;
+  height: 142%;
+  transform: translateX(-50%);
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-slot.has-unit-sprite .bench-name,
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-slot.has-unit-sprite .unit-star {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 1px 4px rgba(7, 13, 31, .9);
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-row { position: relative; }
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-capacity {
+  position: absolute;
+  z-index: 4;
+  top: -.82rem;
+  left: .2rem;
+  color: var(--content-secondary);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
+  pointer-events: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card.has-unit-sprite {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-top: .36rem;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-unit-figure {
+  top: .3rem;
+  bottom: 2.85rem;
+  left: .34rem;
+  width: 2.7rem;
+  height: auto;
+  transform: none;
+  transform-origin: 50% 100%;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-unit-figure .unit-sprite {
+  transform: translate(var(--sprite-offset-x, 0%), var(--sprite-offset-y, 0%)) scale(calc(var(--sprite-scale, 1) * 1.75));
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card.has-unit-sprite > .art { display: grid; }
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card.has-unit-sprite:has(> .art img) .shop-unit-figure { display: none; }
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card.has-unit-sprite:not(:has(> .art img)) > .art { display: none; }
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card.has-unit-sprite > :not(.shop-unit-figure) {
+  position: relative;
+  z-index: 2;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card.has-unit-sprite > .title { grid-column: 2; grid-row: 1; }
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card.has-unit-sprite > .traits-line { grid-column: 2; grid-row: 2; }
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card.has-unit-sprite > .cost-tag {
+  position: relative;
+  top: auto;
+  right: auto;
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: start;
+  align-self: end;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  margin: 0 0 .12rem;
+  padding: 0 .3rem;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  background: var(--surface-panel);
+  box-shadow: none;
+  font-size: .62rem;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-dock[data-shop-decision="waiting"] .shop-guidance,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-dock[data-shop-decision="result"] .shop-guidance {
+  color: var(--accent-primary);
+  border-color: rgba(120, 209, 255, .28);
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-dock[data-shop-decision="waiting"][data-game-phase="shop"][data-shop-ready="true"] .shop-controls,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-dock[data-shop-decision="waiting"][data-game-phase="shop"][data-shop-ready="true"] .shop-row,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-dock[data-shop-decision="waiting"][data-game-phase="shop"][data-shop-ready="true"] .shop-end { display: none; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .toast-region { pointer-events: none; }
+.product-root :is(.match-outlet, .remote-match-outlet) .toast { pointer-events: none; }
+.product-root :is(.match-outlet, .remote-match-outlet) .toast :is(.toast-action, .toast-dismiss) { pointer-events: auto; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-actions {
+  position: absolute;
+  z-index: 4;
+  top: .05rem;
+  right: .06rem;
+  pointer-events: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell.filled > .unit-actions {
+  position: absolute;
+  display: block;
+  width: 44px;
+  height: 44px;
+  top: .05rem;
+  right: .06rem;
+  pointer-events: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell.filled > .unit-actions > .unit-action.icon-only {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: auto;
+  left: auto;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-action.icon-only {
+  position: relative;
+  display: grid;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent-primary);
+  box-shadow: none;
+  text-transform: none;
+  touch-action: manipulation;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.9);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-action.icon-only::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(120, 209, 255, .7);
+  border-radius: 50%;
+  background: rgba(20, 38, 74, .95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .42);
+  transition: inset .14s ease, background .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-action.icon-only .ui-icon {
+  position: relative;
+  z-index: 1;
+  width: .9rem;
+  height: .9rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-action.icon-only:is(:hover, :focus-visible)::before {
+  inset: 5px;
+  border-color: var(--accent-primary);
+  background: rgba(13, 25, 51, .98);
+  box-shadow: 0 0 12px rgba(120, 209, 255, .4);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell:is(:focus-within, .selected) .unit-action.icon-only,
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-entry:is(:hover, :focus-within, :has(.bench-slot.selected)) .unit-action.icon-only { opacity: 1; pointer-events: auto; transform: none; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell:hover:not(.selected):not(:focus-within) .unit-action.icon-only { opacity: 0; pointer-events: none; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-row {
+  display: grid;
+  z-index: 2;
+  flex: 0 0 clamp(3.7rem, 8vh, 5rem);
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: .24rem;
+  width: 100%;
+  padding: .38rem .1rem 0;
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, rgba(13, 25, 51, .45), transparent);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-slot {
+  display: grid;
+  min-width: 0;
+  max-width: none;
+  width: 100%;
+  min-height: 44px;
+  padding: .16rem;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+  gap: .05rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: .3rem;
+  background: rgba(13, 25, 51, .72);
+  box-shadow: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-slot.empty {
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-slot.selected {
+  border-color: var(--accent-primary);
+  background: rgba(20, 38, 74, .65);
+  box-shadow: inset 0 -2px var(--accent-primary), var(--shadow-portal);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-portrait {
+  width: 1.85rem;
+  height: 1.85rem;
+  overflow: visible;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 .18rem .2rem rgba(0, 0, 0, .46));
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-portrait img { width: 100%; height: 100%; border-radius: 0; object-fit: contain; object-position: center bottom; }
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-name { max-width: 100%; overflow: hidden; color: var(--content-secondary); font-size: .55rem; text-overflow: ellipsis; white-space: nowrap; }
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-slot .unit-star { top: -.12rem; right: -.1rem; font-size: .5rem; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-dock {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  padding: .52rem clamp(.6rem, 1.4vw, 1.2rem) .6rem;
+  grid-template-columns: minmax(8.5rem, 12rem) minmax(0, 1fr) minmax(7rem, 9rem);
+  grid-template-rows: 1.4rem minmax(0, 1fr);
+  grid-template-areas: "guidance guidance guidance" "controls row end";
+  align-items: stretch;
+  gap: .35rem .8rem;
+  overflow: hidden;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, rgba(120, 209, 255, .03) 1px, transparent 1px) 0 0 / 2.5rem 100%,
+    linear-gradient(180deg, rgba(13, 25, 51, .96), rgba(7, 13, 31, .98));
+  box-shadow: 0 -7px 20px rgba(0, 0, 0, .35);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-guidance {
+  grid-area: guidance;
+  max-width: none;
+  width: 100%;
+  align-self: center;
+  margin: 0;
+  overflow: hidden;
+  color: var(--content-secondary);
+  font-size: .68rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-controls {
+  grid-area: controls;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto 44px;
+  align-content: center;
+  gap: .35rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .lvl-block {
+  display: block;
+  grid-column: 1 / -1;
+  color: var(--content-secondary);
+  font-size: .67rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .xp-track {
+  display: block;
+  grid-column: 1 / -1;
+  height: .26rem;
+  margin: 0 0 .06rem;
+  background: rgba(7, 13, 31, .6);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .xp-track i { background: linear-gradient(90deg, var(--abu-blue), var(--abu-portal)); }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .btn-tft,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-end .btn-tft,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .buy {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  padding: .35rem .45rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: .32rem;
+  background: var(--surface-elevated);
+  color: var(--content-primary);
+  box-shadow: none;
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1.05;
+  transition: background .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .btn-tft:hover:not(:disabled),
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .buy:hover:not(:disabled) {
+  border-color: rgba(120, 209, 255, .55);
+  background: rgba(30, 55, 102, .9);
+  box-shadow: 0 0 12px rgba(120, 209, 255, .15);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .gold-btn { color: var(--resource-gold); }
+.product-root :is(.match-outlet, .remote-match-outlet) .button-icon .ui-icon { width: .9rem; height: .9rem; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-row {
+  grid-area: row;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  gap: .42rem;
+  overflow: hidden;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card:not(.empty) { flex: 1 1 0; }
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card.empty { display: none; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  padding: .36rem;
+  grid-template-columns: 2.8rem minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: .08rem .42rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-bottom: 2px solid rgba(183, 199, 226, .35);
+  border-radius: .32rem;
+  background: linear-gradient(150deg, rgba(20, 38, 74, .92), rgba(13, 25, 51, .96));
+  box-shadow: none !important;
+  transition: transform .14s ease, border-color .14s ease, background .14s ease, box-shadow .14s ease;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card:not(.empty):hover {
+  transform: translateY(-2px);
+  border-color: rgba(120, 209, 255, .55);
+  background: linear-gradient(150deg, rgba(28, 52, 98, .96), rgba(16, 32, 64, .98));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35) !important;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .cost-tag {
+  z-index: 2;
+  top: .24rem;
+  right: .24rem;
+  padding: .08rem .3rem;
+  border-radius: 99px;
+  background: var(--surface-panel);
+  color: var(--resource-gold);
+  font-size: .68rem;
+  font-weight: 800;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .art {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: 2.8rem;
+  height: 3.2rem;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: .22rem;
+  background: radial-gradient(circle at 50% 35%, rgba(107, 200, 255, .25), rgba(7, 13, 31, .8));
+  box-shadow: none !important;
+  font-size: .82rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .art img { width: 100%; height: 100%; object-fit: cover; }
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .title { min-width: 0; padding-right: .65rem; overflow: hidden; color: var(--content-primary) !important; font-size: .76rem; line-height: 1.08; text-overflow: ellipsis; }
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .traits-line { align-self: start; margin: .16rem 0 0; overflow: hidden; color: var(--content-secondary); font-size: .57rem; text-overflow: ellipsis; white-space: nowrap; }
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .buy { grid-column: 1 / -1; grid-row: 4; width: 100%; }
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .buy .button-icon { display: none; }
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .buy:disabled { opacity: .45; }
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card.empty { opacity: .27; border-style: dashed; background: rgba(13, 25, 51, .4); border-color: var(--border-subtle); }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-end {
+  grid-area: end;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1.15fr;
+  align-content: stretch;
+  gap: .38rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-end .ready {
+  border-color: rgba(120, 209, 255, .65);
+  background: linear-gradient(180deg, #1c5285, #113459);
+  color: var(--abu-ink);
+  font-size: .8rem;
+  box-shadow: 0 0 16px rgba(120, 209, 255, .2);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-end .ready:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background: linear-gradient(180deg, #256bb0, #164677);
+  box-shadow: var(--shadow-portal);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-dock[data-shop-decision="combat"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  min-height: 2rem;
+  padding-block: .38rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-dock[data-shop-decision="combat"] .shop-guidance {
+  text-align: center;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-scene-host {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  width: auto;
+  margin: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-summary {
+  position: absolute;
+  top: .35rem;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 1rem);
+  min-height: 2.7rem;
+  align-items: center;
+  gap: .65rem;
+  padding: .3rem .48rem .3rem .8rem;
+  transform: translateX(-50%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 99px;
+  background: rgba(13, 25, 51, .92);
+  box-shadow: 0 .45rem 1.1rem rgba(0, 0, 0, .35);
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-summary .panel-title {
+  margin: 0;
+  color: var(--accent-primary);
+  font-size: .67rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-status {
+  max-width: min(32vw, 22rem);
+  margin: 0;
+  overflow: hidden;
+  color: var(--content-secondary);
+  font-size: .69rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-controls {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-controls .tactical-button,
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-speed-label {
+  min-height: 44px;
+  min-width: 44px;
+  padding: .22rem .48rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 99px;
+  background: var(--surface-elevated);
+  color: var(--content-primary);
+  font-size: .62rem;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-speed-label {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .1rem .35rem .1rem .5rem;
+  color: var(--content-secondary);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-speed { padding: 0 .12rem; border: 0; background: transparent; color: var(--accent-primary); font: inherit; }
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-review-toggle { display: inline-flex; min-height: 44px; min-width: 44px; padding: .2rem .5rem; align-items: center; gap: .28rem; border-radius: 99px; font-size: .63rem; }
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-review-icon .ui-icon { width: .85rem; height: .85rem; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-details {
+  position: absolute;
+  top: 3.35rem;
+  right: .65rem;
+  left: auto;
+  display: grid;
+  width: min(27rem, calc(100% - 1.3rem));
+  max-height: min(23rem, calc(100% - 4rem));
+  grid-template-columns: minmax(8rem, .82fr) minmax(0, 1.18fr);
+  gap: .6rem;
+  padding: .7rem;
+  overflow: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: .55rem;
+  background: rgba(13, 25, 51, .96);
+  box-shadow: 0 .8rem 1.8rem rgba(0, 0, 0, .5);
+  pointer-events: auto;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-details[hidden] { display: none !important; }
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-units { display: grid; grid-template-columns: 1fr; gap: .18rem; }
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-unit-card { min-width: 0; min-height: 2.5rem; padding: .3rem .4rem; grid-template-columns: minmax(0, 1fr) auto auto; border: 0; border-bottom: 1px solid var(--border-subtle); border-radius: 0; background: transparent; box-shadow: none; }
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-unit-identity { overflow: hidden; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-unit-hp,
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-unit-shield { font-size: .7rem; }
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-unit-action { display: none; }
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-log { max-height: 18rem; gap: .18rem; overflow: auto; font-size: .74rem; line-height: 1.35; }
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-log-entry { min-height: 2rem; padding: .35rem .42rem; border-color: var(--border-subtle); background: rgba(20, 38, 74, .45); }
+.product-root :is(.match-outlet, .remote-match-outlet) .combat-float-number { top: -.35rem; right: -.35rem; font-size: 1.05rem; text-shadow: 0 2px 5px var(--abu-void), 0 0 9px currentColor; }
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-chip.combat-cast { animation: match-piece-cast .34s ease-out both; }
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-chip.combat-damage { animation: match-piece-hit .42s ease-out both; }
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-chip.combat-heal { animation: match-piece-heal .46s ease-out both; }
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-chip.combat-shield { animation: match-piece-shield .46s ease-out both; }
+.product-root :is(.match-outlet, .remote-match-outlet) .unit-chip.combat-death { filter: grayscale(1) brightness(.56); }
+
+@keyframes match-piece-cast { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-.34rem) scale(1.08); filter: brightness(1.32); } }
+@keyframes match-piece-hit { 0%, 100% { transform: translateX(0); filter: none; } 20% { transform: translateX(-.22rem); filter: brightness(1.65) saturate(.7); } 42% { transform: translateX(.18rem); } }
+@keyframes match-piece-heal { 0%, 100% { filter: none; } 35% { filter: brightness(1.6) drop-shadow(0 0 .7rem #5dd8a4); } }
+@keyframes match-piece-shield { 0%, 100% { filter: none; } 35% { filter: brightness(1.45) drop-shadow(0 0 .7rem #6bc8ff); } }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .match-result-panel {
+  position: absolute;
+  z-index: 20;
+  top: .5rem;
+  right: .6rem;
+  left: auto;
+  width: min(25rem, calc(100% - 1.2rem));
+  max-height: min(11rem, calc(100% - 1rem));
+  padding: .65rem .8rem;
+  overflow: auto;
+  border: 1px solid rgba(120, 209, 255, .35);
+  border-radius: .55rem;
+  background: rgba(13, 25, 51, .94);
+  box-shadow: 0 .6rem 1.6rem rgba(0, 0, 0, .45), var(--shadow-portal);
+  backdrop-filter: blur(8px);
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .arena:has(.combat-summary) .hex-field { padding-top: clamp(3.15rem, 7vh, 4rem); }
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-field:has(.match-over) { padding-top: 3.35rem; }
+.product-root :is(.match-outlet, .remote-match-outlet) .match-over {
+  inset: .35rem auto auto .55rem;
+  z-index: 8;
+  width: max-content;
+  max-width: 50%;
+  padding: .4rem .7rem;
+  border: 1px solid rgba(120, 209, 255, .3);
+  border-radius: 99px;
+  background: rgba(13, 25, 51, .9);
+  color: var(--content-primary);
+  font-size: .76rem;
+  letter-spacing: .1em;
+  text-align: center;
+  text-shadow: none;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .arena:has(.match-result-panel) .match-over { display: none; }
+
+@media (max-width: 1100px) {
+  .product-root :is(.match-outlet, .remote-match-outlet) .game-shell {
+    grid-template-columns: clamp(6.8rem, 12vw, 8.5rem) minmax(0, 1fr) clamp(7.2rem, 12.5vw, 9rem);
+    grid-template-rows: 3.35rem 0 auto minmax(0, 1fr) clamp(11.5rem, 24vh, 13.5rem);
+    grid-template-areas: "top top top" "utility utility utility" "guide guide guide" "traits arena foes" "shop shop shop";
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .game-shell:has(.shop-dock[data-shop-decision="combat"]) {
+    grid-template-rows: 3.35rem 0 auto minmax(0, 1fr) minmax(3.2rem, auto);
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .traits-panel,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foes-panel { padding-inline: .42rem; }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-row { grid-template-columns: 1.5rem minmax(0, 1fr); gap: .28rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-icon { width: 1.35rem; height: 1.35rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-name { font-size: .65rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-count { font-size: .56rem; }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-dock {
+    grid-template-columns: minmax(6.8rem, 8rem) minmax(0, 1fr) minmax(5.8rem, 6.8rem);
+    gap: .3rem .45rem;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card { grid-template-columns: 2.25rem minmax(0, 1fr); padding: .28rem; gap: .08rem .3rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .art { width: 2.25rem; height: 2.7rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .title { font-size: .67rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .traits-line { display: none; }
+}
+
+@media (min-width: 641px) and (max-width: 820px) {
+  .product-root :is(.match-outlet, .remote-match-outlet) .game-shell {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 3.35rem 0 auto minmax(0, 1fr) 2.8rem clamp(11.5rem, 24vh, 13.5rem);
+    grid-template-areas: "top top" "utility utility" "guide guide" "arena arena" "traits foes" "shop shop";
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .game-shell:has(.shop-dock[data-shop-decision="combat"]) {
+    grid-template-rows: 3.35rem 0 auto minmax(0, 1fr) 2.8rem minmax(3.2rem, auto);
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .traits-panel,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foes-panel {
+    display: flex;
+    min-width: 0;
+    min-height: 2.8rem;
+    align-items: center;
+    gap: .42rem;
+    padding: .18rem .4rem;
+    overflow: hidden;
+    border-top: 1px solid var(--border-subtle);
+    background: rgba(13, 25, 51, .6);
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .traits-panel h3,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foes-panel h3 {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0 .35rem 0 0;
+    border: 0;
+    font-size: .52rem;
+    white-space: nowrap;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-row {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 2.3rem;
+    padding: .12rem .32rem;
+    gap: .25rem;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-icon { width: 1.25rem; height: 1.25rem; font-size: .55rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-name { max-width: 5rem; font-size: .57rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-count { font-size: .51rem; }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .foe-card {
+    display: grid;
+    flex: 1 1 0;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .04rem;
+    padding: .12rem .3rem;
+    border: 0;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .foe-card .name { overflow: hidden; font-size: .53rem; text-overflow: ellipsis; white-space: nowrap; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .foe-card .hp-num { display: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .hp-bar { grid-column: auto; height: .22rem; margin: .02rem 0; }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-dock {
+    grid-template-columns: minmax(7.2rem, 8rem) minmax(0, 1fr) minmax(6rem, 7rem);
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-row {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card:not(.empty) {
+    flex: 0 0 8.5rem;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 760px) {
+  .product-root :is(.match-outlet, .remote-match-outlet) .brand-pack { display: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .brand { flex-basis: 7.2rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .top-bar .phase-action-rail { font-size: .66rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .eco-stat { min-width: 2.9rem; padding-inline: .25rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .eco-stat .lbl { font-size: .49rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .eco-stat .val { font-size: .92rem; }
+}
+
+@media (max-width: 640px) {
+  .product-root :is(.match-outlet, .remote-match-outlet) .game-shell {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr) minmax(11.25rem, 30dvh) minmax(2.25rem, auto);
+    grid-template-areas: "top top" "utility utility" "guide guide" "arena arena" "shop shop" "traits foes";
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .game-shell:has(.shop-dock[data-shop-decision="combat"]) {
+    grid-template-rows: auto auto auto minmax(0, 1fr) minmax(3.2rem, auto) minmax(2.25rem, auto);
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .top-bar {
+    display: grid;
+    min-height: 0;
+    padding: .36rem .55rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 2.6rem 1.45rem;
+    grid-template-areas: "brand economy" "stage stage";
+    gap: .08rem .4rem;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .brand { grid-area: brand; min-width: 0; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .brand-wordmark { font-size: .63rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .top-bar .stage { grid-area: stage; max-width: none; font-size: .7rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .top-bar .phase-action-rail { grid-area: phase; max-width: none; min-height: 1.6rem; padding: 0; border-left: 0; text-align: left; font-size: .65rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .eco-cluster { grid-area: economy; justify-self: end; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .eco-stat { grid-template-columns: .8rem auto; min-width: 2.25rem; gap: .12rem; padding: .03rem .18rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .eco-icon .ui-icon { width: .75rem; height: .75rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .eco-stat .lbl { display: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .eco-stat .val { font-size: .83rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .top-bar .replay-utilities { display: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .top-bar .status-rail { grid-area: utilities; justify-self: stretch; width: auto; max-width: none; min-height: 1.5rem; margin: 0; padding: .12rem .42rem; font-size: .62rem; }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .advanced { justify-self: start; padding-inline: .55rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .advanced > summary { min-height: 44px; min-width: 44px; font-size: .62rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .onboarding-host { max-height: none; padding-inline: .5rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .onboarding-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 44px; padding: .25rem .4rem; gap: .35rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .onboarding-panel h2 { grid-column: 1; font-size: .75rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .onboarding-heading { display: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .onboarding-actions { grid-column: 2; grid-row: 1; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .onboarding-panel p { display: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .onboarding-actions .tactical-button { min-height: 44px; min-width: 44px; padding: .2rem .45rem; font-size: .64rem; }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .traits-panel,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foes-panel {
+    display: flex;
+    min-width: 0;
+    height: 2.25rem;
+    min-height: 2.25rem;
+    max-height: 2.25rem;
+    align-items: center;
+    gap: .4rem;
+    padding: .16rem .35rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 0;
+    background: rgba(13, 25, 51, .6);
+    scrollbar-width: none;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .traits-panel h3,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foes-panel h3 {
+    flex: 0 0 auto;
+    max-width: 3.5rem;
+    margin: 0;
+    padding: 0 .38rem 0 0;
+    border: 0;
+    font-size: .42rem;
+    letter-spacing: -.02em;
+    line-height: 1.05;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-row {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 2.1rem;
+    padding: .12rem .35rem;
+    gap: .25rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-icon { width: 1.35rem; height: 1.35rem; font-size: .54rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-name { max-width: 4.5rem; font-size: .57rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-count { font-size: .51rem; }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .foe-card {
+    display: grid;
+    flex: 1 1 0;
+    min-width: 0;
+    grid-template-columns: 1fr;
+    gap: .03rem;
+    padding: .12rem .3rem;
+    border: 0;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .foe-card .name { overflow: hidden; font-size: .53rem; text-overflow: ellipsis; white-space: nowrap; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .foe-card .hp-num { display: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .hp-bar { grid-column: auto; height: .2rem; margin: .02rem 0; }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .arena { min-height: 0; padding: .18rem .25rem; overflow: hidden; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .hex-field { width: 100%; height: 100%; min-height: 0; max-height: 100%; padding: .32rem .24rem .28rem; gap: .16rem; border-radius: 0; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .arena:has(.combat-summary) .hex-field { padding-top: 5rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .hex-field:has(.match-over) { padding-top: 3rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .match-result-panel { top: .35rem; right: .35rem; width: min(22rem, calc(100% - .7rem)); max-height: min(8rem, calc(100% - .7rem)); padding: .5rem .6rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .board-stack { gap: .05rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .board-label { padding: .06rem .2rem; font-size: .54rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .board-side { gap: .08rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .hex-cell::before { inset: 7% 3% 4%; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .hex-cell > .hex-select { min-height: 44px; padding: .04rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .hex-cell .unit-chip .portrait { width: clamp(2rem, 6vh, 2.65rem); height: clamp(2rem, 6vh, 2.65rem); }
+  .product-root :is(.match-outlet, .remote-match-outlet) .hex-cell .unit-chip .name { max-width: calc(100% + .2rem); padding: .05rem .12rem; font-size: clamp(.52rem, 2.1vw, .62rem); }
+  .product-root :is(.match-outlet, .remote-match-outlet) .hex-cell .unit-chip .unit-star { right: calc(50% - 1.1rem); top: -.12rem; padding: .05rem .16rem; font-size: .5rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .bench-row { flex: 0 0 2.85rem; grid-template-columns: repeat(9, minmax(44px, 1fr)); grid-auto-flow: column; gap: .12rem; padding: .15rem .1rem 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .bench-entry { grid-row: 1; min-width: 44px; scroll-snap-align: start; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .bench-slot.empty { grid-row: 1; min-height: 44px; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .bench-slot { min-height: 44px; grid-template-rows: 1fr; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .bench-portrait { width: 1.65rem; height: 1.65rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .bench-name { display: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .bench-slot .unit-star { font-size: .43rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .bench-entry:has(.bench-slot.selected) .unit-action.icon-only,
+  .product-root :is(.match-outlet, .remote-match-outlet) .hex-cell.selected .unit-action.icon-only { opacity: 1; pointer-events: auto; transform: none; }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-dock {
+    padding: .28rem .38rem max(.34rem, env(safe-area-inset-bottom));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 44px minmax(0, 1fr);
+    grid-template-areas: "guidance guidance" "controls end" "row row";
+    gap: .22rem .35rem;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-guidance { align-self: center; font-size: .57rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-controls { display: grid; grid-template-columns: repeat(2, minmax(44px, 1fr)); grid-template-rows: 44px; align-items: center; gap: .22rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .lvl-block,
+  .product-root :is(.match-outlet, .remote-match-outlet) .xp-track { display: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .btn-tft { width: 100%; min-width: 44px; min-height: 44px; height: 44px; padding: .22rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .button-label { font-size: 0; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .button-label::after { content: attr(data-short-label); font-size: .57rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-row { display: flex; gap: .28rem; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: thin; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card:not(.empty) { flex: 0 0 clamp(7rem, 38vw, 8.5rem); grid-template-columns: 2rem minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) 44px; padding: .23rem; scroll-snap-align: start; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card.has-unit-sprite { padding-top: .23rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card.has-unit-sprite .shop-unit-figure { top: .2rem; bottom: 2.85rem; left: .2rem; width: 1.9rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-unit-figure .unit-sprite {
+    transform: translate(var(--sprite-offset-x, 0%), var(--sprite-offset-y, 0%)) scale(calc(var(--sprite-scale, 1) * 3));
+  }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .art { width: 2rem; height: 2.5rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .title { font-size: .62rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .buy { min-height: 44px; padding: .18rem; font-size: .59rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .cost-tag { top: .16rem; right: .16rem; font-size: .57rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-end { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); grid-template-rows: 44px; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-end .btn-tft { min-height: 44px; font-size: .68rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .arena:has(.combat-summary) .combat-summary {
+    top: .14rem;
+    left: .3rem;
+    transform: none;
+    width: calc(100% - .6rem);
+    max-width: none;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "title controls" "status status";
+    justify-content: initial;
+    align-items: center;
+    gap: .12rem .2rem;
+    min-height: 0;
+    padding: .16rem .25rem;
+    border-radius: .55rem;
+  }
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-summary .panel-title { grid-area: title; font-size: .54rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-status { grid-area: status; width: 100%; max-width: none; font-size: .57rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-controls { grid-area: controls; justify-self: end; min-width: 0; gap: .1rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-controls .tactical-button,
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-speed-label,
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-review-toggle { min-width: 44px; min-height: 44px; padding: .12rem .22rem; font-size: .53rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-controls .combat-pause { min-width: 44px; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-details { top: 2.9rem; right: .25rem; width: min(19rem, calc(100% - .5rem)); max-height: calc(100% - 3.2rem); grid-template-columns: 1fr; gap: .35rem; padding: .5rem; }
+}
+
+@media (max-height: 720px) and (min-width: 641px) {
+  .product-root :is(.match-outlet, .remote-match-outlet) .game-shell { grid-template-rows: 3rem 0 auto minmax(0, 1fr) 10.5rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .onboarding-host { max-height: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .hex-field { padding-block: .35rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .bench-row { flex-basis: 3.45rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-dock .shop-card.has-unit-sprite .shop-unit-figure .unit-sprite {
+    transform: translate(var(--sprite-offset-x, 0%), var(--sprite-offset-y, 0%)) scale(calc(var(--sprite-scale, 1) * 1.35));
+  }
+}
+
+/* Match legibility pass: keep the portal language while giving gameplay labels room. */
+.product-root :is(.match-outlet, .remote-match-outlet) .brand-wordmark { font-size: .875rem; }
+.product-root :is(.match-outlet, .remote-match-outlet) .brand-pack { font-size: .75rem; }
+.product-root :is(.match-outlet, .remote-match-outlet) .top-bar .stage {
+  flex: 0 1 auto;
+  max-width: none;
+  overflow: visible;
+  font-size: .9rem;
+  text-overflow: clip;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .top-bar .phase-action-rail { font-size: .875rem; }
+.product-root :is(.match-outlet, .remote-match-outlet) .eco-stat .lbl,
+.product-root :is(.match-outlet, .remote-match-outlet) .game-state-chip { font-size: .75rem; }
+.product-root :is(.match-outlet, .remote-match-outlet) .traits-panel h3,
+.product-root :is(.match-outlet, .remote-match-outlet) .foes-panel h3,
+.product-root :is(.match-outlet, .remote-match-outlet) .trait-name,
+.product-root :is(.match-outlet, .remote-match-outlet) .trait-count,
+.product-root :is(.match-outlet, .remote-match-outlet) .foe-card .name,
+.product-root :is(.match-outlet, .remote-match-outlet) .foe-card .hp-num,
+.product-root :is(.match-outlet, .remote-match-outlet) .board-label,
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-empty-label,
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell .unit-chip .name,
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-name,
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-capacity,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .lvl-block,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .traits-line,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .cost-tag,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .buy,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .button-label { font-size: .75rem !important; }
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-guidance,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .title { font-size: .875rem !important; }
+
+.product-root :is(.match-outlet, .remote-match-outlet) .arena {
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 48%, rgba(120, 209, 255, .075), transparent 72%),
+    radial-gradient(ellipse 86% 76% at 50% 50%, transparent 52%, rgba(7, 13, 31, .46) 88%, var(--abu-void) 100%),
+    linear-gradient(180deg, #0a142c 0%, #070d1f 65%, #050914 100%);
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .board-stack {
+  width: min(100%, 76rem);
+  max-height: 42rem;
+  margin-inline: auto;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .phase-banner {
+  max-width: 100%;
+  overflow: visible;
+  color: rgba(183, 199, 226, .09);
+  font-size: clamp(1.35rem, 3vw, 2.75rem);
+  letter-spacing: .08em;
+  text-overflow: clip;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell::before {
+  border-color: rgba(120, 209, 255, .24);
+  background: radial-gradient(ellipse, rgba(120, 209, 255, .055), rgba(13, 25, 51, .28) 72%, rgba(7, 13, 31, .08));
+  opacity: .42;
+}
+.product-root :is(.match-outlet, .remote-match-outlet) .board-side.enemy .hex-cell::before { border-color: rgba(255, 129, 148, .25); }
+.product-root :is(.match-outlet, .remote-match-outlet) .board-side.player .hex-cell::before { border-color: rgba(120, 209, 255, .32); }
+
+@media (max-width: 1100px) {
+  .product-root :is(.match-outlet, .remote-match-outlet) .traits-panel h3,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foes-panel h3 { font-size: .75rem; }
+}
+
+@media (max-width: 640px) {
+  .product-root :is(.match-outlet, .remote-match-outlet) .game-shell {
+    grid-template-rows: auto auto auto minmax(0, 1fr) minmax(10.75rem, 27dvh) 2.75rem;
+  }
+  .product-root :is(.match-outlet, .remote-match-outlet) .game-shell:has(.shop-dock[data-shop-decision="combat"]) {
+    grid-template-rows: auto 0 auto minmax(0, 1fr) minmax(3.2rem, auto) 2.75rem;
+  }
+  .product-root :is(.match-outlet, .remote-match-outlet) .top-bar .stage { font-size: .875rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .eco-stat .val { font-size: 1rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .traits-panel,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foes-panel {
+    height: 2.75rem;
+    min-height: 2.75rem;
+    max-height: 2.75rem;
+    padding: .18rem .35rem;
+  }
+  .product-root :is(.match-outlet, .remote-match-outlet) .traits-panel h3,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foes-panel h3 {
+    flex: 0 0 auto;
+    max-width: none;
+    width: max-content;
+    overflow: visible;
+    font-size: .75rem !important;
+    letter-spacing: .04em;
+    text-overflow: clip;
+  }
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-empty-message { display: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-row,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foe-card { flex: 0 0 auto; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-name,
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-count,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foe-card .name { font-size: .75rem !important; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .foe-card { min-width: 4.25rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .board-label { font-size: .75rem !important; letter-spacing: .08em; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .phase-banner { font-size: clamp(1.15rem, 5vw, 1.7rem); }
+  .product-root :is(.match-outlet, .remote-match-outlet) .hex-cell .unit-chip .name { font-size: .75rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-guidance { font-size: .75rem !important; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .title { font-size: .75rem !important; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .traits-line,
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .cost-tag,
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .buy,
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .button-label,
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-end .btn-tft { font-size: .75rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .btn-tft,
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-end .btn-tft { min-width: 44px; min-height: 44px; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .button-label::after { content: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-dock { gap: .28rem .4rem; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card:not(.empty) { flex-basis: clamp(7.25rem, 40vw, 8.5rem); }
+  .product-root :is(.match-outlet, .remote-match-outlet) .board-stack { max-height: none; }
+}
+
+@media (max-height: 720px) and (min-width: 641px) and (max-width: 820px) {
+  .product-root :is(.match-outlet, .remote-match-outlet) .game-shell {
+    grid-template-rows: 3rem 0 auto minmax(0, 1fr) 2.8rem 10.5rem;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .game-shell:has(.shop-dock[data-shop-decision="combat"]) {
+    grid-template-rows: 3rem 0 auto minmax(0, 1fr) 2.8rem minmax(3.2rem, auto);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-root :is(.match-outlet, .remote-match-outlet) .unit-chip,
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card,
+  .product-root :is(.match-outlet, .remote-match-outlet) .hex-cell::before { transition: none !important; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .unit-chip.combat-cast,
+  .product-root :is(.match-outlet, .remote-match-outlet) .unit-chip.combat-damage,
+  .product-root :is(.match-outlet, .remote-match-outlet) .unit-chip.combat-heal,
+  .product-root :is(.match-outlet, .remote-match-outlet) .unit-chip.combat-shield { animation: none !important; }
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .game-shell:has(.shop-dock[data-shop-decision="combat"]) {
+  grid-template-rows: clamp(3.25rem, 6vh, 4rem) 0 auto minmax(0, 1fr) auto;
+}
+
+@media (max-width: 1100px) {
+  .product-root :is(.match-outlet, .remote-match-outlet) .game-shell:has(.shop-dock[data-shop-decision="combat"]) {
+    grid-template-rows: 3.35rem 0 auto minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .product-root :is(.match-outlet, .remote-match-outlet) .game-shell:has(.shop-dock[data-shop-decision="combat"]) {
+    grid-template-rows: auto 0 auto minmax(0, 1fr) minmax(3.2rem, auto) minmax(2.25rem, auto);
+  }
+}
+
+@media (max-width: 640px) {
+  .product-root .remote-match-outlet .top-bar .phase-action-rail { display: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .hex-cell > .hex-select { min-height: 44px; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .unit-action.icon-only { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .bench-slot { min-height: 44px; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .btn-tft {
+    min-width: 44px;
+    min-height: 44px;
+    height: 44px;
+    padding: .25rem .32rem;
+  }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .button-label {
+    overflow: visible;
+    font-size: .54rem;
+    white-space: nowrap;
+  }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .button-label::after { content: none; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .buy { min-height: 44px; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-end .btn-tft { min-height: 44px; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-controls .tactical-button,
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-speed-label,
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-review-toggle { min-height: 44px; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-controls .combat-pause { min-width: 44px; }
+  .product-root .remote-match-outlet .top-bar .status-rail {
+    grid-area: phase;
+    justify-self: end;
+    width: auto;
+    max-width: 9.5rem;
+  }
+}
+
+/* Keep core match actions easy to reach at every viewport size. Crowded rows
+   scroll inside the match surface so their targets never widen the page. */
+.product-root :is(.match-outlet, .remote-match-outlet) .hex-cell > .hex-select,
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-slot,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .btn-tft,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-end .btn-tft,
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card .buy,
+.product-root :is(.match-outlet, .remote-match-outlet) .match-exit {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-row {
+  grid-template-columns: repeat(9, minmax(44px, 1fr));
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .bench-entry {
+  min-width: 44px;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-row {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.product-root :is(.match-outlet, .remote-match-outlet) .shop-card:not(.empty) {
+  flex: 0 0 clamp(7rem, 12vw, 9rem);
+}
+
+/* At phone widths, give essential match controls legible labels. Crowded
+   horizontal groups stay scrollable inside their own surface. */
+@media (max-width: 640px) {
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .button-label::after,
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-end .btn-tft,
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .buy,
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-controls .tactical-button,
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-speed-label,
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-review-toggle,
+  .product-root :is(.match-outlet, .remote-match-outlet) .advanced > summary,
+  .product-root :is(.match-outlet, .remote-match-outlet) .onboarding-actions .tactical-button,
+  .product-root :is(.match-outlet, .remote-match-outlet) .traits-panel h3,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foes-panel h3,
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-name,
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-count,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foe-card .name,
+  .product-root :is(.match-outlet, .remote-match-outlet) .board-label,
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .title,
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .traits-line,
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .cost-tag,
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-guidance,
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-summary .panel-title,
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-status {
+    font-size: max(.75rem, 12px) !important;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-controls .button-label { font-size: 0 !important; }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .traits-panel h3,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foes-panel h3 {
+    flex: 0 0 auto;
+    max-width: max-content;
+    overflow: visible;
+    white-space: nowrap;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-name,
+  .product-root :is(.match-outlet, .remote-match-outlet) .trait-count,
+  .product-root :is(.match-outlet, .remote-match-outlet) .foe-card .name,
+  .product-root :is(.match-outlet, .remote-match-outlet) .board-label { white-space: normal; }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .combat-controls {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .title {
+    display: -webkit-box;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .traits-line { white-space: normal; }
+  .product-root :is(.match-outlet, .remote-match-outlet) .shop-card .buy { overflow-wrap: anywhere; }
+}

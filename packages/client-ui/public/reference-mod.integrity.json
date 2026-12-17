@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "source": "mods/reference-mod",
+  "output": "packages/client-ui/public/reference-mod.json",
+  "mod": {
+    "id": "reference_embers",
+    "version": "0.1.0"
+  },
+  "bundle": {
+    "bytes": 3851,
+    "sha256": "9c718ce36951205d506b433cfacda4dce3f926d80572a03f2f71d75ee7345a05",
+    "modHash": "efebea0d281fa386e063fd62251290d5ea11d5d432222dd2b48bc3c5b09bb797",
+    "contentHash": "0f9d05f0ec18821dcfbbcd01b1f9021327bd25c234ab3420c29ec269513452bc"
+  },
+  "files": [
+    {
+      "path": "abilities/guard_pulse.json",
+      "bytes": 210,
+      "sha256": "c75a31e193d9954134d432ddb040cc7e70534852b0d38b7361ccf40e45e8f94c"
+    },
+    {
+      "path": "abilities/mist_balm.json",
+      "bytes": 202,
+      "sha256": "0c212a81499b668ef3dd9c9368694e77935689eff1b8f9843a3ff5f25d321bf9"
+    },
+    {
+      "path": "abilities/spark_cut.json",
+      "bytes": 224,
+      "sha256": "f8829544160116c9b18acda7a15d06d2a59c468be0dfb8ec2d5e0d7b4568cb10"
+    },
+    {
+      "path": "assets/sprites/ember_scout.png",
+      "bytes": 874522,
+      "sha256": "54527e113f36b3efca3c23c523fe8099210fc348bb26f88b3c31c510c406f1f3"
+    },
+    {
+      "path": "assets/sprites/mist_healer.png",
+      "bytes": 937918,
+      "sha256": "99b9b6e1dd40b155a2d939ea5d4217c442dd9ba49f8871ce1ff734e49170a41c"
+    },
+    {
+      "path": "assets/sprites/stone_warden.png",
+      "bytes": 2277799,
+      "sha256": "376fb571d1aac93584daddee39d6a471e8040e875d1dff1837e0e03eb8958057"
+    },
+    {
+      "path": "distribution.json",
+      "bytes": 289,
+      "sha256": "0e8dc5532116679559974aa456b4cf00eb5fb96d0e5902a317fbd49894603041"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 177,
+      "sha256": "3ac8839c0b41b71e7306ae86d2be2e8b10ff0c5d0674161b5ab1904484c97446"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 8484,
+      "sha256": "bc66ad6443976e60ad454ce58ac04c0dee95b04133bfd7813ddea6d6800068b3"
+    },
+    {
+      "path": "traits/bulwark.json",
+      "bytes": 156,
+      "sha256": "6962d2815b8b21df891e9f25371d892bb6947c31cca31a03cef4a195f7746bf5"
+    },
+    {
+      "path": "traits/emberkin.json",
+      "bytes": 156,
+      "sha256": "53b7332aa894e96e6a66b7268e135a19af6b952027ff532c87f1dbd214d7e371"
+    },
+    {
+      "path": "units/ember_scout.json",
+      "bytes": 541,
+      "sha256": "172e837fd7fb41869d069f82cda3ddd7c0b3b7b9070616c7e943841a146c7cf8"
+    },
+    {
+      "path": "units/mist_healer.json",
+      "bytes": 541,
+      "sha256": "9679c6acb149bf39c01b36a6e76f2cadb3dedd6826c198432356d512bee38bd3"
+    },
+    {
+      "path": "units/stone_warden.json",
+      "bytes": 545,
+      "sha256": "c4f3965176aa91232cb567bdc59c51235702ffa3ffbf8b744d17e2b120f2bfcc"
+    }
+  ],
+  "assets": {
+    "count": 3,
+    "files": [
+      {
+        "path": "assets/sprites/ember_scout.png",
+        "bytes": 874522,
+        "sha256": "54527e113f36b3efca3c23c523fe8099210fc348bb26f88b3c31c510c406f1f3"
+      },
+      {
+        "path": "assets/sprites/mist_healer.png",
+        "bytes": 937918,
+        "sha256": "99b9b6e1dd40b155a2d939ea5d4217c442dd9ba49f8871ce1ff734e49170a41c"
+      },
+      {
+        "path": "assets/sprites/stone_warden.png",
+        "bytes": 2277799,
+        "sha256": "376fb571d1aac93584daddee39d6a471e8040e875d1dff1837e0e03eb8958057"
+      }
+    ],
+    "pinned": [],
+    "distribution": "static JSON carries pinned metadata; reference sprites are published as same-origin assets; distribute the ZIP for other asset bytes",
+    "pinnedSprites": [
+      {
+        "unitId": "ember_scout",
+        "file": "assets/sprites/ember_scout.png",
+        "sha256": "54527e113f36b3efca3c23c523fe8099210fc348bb26f88b3c31c510c406f1f3",
+        "bytes": 874522,
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1254,
+        "scale": 0.82,
+        "ground_anchor": {
+          "x": 0.5,
+          "y": 0.985
+        }
+      },
+      {
+        "unitId": "mist_healer",
+        "file": "assets/sprites/mist_healer.png",
+        "sha256": "99b9b6e1dd40b155a2d939ea5d4217c442dd9ba49f8871ce1ff734e49170a41c",
+        "bytes": 937918,
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1254,
+        "scale": 0.82,
+        "ground_anchor": {
+          "x": 0.5,
+          "y": 0.985
+        }
+      },
+      {
+        "unitId": "stone_warden",
+        "file": "assets/sprites/stone_warden.png",
+        "sha256": "376fb571d1aac93584daddee39d6a471e8040e875d1dff1837e0e03eb8958057",
+        "bytes": 2277799,
+        "mime": "image/png",
+        "width": 1254,
+        "height": 1254,
+        "scale": 0.82,
+        "ground_anchor": {
+          "x": 0.5,
+          "y": 0.95
+        }
+      }
+    ]
+  },
+  "distribution": {
+    "policy": "official",
+    "declared": true,
+    "eligibleForPublicBundle": true
+  }
+}

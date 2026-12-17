@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "asset": "/assets/abu-portal-observatory-hero.webp",
+  "role": "ABU public landing hero artwork",
+  "generatedAt": "2026-09-27",
+  "generation": {
+    "tool": "OpenAI built-in image_gen via Codex",
+    "generationId": "01a0e057-5b44-7b30-a974-77b02daf1525/exec-524940cc-82b9-4ebe-950b-2e9260a67ec7",
+    "referenceImages": [],
+    "prompt": "Use case: stylized-concept\nAsset type: wide hero artwork layer for the ABU Auto Battler Universe landing page\nPrimary request: create an original, premium atmospheric illustration of a luminous portal opening into a calm, immense mystical universe; it should feel like a polished contemporary game world and support a high-end web landing page.\nScene/backdrop: deep midnight-navy cosmic observatory with a soft distant horizon, fine stardust, restrained nebula haze, a few floating crystalline fragments and elegant celestial orbital arcs.\nSubject: one monumental blue portal made from translucent glass and luminous prismatic stone, with layered arched geometry and a quiet bright threshold; no people or creatures.\nStyle/medium: refined stylized 3D concept art, cinematic but restrained, crisp architectural silhouette, tactile glass and stone, atmospheric depth, subtle volumetric light; not photorealistic.\nComposition/framing: wide 3:2 landscape. Keep the portal in the right-center region, large and immediately readable. Leave the left third dark, uncluttered negative space for web copy. Keep all visual activity away from the outer 8% crop margins.\nLighting/mood: cool blue radiance from within the portal, gentle cyan reflections, quiet teal glints, extremely sparse lavender highlights, soft bloom with visible detail and deep shadows.\nColor palette: midnight navy, portal cyan, ice blue, muted teal, tiny lavender accents; no orange, red, or gold.\nMaterials/textures: polished frosted glass, finely cut translucent crystal, layered light ribbons, subtle mist, tiny stars; elegant rather than ornate.\nText (verbatim): none.\nConstraints: make a single coherent background illustration with no interface components. Ensure dark negative space remains dark enough for white web text and the portal remains clear when displayed at about 650 by 600 pixels.\nAvoid: text, letters, logos, watermark, characters, units, weapons, board-game grids, hexes, HUD, tactical markers, card frames, buttons, UI panels, heavy runes, high-contrast noise, oversaturated neon, busy corners."
+  },
+  "sourceImage": {
+    "format": "PNG",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2206717
+  },
+  "optimizedImage": {
+    "format": "WebP",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 130870,
+    "sha256": "507ADAABB553E28E3048B5CD2104CC9AD8177A6494A3DC5E74957456E91A3B3B",
+    "conversion": "ffmpeg libwebp, quality 84, compression level 6"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "ABU — Auto Battler Universe",
+  "short_name": "ABU",
+  "description": "Crie coleções, monte seu time e atravesse novos universos auto-battler.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070d1f",
+  "theme_color": "#070d1f",
+  "icons": [{
+    "src": "/favicon.svg",
+    "sizes": "any",
+    "type": "image/svg+xml",
+    "purpose": "any maskable"
+  }]
+}
